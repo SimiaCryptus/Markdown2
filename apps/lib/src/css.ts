@@ -1,9 +1,10 @@
-import { UA_STYLESHEET } from '@markdown2/core';
+import { TYPOGRAPHY_STYLESHEET, UA_STYLESHEET } from '@markdown2/core';
 
 /**
  * A readable default look for the styling tree, in the user-agent layer so
- * that page and document styles always win. Colours are CSS variables
- * (`--md2-*`); set `data-md2-theme="dark"` on any ancestor for dark.
+ * that page and document styles always win. Colours and typographic scale
+ * are CSS variables (`--md2-*`); set `data-md2-theme="dark"` on any ancestor
+ * for dark.
  */
 export const themeCss = `
 md2-document[data-m2-root] {
@@ -11,12 +12,11 @@ md2-document[data-m2-root] {
   --md2-card: #faf6ee; --md2-code: #f3eee4; --md2-accent: #b0802a; --md2-link: #0f6b5f;
   --md2-bad: #b4441c; --md2-warn: #946500;
   --md2-font: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  --md2-heading-font: var(--md2-font);
   --md2-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --md2-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   color: var(--md2-ink);
   background: var(--md2-bg);
-  font: 1rem/1.65 var(--md2-font);
-  overflow-wrap: break-word;
 }
 :where([data-md2-theme='dark']) md2-document[data-m2-root] {
   --md2-bg: #1f1d26; --md2-ink: #e6e0d3; --md2-muted: #9c94a5; --md2-rule: #3a3644;
@@ -31,21 +31,6 @@ md2-document[data-m2-root] {
   }
 }
 .md2-surface md2-document[data-m2-root] { padding: 1.25rem 1.5rem; border-radius: 12px; }
-md2-document :is(h1, h2, h3, h4, h5, h6) { line-height: 1.25; margin: 1.4em 0 0.5em; }
-md2-document h1 { font-size: 1.9em; margin-top: 0.3em; }
-md2-document p { margin: 0 0 1em; }
-md2-document a { color: var(--md2-link); }
-md2-document code { font-family: var(--md2-mono); font-size: 0.88em; }
-md2-document :not(pre) > code { background: var(--md2-code); padding: 0.1em 0.35em; border-radius: 4px; }
-md2-document pre { background: var(--md2-code); padding: 0.75em 1em; border-radius: 8px; overflow: auto; font: 0.85rem/1.55 var(--md2-mono); }
-md2-document blockquote { margin: 1em 0; padding: 0.1em 1em; border-left: 3px solid var(--md2-accent); color: var(--md2-muted); }
-md2-document table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 1em; font: 0.92em/1.45 var(--md2-ui); }
-md2-document :is(th, td) { border: 1px solid var(--md2-rule); padding: 0.35em 0.75em; vertical-align: top; }
-md2-document th { background: var(--md2-card); }
-md2-document th:not([align]) { text-align: left; }
-md2-document hr { border: 0; border-top: 1px solid var(--md2-rule); margin: 2em 0; }
-md2-document del { color: var(--md2-muted); }
-md2-section[level='1'] + md2-section[level='1'] { margin-top: 2em; }
 md2-resource { margin: 1.2em 0; padding: 0.8em 1em; border: 1px solid var(--md2-rule); border-radius: 10px; background: var(--md2-card); }
 md2-resource[title]::before, md2-resource[essence]::before {
   display: block; margin-bottom: 0.6rem; font: 600 0.66rem/1.2 var(--md2-ui); letter-spacing: 0.1em;
@@ -89,10 +74,11 @@ pre.m2-code[data-m2-ready] > code { display: block; }
 .m2-math { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 `;
 
-/** UA baseline (style.md Appendix A) plus the default look, layered so pages and documents can override it. */
+/** UA baseline (style.md Appendix A), enhanced typography and default look, layered so pages and documents can override it. */
 export const defaultCss = `@layer m2-ua, m2-user, m2-author;
 @layer m2-ua {
 ${UA_STYLESHEET}
+${TYPOGRAPHY_STYLESHEET}
 ${themeCss}
 }
 `;

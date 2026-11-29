@@ -72,7 +72,10 @@ export {
 } from '@markdown2/core';
 export type { KeyRule, LogLevel, OriginRule, PermissionEnv, PermissionPolicy, PermissionsConfig } from '@markdown2/core';
 
+export { activateTab, installTabs, revealTabPanel } from './tabs.js';
 export { defaultCss, themeCss } from './css.js';
+export { TYPOGRAPHY_PRESETS, TYPOGRAPHY_STYLESHEET, typographyCss } from '@markdown2/core';
+export type { HeadingLevel, HeadingStyle, TypographyOptions, TypographyPresetName } from '@markdown2/core';
 export { encryptAge, gzipBase64, pickToken, resource, wrap76 } from './authoring.js';
 export type { EncryptOptions, ResourceSpec } from './authoring.js';
 

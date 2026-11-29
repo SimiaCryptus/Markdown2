@@ -14,5 +14,6 @@ export * from './handlers.js';
 export * from './markdown.js';
 export * from './render.js';
 export * from './style.js';
+export * from './tabs.js';
 export * from './table.js';
 export * from './permissions.js';

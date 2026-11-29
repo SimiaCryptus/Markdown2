@@ -31,7 +31,7 @@ TOKEN
 
 - Unknown attributes are preserved and ignored.
 - Core names have no `-`. Extensions are vendor-namespaced (`acme-thumbnail`). Do not use `x-`.
-- This reader's extension attributes: `md2-class`, `md2-group`, `md2-default` (§7), `basemap` (maps), `layout` (Graphviz), `tartlet-seed` (music).
+- This reader's extension attributes: `md2-class`, `md2-group`, `md2-default`, `md2-tabs` (§7), `basemap` (maps), `layout` (Graphviz), `tartlet-seed` (music).
 
 **Closer**
 - The first later line equal to TOKEN, byte-exact and case-sensitive, optionally followed by spaces or tabs.
@@ -252,6 +252,11 @@ BIG
   - `md2-section[level=1..6]`
   - `md2-resource` with attributes `type`, `essence`, `state`, `rel`, `title`, `class`
   - `md2-view` (handler output) and `md2-fallback` (stub)
+  - `md2-tabs`, `md2-tablist`, `.m2-tab`, and `md2-tabpanel` (tabbed elements)
+- **Tabbed elements (`md2-tabs`)**:
+  - Group consecutive sibling resources with the same `md2-tabs="<group>"` (use `title` for each tab label and `md2-default="on"` for the initial tab).
+  - Or put `md2-tabs="true"` on a single `text/markdown` resource to turn its top-level headings into tabs.
+- **Typography variables**: override `--md2-h1-size`..`--md2-h6-size`, `--md2-h1-color`..`--md2-h6-color`, `--md2-font`, `--md2-heading-font`, `--md2-line-height`, etc., or target `h1`–`h6` and standard Markdown elements directly.
 - A stylesheet in a nested document applies only inside it.
 - Styles cannot:
   - fetch (`@import` is ignored, remote `url()` is stripped, `data:` is kept)

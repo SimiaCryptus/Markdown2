@@ -46,6 +46,7 @@ import { describeNode, gatedStages, nextGate, runPipeline, type PipelineResult }
 import { docLinkTarget, docNameFor, fetchDocument, resolveDocUrl } from './remote-doc.js';
 import { SAMPLE } from './sample.js';
 import { planSave } from './save-plan.js';
+import { installTabs, revealTabPanel } from './tabs.js';
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
@@ -62,6 +63,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, t
 
 const editorHost = $('editor-host');
 const preview = $('preview');
+installTabs(preview);
 const statusEl = $('status');
 const diagList = $('diag-list');
 const fileInput = $<HTMLInputElement>('file-input');
@@ -646,6 +648,7 @@ function revealInPreview(id: string): void {
   if (narrow.matches) setInspector(false, false);
   const target = document.getElementById(`m2-${id}`);
   if (!target) return;
+  revealTabPanel(target);
   target.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   glow(target);
 }

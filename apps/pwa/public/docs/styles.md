@@ -66,6 +66,35 @@ Selectors match a fixed, documented tree:
 - `md2-section` wraps the part under each heading, with `level="1"` to `level="6"`.
 - `md2-resource` is every resource. It carries `type`, `essence`, `state`, `rel`, `title` and `class`.
 - `md2-view` holds what a handler draws, and `md2-fallback` holds the stub for anything that is not shown.
+- `md2-tabs`, `md2-tablist` and `md2-tabpanel` represent tabbed elements.
+
+## Tabbed elements
+
+Consecutive sibling resources that share `md2-tabs="<group>"` render as an accessible tab group, or a single `text/markdown` resource with `md2-tabs="true"` turns its top-level headings into tabs:
+
+<<<TAB_EXAMPLE type="text/markdown" md2-tabs="true" title="Tab examples"
+## Sibling resources
+
+Give consecutive resources the same `md2-tabs` group name and a `title`:
+
+```text
+<<<PY type="text/markdown" md2-tabs="Language" title="Python" md2-default="on"
+print("Hello")
+PY
+
+<<<JS type="text/markdown" md2-tabs="Language" title="JavaScript"
+console.log("Hello");
+JS
+```
+
+## Section headings
+
+Put `md2-tabs="true"` on a single `text/markdown` resource and its top-level headings become tabs automatically. In ordinary Markdown readers, the headings still read naturally in sequence.
+
+## Styling headings & typography
+
+Every standard Markdown element—including specific header levels `h1` through `h6`, block quotes, lists, code blocks, tables and tabs—can be styled directly or via `--md2-*` custom properties such as `--md2-h2-color` or `--md2-h3-size`.
+TAB_EXAMPLE
 
 ## Styles stay inside their document
 

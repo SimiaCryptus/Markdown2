@@ -36,11 +36,14 @@ import {
   type ResolvedResource,
   type ResourceNode,
   type StyleModel,
+  type TypographyOptions,
+  type TypographyPresetName,
   type UriPolicy,
 } from '@markdown2/core';
 import { defaultCss } from './css.js';
 import { createBrowserUriPolicy, createRegistry, diagnoseRemoteUri, isKeyGrant, type KeyGrant } from './decoders.js';
 import { builtinHandlers, coreRegistry, handlerMap, type Md2Handler, type RemoteNeed } from './handlers.js';
+import { installTabs } from './tabs.js';
 
 /**
  * A live, permission-aware Markdown2 view.
@@ -114,6 +117,8 @@ export interface MountOptions {
   inlineControls?: boolean;
   /** Apply the document's own stylesheets. Default true (shadow mode only). */
   documentStyles?: boolean;
+  /** Typography preset (`'editorial' | 'technical' | 'compact' | 'academic'`) or custom per-element/heading styles. */
+  typography?: TypographyPresetName | TypographyOptions;
   theme?: 'auto' | 'light' | 'dark';
   /** Render inside a shadow root. Default true. */
   shadow?: boolean;
@@ -490,6 +495,7 @@ class View implements Markdown2View {
   private readonly surface: HTMLElement;
   private readonly cascade: CSSStyleSheet | null;
   private readonly stopFrames: () => void;
+  private readonly stopTabs: () => void;
   private readonly registry: DecoderRegistry;
   private readonly handlerList: Md2Handler[];
   private readonly handlerByType: Map<string, Md2Handler>;
@@ -562,6 +568,7 @@ class View implements Markdown2View {
     if (opts.theme === 'light' || opts.theme === 'dark') this.surface.dataset.md2Theme = opts.theme;
     this.root.append(this.surface);
     this.stopFrames = installFrameHost(this.surface);
+    this.stopTabs = installTabs(this.surface);
     this.ready = this.render();
   }
 
@@ -655,7 +662,13 @@ class View implements Markdown2View {
     if (!this.cascade || !this.styles) return;
     const author = this.docStyles ? appliedSheets(this.styles, selectionFor(this.styles)) : [];
     try {
-      this.cascade.replaceSync(composeCascade({ author, quota: new ByteQuota(this.quotaLeft) }));
+      this.cascade.replaceSync(
+        composeCascade({
+          author,
+          ...(this.opts.typography !== undefined ? { typography: this.opts.typography } : {}),
+          quota: new ByteQuota(this.quotaLeft),
+        }),
+      );
     } catch (e) {
       this.policy.warn(`Document stylesheets could not be applied: ${message(e)}`);
       this.cascade.replaceSync('');
@@ -881,6 +894,7 @@ class View implements Markdown2View {
     this.destroyed = true;
     this.ctl?.abort();
     this.stopFrames();
+    this.stopTabs();
     this.host.remove();
   }
 }
@@ -941,6 +955,11 @@ export function defineElement(name = 'markdown2-view', defaults: MountOptions = 
       const script = this.querySelector('script[type="text/markdown"], script[type="text/markdown2"]');
       if (script) this.#src = dedent(script.textContent ?? '');
       const theme = this.getAttribute('theme');
+      const typoAttr = this.getAttribute('typography');
+      const typography: TypographyPresetName | undefined =
+        typoAttr === 'editorial' || typoAttr === 'technical' || typoAttr === 'compact' || typoAttr === 'academic'
+          ? typoAttr
+          : undefined;
       const origins = splitList(this.getAttribute('allow-origins'));
       const fetchOrigins = splitList(this.getAttribute('allow-fetch'));
       const embedOrigins = splitList(this.getAttribute('allow-embed'));
@@ -972,6 +991,7 @@ export function defineElement(name = 'markdown2-view', defaults: MountOptions = 
       this.#view = mount(container, this.#src, {
         ...defaults,
         ...(theme === 'light' || theme === 'dark' || theme === 'auto' ? { theme } : {}),
+        ...(typography !== undefined ? { typography } : {}),
         ...(baseUrl !== undefined ? { baseUrl } : {}),
         permissions: attrPerms,
         ...(this.getAttribute('inline-controls') === 'false' ? { inlineControls: false } : {}),

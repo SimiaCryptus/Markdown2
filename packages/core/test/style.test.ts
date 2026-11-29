@@ -9,8 +9,12 @@ import {
   resolveDocument,
   sanitizeCss,
   selectionFor,
+  TYPOGRAPHY_PRESETS,
+  TYPOGRAPHY_STYLESHEET,
+  typographyCss,
   UA_STYLESHEET,
   type StyleModel,
+  type TypographyPresetName,
 } from '../src/index.js';
 
 const model = async (src: string): Promise<StyleModel> => collectStyles(await resolveDocument(parse(src)));
@@ -192,5 +196,77 @@ describe('V. CSS profile and security', () => {
     expect(UA_STYLESHEET).toMatch(/md2-fallback \{\s*display: block !important;/);
     const css = composeCascade();
     expect(css.indexOf('@layer m2-ua, m2-user, m2-author;')).toBe(0);
+  });
+});
+
+describe('W. typography and standard Markdown formatting styles', () => {
+  it('UA baseline includes structural and print rules for tabbed elements', () => {
+    expect(UA_STYLESHEET).toContain('md2-tabs');
+    expect(UA_STYLESHEET).toContain('md2-tablist');
+    expect(UA_STYLESHEET).toContain('md2-tabpanel[hidden] { display: none; }');
+    expect(UA_STYLESHEET).toContain('@media print');
+  });
+
+  it('TYPOGRAPHY_STYLESHEET styles every heading level h1-h6 and all standard Markdown elements', () => {
+    for (const h of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) {
+      expect(TYPOGRAPHY_STYLESHEET).toContain(`md2-document ${h}`);
+      expect(TYPOGRAPHY_STYLESHEET).toContain(`--md2-${h}-size`);
+    }
+    for (const sel of [
+      'md2-document p',
+      'md2-document strong',
+      'md2-document em',
+      'md2-document del',
+      'md2-document a',
+      'md2-document :not(pre) > code',
+      'md2-document pre',
+      'md2-document blockquote',
+      'md2-document ul',
+      'md2-document ol',
+      'md2-document hr',
+      'md2-document table',
+      'md2-tabs',
+    ]) {
+      expect(TYPOGRAPHY_STYLESHEET).toContain(sel);
+    }
+  });
+
+  it('typographyCss generates targeted rules for specific header levels and formatting options', () => {
+    const css = typographyCss({
+      fontSize: '1.1rem',
+      headings: {
+        h1: { fontSize: '2.4em', color: '#112233', borderBottom: '2px solid currentColor' },
+        h3: { fontWeight: 700, letterSpacing: '0.02em' },
+        h6: { textTransform: 'uppercase', color: '#666' },
+      },
+      blockquote: { borderLeft: '4px solid #b0802a' },
+      table: { cellPadding: '0.5em 1em' },
+      tabs: { activeColor: '#0f6b5f' },
+    });
+    expect(css).toContain('--md2-font-size: 1.1rem;');
+    expect(css).toContain('md2-document h1 {\n  font-size: 2.4em;\n  color: #112233;\n  border-bottom: 2px solid currentColor;\n}');
+    expect(css).toContain('md2-document h3 {\n  font-weight: 700;\n  letter-spacing: 0.02em;\n}');
+    expect(css).toContain('md2-document h6 {\n  color: #666;\n  text-transform: uppercase;\n}');
+    expect(css).toContain('md2-document blockquote');
+    expect(css).toContain('md2-document :is(th, td)');
+    expect(css).toContain('--md2-tabs-active-color: #0f6b5f;');
+  });
+
+  it('typographyCss strips unsafe CSS punctuation from option values', () => {
+    const css = typographyCss({
+      headings: { h1: { color: 'red; } body { display: none' } },
+    });
+    expect(css).not.toContain('} body {');
+  });
+
+  it('supports named typography presets and composeCascade integration', () => {
+    for (const name of Object.keys(TYPOGRAPHY_PRESETS) as TypographyPresetName[]) {
+      const presetCss = typographyCss(name);
+      expect(presetCss).toContain('md2-document h1');
+      expect(presetCss).toContain('md2-document h6');
+    }
+    const cascade = composeCascade({ typography: 'technical' });
+    expect(cascade).toContain(TYPOGRAPHY_STYLESHEET);
+    expect(cascade).toContain('md2-document h1');
   });
 });

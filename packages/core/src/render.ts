@@ -4,6 +4,16 @@ import { renderMarkdownBlocks, type RenderedBlock } from './markdown.js';
 import { analyseRels, effectiveRel, relToken, type KnownRel } from './rel.js';
 import { fallbackFor, typeEssence, type Fallback, type ResolvedNode, type ResolvedResource } from './runtime.js';
 import { safeSaveName } from './save.js';
+import {
+  findSiblingTabRuns,
+  renderTabsHtml,
+  resourceTabLabel,
+  sectionize,
+  sectionizeTabs,
+  tabsAttr,
+  type TabCandidate,
+  type TabItem,
+} from './tabs.js';
 import type { ResourceNode } from './types.js';
 
 /**
@@ -90,7 +100,13 @@ function attachmentChild(entry: ResolvedResource): Child {
   };
 }
 
-async function renderChild(entry: ResolvedResource, ctx: Ctx, rel: KnownRel, base: number): Promise<Child> {
+async function renderChild(
+  entry: ResolvedResource,
+  ctx: Ctx,
+  rel: KnownRel,
+  base: number,
+  inSiblingTabs: boolean,
+): Promise<Child> {
   const { node, result } = entry;
   // Metadata is consumed and stylesheets are applied; neither is rendered inline.
   if (rel === 'metadata' || rel === 'stylesheet') {
@@ -102,8 +118,28 @@ async function renderChild(entry: ResolvedResource, ctx: Ctx, rel: KnownRel, bas
   const handler = result.state === 'decoded' ? ctx.handlers.get('view', node.resource.type) : undefined;
   if (handler === undefined || result.bytes === undefined || type === undefined) return fallbackChild(entry);
 
+  const attrs = node.resource.attributes;
+  const tabVal = inSiblingTabs ? null : tabsAttr(attrs);
+  const tabLabel = attrs.get('title');
+  const tabDefault = attrs.get('md2-default');
+  const tabOpts =
+    tabVal !== null
+      ? {
+          idPrefix: node.id,
+          ...(tabVal !== '' &&
+          tabVal.toLowerCase() !== 'true' &&
+          tabVal.toLowerCase() !== 'sections' &&
+          tabVal.toLowerCase() !== 'headings'
+            ? { group: tabVal }
+            : {}),
+          ...(tabLabel !== undefined ? { label: tabLabel } : {}),
+          ...(tabDefault !== undefined ? { defaultTab: tabDefault } : {}),
+        }
+      : undefined;
+
   // A nested payload starts on the line after its opener.
-  const children = (): Promise<string> => renderDocument(entry.children ?? [], ctx, '', base + node.startLine + 1);
+  const children = (): Promise<string> =>
+    renderDocument(entry.children ?? [], ctx, '', base + node.startLine + 1, tabOpts);
   // A decoded text/markdown resource has an md2-document as its only child.
   if (type === 'text/markdown' && entry.children !== undefined) return { html: await children() };
   try {
@@ -199,6 +235,41 @@ async function renderItems(nodes: readonly ResolvedNode[], ctx: Ctx, base: numbe
     }
   }
 
+  const candidates: TabCandidate[] = nodes.map((n) => {
+    if (n.kind === 'prose') return { kind: 'prose', nonBlank: /\S/.test(n.text) };
+    const id = n.node.id;
+    const rel = orphanSet.has(id) ? 'inline' : effectiveRel(n.node.rel);
+    return {
+      kind: 'resource',
+      id,
+      rel,
+      suppressed: suppressed.has(id),
+      tabs: tabsAttr(n.node.resource.attributes),
+    };
+  });
+  const { runsByFirstId, memberIds } = findSiblingTabRuns(candidates);
+
+  const renderResource = async (n: ResolvedResource, inSiblingTabs: boolean): Promise<{ html: string; shown: ResolvedResource }> => {
+    const id = n.node.id;
+    const rel = orphanSet.has(id) ? 'inline' : effectiveRel(n.node.rel);
+    // "Render at most one of the two" (A.1, spec-issues #18).
+    const cands = rel === 'metadata' || rel === 'stylesheet' ? [n] : [n, ...(alternates.get(id) ?? [])];
+    const shown = cands.find((c) => renderable(c, ctx.handlers)) ?? n;
+    const child = await renderChild(shown, ctx, rel, base, inSiblingTabs);
+
+    const attrs = resourceAttrs(n, shown, rel, child.error);
+    if (ctx.sourceLines) attrs.push(['data-m2-line', String(base + n.node.startLine)]);
+    if (shown !== n) attrs.push(['data-m2-shown', shown.node.id]);
+    const target = describes.get(id);
+    if (target !== undefined) {
+      attrs.push(['role', 'note']);
+      attrs.push(['data-m2-describes', target]);
+    }
+    const desc = descriptions.get(id);
+    if (desc) attrs.push(['aria-describedby', desc.map((d) => `m2-${d}`).join(' ')]);
+    return { html: `<md2-resource${attrString(attrs)}>${child.html}</md2-resource>`, shown };
+  };
+
   const fence = (info: string, body: string): Promise<string> => renderFence(info, body, ctx);
   const items: RenderedBlock[] = [];
   for (const n of nodes) {
@@ -213,52 +284,45 @@ async function renderItems(nodes: readonly ResolvedNode[], ctx: Ctx, base: numbe
     }
     const id = n.node.id;
     if (suppressed.has(id)) continue;
-    const rel = orphanSet.has(id) ? 'inline' : effectiveRel(n.node.rel);
 
-    // "Render at most one of the two" (A.1, spec-issues #18).
-    const candidates = rel === 'metadata' || rel === 'stylesheet' ? [n] : [n, ...(alternates.get(id) ?? [])];
-    const shown = candidates.find((c) => renderable(c, ctx.handlers)) ?? n;
-    const child = await renderChild(shown, ctx, rel, base);
-
-    const attrs = resourceAttrs(n, shown, rel, child.error);
-    if (ctx.sourceLines) attrs.push(['data-m2-line', String(base + n.node.startLine)]);
-    if (shown !== n) attrs.push(['data-m2-shown', shown.node.id]);
-    const target = describes.get(id);
-    if (target !== undefined) {
-      attrs.push(['role', 'note']);
-      attrs.push(['data-m2-describes', target]);
+    const run = runsByFirstId.get(id);
+    if (run) {
+      const tabs: TabItem[] = [];
+      for (let idx = 0; idx < run.ids.length; idx++) {
+        const memberId = run.ids[idx];
+        const member = memberId === undefined ? undefined : byId.get(memberId);
+        if (!member) continue;
+        const { html, shown } = await renderResource(member, true);
+        const a = member.node.resource.attributes;
+        tabs.push({
+          id: member.node.id,
+          label: resourceTabLabel(a, typeEssence(shown.node.resource.type), idx),
+          html,
+          defaultOn: a.get('md2-default')?.toLowerCase() === 'on',
+          state: shown.result.state,
+        });
+      }
+      items.push({ html: renderTabsHtml(tabs, { group: run.group }) });
+      continue;
     }
-    const desc = descriptions.get(id);
-    if (desc) attrs.push(['aria-describedby', desc.map((d) => `m2-${d}`).join(' ')]);
-    items.push({ html: `<md2-resource${attrString(attrs)}>${child.html}</md2-resource>` });
+    if (memberIds.has(id)) continue;
+
+    const { html } = await renderResource(n, false);
+    items.push({ html });
   }
   return items;
 }
 
-/**
- * Derive sections (style.md §4.2): each top-level heading opens an
- * `md2-section` that runs to the next heading of the same or smaller level.
- */
-function sectionize(items: readonly RenderedBlock[]): string {
-  const out: string[] = [];
-  const stack: number[] = [];
-  for (const it of items) {
-    if (it.heading !== undefined) {
-      while ((stack.at(-1) ?? 0) >= it.heading) {
-        out.push('</md2-section>');
-        stack.pop();
-      }
-      out.push(`<md2-section level="${it.heading}">`);
-      stack.push(it.heading);
-    }
-    out.push(it.html);
-  }
-  out.push(...stack.map(() => '</md2-section>'));
-  return out.join('\n');
-}
-
-async function renderDocument(nodes: readonly ResolvedNode[], ctx: Ctx, attrs: string, base: number): Promise<string> {
-  return `<md2-document${attrs}>${sectionize(await renderItems(nodes, ctx, base))}</md2-document>`;
+async function renderDocument(
+  nodes: readonly ResolvedNode[],
+  ctx: Ctx,
+  attrs: string,
+  base: number,
+  tabOpts?: { idPrefix: string; group?: string; label?: string; defaultTab?: string },
+): Promise<string> {
+  const rendered = await renderItems(nodes, ctx, base);
+  const body = tabOpts ? sectionizeTabs(rendered, tabOpts) : sectionize(rendered);
+  return `<md2-document${attrs}>${body}</md2-document>`;
 }
 
 /** Render a resolved tree to the M2SS styling tree, as an HTML fragment. DOM-free. */
