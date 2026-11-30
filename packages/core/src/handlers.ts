@@ -230,6 +230,9 @@ export const FENCE_ALIASES: Readonly<Record<string, string>> = {
   vegalite: 'application/vnd.vegalite.v5+json',
   tartlet: 'text/vnd.tartlet',
   datacalc: 'text/vnd.datacalc',
+  rts: 'text/vnd.rts',
+  observatory: 'text/vnd.rts',
+  'r-live': 'text/vnd.rts',
 };
 
 export function fenceAliasType(info: string): string | undefined {

@@ -1,7 +1,129 @@
 import { parse } from '@markdown2/core';
 import type * as Monaco from 'monaco-editor/esm/vs/editor/editor.api';
+import { themes, type ThemeDescriptor } from './themes.js';
 
 export const LANGUAGE_ID = 'markdown2';
+
+/** Convert a ThemeCAD CSS `oklch(L% C H)` (or `#rrggbb`) token to `#rrggbb` hex for Monaco. */
+export function tokenToHex(value: string | undefined, fallback: string): string {
+  if (!value) return fallback;
+  const trimmed = value.trim();
+  if (/^#[0-9a-f]{6}$/i.test(trimmed)) return trimmed.toLowerCase();
+  const m = /^oklch\(\s*([\d.]+)%?\s+([\d.]+)\s+([\d.]+)\s*\)$/i.exec(trimmed);
+  if (!m) return fallback;
+  const rawL = Number(m[1]);
+  const L = trimmed.includes('%') ? rawL / 100 : rawL;
+  const C = Number(m[2]);
+  const H = (Number(m[3]) * Math.PI) / 180;
+  const a = C * Math.cos(H);
+  const b = C * Math.sin(H);
+
+  // OKLab -> linear sRGB (Björn Ottosson)
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = L - 0.0894841775 * a - 1.291485548 * b;
+  const l = l_ * l_ * l_;
+  const mm = m_ * m_ * m_;
+  const s = s_ * s_ * s_;
+
+  const rLin = +4.0767416621 * l - 3.3077115913 * mm + 0.2309699292 * s;
+  const gLin = -1.2684380046 * l + 2.6097574011 * mm - 0.3413193965 * s;
+  const bLin = -0.0041960863 * l - 0.7034186147 * mm + 1.707614701 * s;
+
+  const toByte = (c: number): string => {
+    const clamped = Math.max(0, Math.min(1, c));
+    const srgb = clamped <= 0.0031308 ? 12.92 * clamped : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
+    return Math.round(srgb * 255)
+      .toString(16)
+      .padStart(2, '0');
+  };
+  return `#${toByte(rLin)}${toByte(gLin)}${toByte(bLin)}`;
+}
+
+function mixHex(hexA: string, hexB: string, weightA: number): string {
+  const parseRgb = (h: string): [number, number, number] => [
+    parseInt(h.slice(1, 3), 16),
+    parseInt(h.slice(3, 5), 16),
+    parseInt(h.slice(5, 7), 16),
+  ];
+  const [r1, g1, b1] = parseRgb(hexA);
+  const [r2, g2, b2] = parseRgb(hexB);
+  const w2 = 1 - weightA;
+  const toHex = (n: number): string => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, '0');
+  return `#${toHex(r1 * weightA + r2 * w2)}${toHex(g1 * weightA + g2 * w2)}${toHex(b1 * weightA + b2 * w2)}`;
+}
+
+export function monacoThemeName(themeId: string): string {
+  return `m2-${themeId}`;
+}
+
+function defineMonacoTheme(monaco: typeof Monaco, t: ThemeDescriptor): void {
+  const dark = t.colorScheme === 'dark';
+  const tok = (name: string, fb: string): string => tokenToHex(t.tokens[name], fb);
+
+  const bg = tok('--color-surface-1', dark ? '#1b1a22' : '#fbf8f2');
+  const gutter = tok('--color-surface-2', dark ? '#22202a' : '#f3eee4');
+  const codeBg = tok('--color-code-bg', dark ? '#27242f' : '#f5f0e6');
+  const fg = tok('--color-text', dark ? '#e6e0d3' : '#2a2733');
+  const muted = tok('--color-text-muted', dark ? '#9c94a5' : '#706979');
+  const border = tok('--color-border', dark ? '#2f2c38' : '#e0d7c7');
+  const borderStrong = tok('--color-border-strong', dark ? '#443f4f' : '#cbbfa9');
+  const brand = tok('--color-brand', dark ? '#d9a84e' : '#b0802a');
+  const link = tok('--color-link', dark ? '#57c0ac' : '#0f6b5f');
+  const danger = tok('--color-danger', dark ? '#ef7c55' : '#b4441c');
+  const heading = tok('--color-warning', dark ? '#e5b75e' : '#8a5d14');
+
+  const selection = mixHex(brand, bg, dark ? 0.24 : 0.22);
+  const lineHighlight = `${dark ? codeBg : gutter}${dark ? '99' : '80'}`;
+  const payload = mixHex(fg, muted, 0.55);
+  const subtle = mixHex(muted, bg, 0.72);
+
+  const strip = (h: string): string => h.slice(1);
+
+  monaco.editor.defineTheme(monacoThemeName(t.id), {
+    base: dark ? 'vs-dark' : 'vs',
+    inherit: true,
+    rules: [
+      { token: 'keyword.heading', foreground: strip(heading), fontStyle: 'bold' },
+      { token: 'keyword.resource', foreground: strip(link), fontStyle: 'bold' },
+      { token: 'type.identifier.resource', foreground: strip(danger), fontStyle: 'bold' },
+      { token: 'attribute.name', foreground: strip(link) },
+      { token: 'string.attr', foreground: strip(heading) },
+      { token: 'variable.payload', foreground: strip(payload) },
+      { token: 'comment.wrapper', foreground: strip(subtle), fontStyle: 'italic' },
+      { token: 'comment.quote', foreground: strip(muted), fontStyle: 'italic' },
+      { token: 'comment.strike', foreground: strip(subtle), fontStyle: 'strikethrough' },
+      { token: 'keyword.list', foreground: strip(brand), fontStyle: 'bold' },
+      { token: 'keyword.table', foreground: strip(brand) },
+      { token: 'meta.separator', foreground: strip(brand) },
+      { token: 'strong', fontStyle: 'bold' },
+      { token: 'emphasis', fontStyle: 'italic' },
+      { token: 'variable.code', foreground: strip(danger) },
+      { token: 'string.fence', foreground: strip(link) },
+      { token: 'string.link', foreground: strip(link) },
+      { token: 'string.link.text', foreground: strip(fg), fontStyle: 'underline' },
+    ],
+    colors: {
+      'editor.background': bg,
+      'editor.foreground': fg,
+      'editorLineNumber.foreground': subtle,
+      'editorLineNumber.activeForeground': fg,
+      'editorGutter.background': gutter,
+      'editor.lineHighlightBackground': lineHighlight,
+      'editor.selectionBackground': selection,
+      'editorCursor.foreground': brand,
+      'editorIndentGuide.background1': border,
+      'editorWidget.background': bg,
+      'editorWidget.border': dark ? borderStrong : border,
+      'menu.background': dark ? gutter : bg,
+      'menu.foreground': fg,
+      'menu.selectionBackground': selection,
+      'menu.selectionForeground': fg,
+      'menu.separatorBackground': border,
+      'menu.border': borderStrong,
+    },
+  });
+}
 
 export interface FoldingSpan {
   /** 1-based start line (Monaco convention). */
@@ -297,93 +419,8 @@ export function registerMarkdown2Language(monaco: typeof Monaco): void {
     },
   });
 
-  // Ink & Vellum light theme
-  monaco.editor.defineTheme('m2-light', {
-    base: 'vs',
-    inherit: true,
-    rules: [
-      { token: 'keyword.heading', foreground: '8a5d14', fontStyle: 'bold' },
-      { token: 'keyword.resource', foreground: '0f6b5f', fontStyle: 'bold' },
-      { token: 'type.identifier.resource', foreground: 'b4441c', fontStyle: 'bold' },
-      { token: 'attribute.name', foreground: '0f6b5f' },
-      { token: 'string.attr', foreground: '8a5d14' },
-      { token: 'variable.payload', foreground: '5a5363' },
-      { token: 'comment.wrapper', foreground: '9a92a3', fontStyle: 'italic' },
-      { token: 'comment.quote', foreground: '706979', fontStyle: 'italic' },
-      { token: 'comment.strike', foreground: '8e8698', fontStyle: 'strikethrough' },
-      { token: 'keyword.list', foreground: 'b0802a', fontStyle: 'bold' },
-      { token: 'keyword.table', foreground: 'b0802a' },
-      { token: 'meta.separator', foreground: 'b0802a' },
-      { token: 'strong', fontStyle: 'bold' },
-      { token: 'emphasis', fontStyle: 'italic' },
-      { token: 'variable.code', foreground: 'b4441c' },
-      { token: 'string.fence', foreground: '0f6b5f' },
-      { token: 'string.link', foreground: '0f6b5f' },
-      { token: 'string.link.text', foreground: '2a2733', fontStyle: 'underline' },
-    ],
-    colors: {
-      'editor.background': '#fbf8f2',
-      'editor.foreground': '#2a2733',
-      'editorLineNumber.foreground': '#9a92a3',
-      'editorLineNumber.activeForeground': '#2a2733',
-      'editorGutter.background': '#f3eee4',
-      'editor.lineHighlightBackground': '#f3eee480',
-      'editor.selectionBackground': '#f3e4c3',
-      'editorCursor.foreground': '#b0802a',
-      'editorIndentGuide.background1': '#e0d7c7',
-      'editorWidget.background': '#fbf8f2',
-      'editorWidget.border': '#e0d7c7',
-      'menu.background': '#fbf8f2',
-      'menu.foreground': '#2a2733',
-      'menu.selectionBackground': '#f3e4c3',
-      'menu.selectionForeground': '#2a2733',
-      'menu.separatorBackground': '#e0d7c7',
-      'menu.border': '#cbbfa9',
-    },
-  });
-
-  // Ink & Vellum dark theme
-  monaco.editor.defineTheme('m2-dark', {
-    base: 'vs-dark',
-    inherit: true,
-    rules: [
-      { token: 'keyword.heading', foreground: 'e5b75e', fontStyle: 'bold' },
-      { token: 'keyword.resource', foreground: '57c0ac', fontStyle: 'bold' },
-      { token: 'type.identifier.resource', foreground: 'ef7c55', fontStyle: 'bold' },
-      { token: 'attribute.name', foreground: '57c0ac' },
-      { token: 'string.attr', foreground: 'e5b75e' },
-      { token: 'variable.payload', foreground: 'b5adc0' },
-      { token: 'comment.wrapper', foreground: '756d80', fontStyle: 'italic' },
-      { token: 'comment.quote', foreground: '9c94a5', fontStyle: 'italic' },
-      { token: 'comment.strike', foreground: '7f7889', fontStyle: 'strikethrough' },
-      { token: 'keyword.list', foreground: 'd9a84e', fontStyle: 'bold' },
-      { token: 'keyword.table', foreground: 'd9a84e' },
-      { token: 'meta.separator', foreground: 'd9a84e' },
-      { token: 'strong', fontStyle: 'bold' },
-      { token: 'emphasis', fontStyle: 'italic' },
-      { token: 'variable.code', foreground: 'ef7c55' },
-      { token: 'string.fence', foreground: '57c0ac' },
-      { token: 'string.link', foreground: '57c0ac' },
-      { token: 'string.link.text', foreground: 'e6e0d3', fontStyle: 'underline' },
-    ],
-    colors: {
-      'editor.background': '#1b1a22',
-      'editor.foreground': '#e6e0d3',
-      'editorLineNumber.foreground': '#6e6778',
-      'editorLineNumber.activeForeground': '#e6e0d3',
-      'editorGutter.background': '#22202a',
-      'editor.lineHighlightBackground': '#27242f99',
-      'editor.selectionBackground': '#3a2f1a',
-      'editorCursor.foreground': '#d9a84e',
-      'editorIndentGuide.background1': '#2f2c38',
-      'editorWidget.background': '#1b1a22',
-      'editorWidget.border': '#443f4f',
-      'menu.background': '#22202a',
-      'menu.foreground': '#e6e0d3',
-      'menu.selectionBackground': '#3a2f1a',
-      'menu.selectionForeground': '#e6e0d3',
-      'menu.separatorBackground': '#2f2c38',
-      'menu.border': '#443f4f',
-    },
-  });
+  // Register a Monaco theme for every theme in the ThemeCAD manifest.
+  for (const t of themes) {
+    defineMonacoTheme(monaco, t);
+  }
 }

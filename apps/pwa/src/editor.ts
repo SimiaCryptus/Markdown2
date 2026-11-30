@@ -3,7 +3,7 @@ import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
 import 'monaco-editor/esm/vs/editor/editor.all.js';
 import 'monaco-editor/esm/vs/basic-languages/monaco.contribution.js';
 import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
-import { LANGUAGE_ID, registerMarkdown2Language } from './language.js';
+import { LANGUAGE_ID, monacoThemeName, registerMarkdown2Language } from './language.js';
 import {
   decodeRawSelection,
   decodeResourceBlock,
@@ -56,7 +56,7 @@ export interface WrapPromptResult {
 
 export interface SourceEditorOptions {
   container: HTMLElement;
-  dark: boolean;
+  themeId: string;
   onChange: () => void;
   onCursorChange: (info: CursorInfo) => void;
   onLineClick: (line0: number) => void;
@@ -70,7 +70,7 @@ export interface SourceEditor {
   getValue(): string;
   setValue(text: string): void;
   focus(): void;
-  setTheme(dark: boolean): void;
+  setTheme(themeId: string): void;
   setDiagnostics(diags: readonly Diagnostic[]): void;
   jumpToLine(line0: number, selectLine?: boolean): void;
   layout(): void;
@@ -84,7 +84,7 @@ export function createSourceEditor(opts: SourceEditorOptions): SourceEditor {
   const editor = monaco.editor.create(opts.container, {
     value: '',
     language: LANGUAGE_ID,
-    theme: opts.dark ? 'm2-dark' : 'm2-light',
+    theme: monacoThemeName(opts.themeId),
     automaticLayout: true,
     folding: true,
     showFoldingControls: 'mouseover',
@@ -408,8 +408,8 @@ export function createSourceEditor(opts: SourceEditorOptions): SourceEditor {
       opts.onCursorChange(getCursorInfo());
     },
     focus: () => editor.focus(),
-    setTheme: (dark: boolean) => {
-      monaco.editor.setTheme(dark ? 'm2-dark' : 'm2-light');
+    setTheme: (themeId: string) => {
+      monaco.editor.setTheme(monacoThemeName(themeId));
     },
     setDiagnostics: (diags: readonly Diagnostic[]) => {
       const model = getModel();

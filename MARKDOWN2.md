@@ -150,6 +150,7 @@ BIG
 | `geojson` | `application/geo+json` |
 | `tartlet` | `text/vnd.tartlet` |
 | `datacalc` | `text/vnd.datacalc` |
+| `rts`, `observatory`, `r-live` | `text/vnd.rts` |
 | `ts`, `js`, `python`, `bash`, `rust`, `go`, … | code view in Monaco |
 
 - Fences have no resource behind them, so no *Load…* button. Network-dependent fences draw only once the origin is allowed globally.
@@ -189,6 +190,7 @@ BIG
 | `application/geo+json` | MapLibre map (network, waits) |
 | `text/vnd.tartlet` | Tartlet music sketch with a player, sandboxed |
 | `text/vnd.datacalc`, `application/vnd.datacalc+json` | Live DataCalculator workbook (form, grids), sandboxed |
+| `text/vnd.rts`, `text/vnd.observatory.r` | Live R / Observatory statistical component (WebR, network, waits) |
 | `text/css` with `rel="stylesheet"` | Document styles |
 | anything else | Fallback stub (shown, not dropped) |
 

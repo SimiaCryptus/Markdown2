@@ -5,12 +5,13 @@ import { describe, expect, it } from 'vitest';
 import { createRegistry } from '../src/decoders.js';
 import {
   GCHART_ORIGIN,
+  WEBR_ORIGIN,
   codeFence,
   createHandlers,
   monacoLanguage,
   pageTarget,
   remoteNeed,
-   x3dHandler,
+  x3dHandler,
 } from '../src/handlers.js';
 import { runPipeline } from '../src/pipeline.js';
 
@@ -146,6 +147,50 @@ describe('Google Charts', () => {
   });
   it('reject invalid descriptions', async () => {
     const bad = '<<<C type="application/vnd.google.charts+json"\n{"chartType":"x y","data":[[1]]}\nC\n';
+    expect((await run(bad)).html).toContain('handler-error');
+  });
+});
+
+describe('R components (RTS / Observatory)', () => {
+  const rCode = 'x <- c(1, 2, 3)\nmean(x) # <tag>';
+  const src = `<<<STAT type="text/vnd.rts" title="Mean demo" rts-mode="manual" rts-code="show" rts-window="now-1h"\n${rCode}\nSTAT\n`;
+
+  it('show escaped R source and stay unloaded until webr.r-wasm.org is allowed', async () => {
+    const { html } = await run(src);
+    expect(html).toContain('m2-frame-host m2-rts');
+    expect(html).toContain('&lt;tag&gt;');
+    expect(html).toContain('m2-load-slot');
+    expect(html).not.toContain('data-m2-frame="rts"');
+    expect(remoteNeed('text/vnd.rts', enc(rCode))?.origin).toBe(WEBR_ORIGIN);
+    expect(remoteNeed('text/vnd.observatory.r', enc(rCode))?.origin).toBe(WEBR_ORIGIN);
+  });
+
+  it('mount an opaque-origin sandbox frame with options once allowed', async () => {
+    const allowed = createHandlers({ remoteAllowed: (_n, origin) => origin === WEBR_ORIGIN });
+    const { html } = await runPipeline(src, { registry: createRegistry(), grants: new GrantSet(), handlers: allowed });
+    expect(html).toContain('data-m2-frame="rts"');
+    expect(html).toContain('src="/sandbox/rts.html"');
+    expect(html).toContain('sandbox="allow-scripts"');
+    expect(html).not.toContain('allow-same-origin');
+    expect(html).toContain('title="Mean demo"');
+    expect(html).toContain('&quot;mode&quot;:&quot;manual&quot;');
+    expect(html).toContain('&quot;start&quot;:&quot;now-1h&quot;');
+    expect(html).toContain('&quot;showCode&quot;:true');
+  });
+
+  it('supports rts, observatory, and r-live compatibility fences while keeping plain r as code', async () => {
+    const allowed = createHandlers({ remoteAllowed: (_n, origin) => origin === WEBR_ORIGIN });
+    const runAllowed = (md: string) =>
+      runPipeline(md, { registry: createRegistry(), grants: new GrantSet(), handlers: allowed, codeFence });
+
+    expect((await runAllowed('```rts\nsummary(1:10)\n```\n')).html).toContain('data-m2-frame="rts"');
+    expect((await runAllowed('```observatory\nmetrics("cpu")\n```\n')).html).toContain('data-m2-frame="rts"');
+    expect((await runAllowed('```r-live\n1 + 1\n```\n')).html).toContain('data-m2-frame="rts"');
+    expect((await runAllowed('```r\n1 + 1\n```\n')).html).toContain('data-m2-frame="code"');
+  });
+
+  it('rejects invalid UTF-8 with handler-error', async () => {
+    const bad = '<<<R type="text/vnd.rts" encoding="base64"\n/w==\nR\n';
     expect((await run(bad)).html).toContain('handler-error');
   });
 });

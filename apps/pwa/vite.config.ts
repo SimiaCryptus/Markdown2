@@ -27,6 +27,25 @@ const datacalcEntry = here('../../../DataCalculator/src/index.ts');
 const datacalcAlias: Record<string, string> = existsSync(datacalcEntry) ? { '@datacalc/core': datacalcEntry } : {};
 
 /**
+ * RTS / Observatory (live R components via WebR) is bundled from the sibling
+ * `RTS/` folder through relative paths: each `@observatory/<pkg>` resolves to
+ * its TypeScript source.
+ */
+const rtsPkgs = here('../../../RTS/packages/');
+const rtsAlias: Record<string, string> = existsSync(rtsPkgs)
+  ? {
+      ...(existsSync(`${rtsPkgs}gcx-adapter/src/demo-source.ts`)
+        ? { '@observatory/gcx-adapter/demo': `${rtsPkgs}gcx-adapter/src/demo-source.ts` }
+        : {}),
+      ...Object.fromEntries(
+        readdirSync(rtsPkgs)
+          .filter((name) => existsSync(`${rtsPkgs}${name}/src/index.ts`))
+          .map((name) => [`@observatory/${name}`, `${rtsPkgs}${name}/src/index.ts`]),
+      ),
+    }
+  : {};
+
+/**
  * Sandboxed frames have an opaque origin ("null"), so their module scripts are
  * CORS requests. Local servers allow localhost and "null"; production gets the
  * same through a CloudFront response headers policy.
@@ -43,7 +62,11 @@ export default defineConfig({
       '@markdown2/core': here('../../packages/core/src/index.ts'),
       ...tartletAlias,
       ...datacalcAlias,
+      ...rtsAlias,
     },
+  },
+  optimizeDeps: {
+    exclude: ['webr'],
   },
   // Markdown2 root plus the repository root, which holds tartlet/ and DataCalculator/.
   server: { fs: { allow: ['../..', '../../..'] }, cors },
@@ -66,6 +89,7 @@ export default defineConfig({
         vega: here('./sandbox/vega.html'),
         tartlet: here('./sandbox/tartlet.html'),
         datacalc: here('./sandbox/datacalc.html'),
+        rts: here('./sandbox/rts.html'),
       },
     },
   },

@@ -308,7 +308,7 @@ function readEscape(s: string, i: number): [string, number] {
 function readName(s: string, i: number): { value: string; end: number } {
   let value = '';
   let j = i;
-  for (; ;) {
+  for (;;) {
     const c = s.charAt(j);
     if (isNameChar(c)) {
       value += c;
@@ -713,11 +713,23 @@ export const TYPOGRAPHY_PRESETS: Readonly<Record<TypographyPresetName, Typograph
     hyphens: 'auto',
     headings: {
       h1: { fontSize: '2.15em', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.15 },
-      h2: { fontSize: '1.55em', fontWeight: 650, letterSpacing: '-0.012em', borderBottom: '1px solid var(--md2-rule)', paddingBottom: '0.25em' },
+      h2: {
+        fontSize: '1.55em',
+        fontWeight: 650,
+        letterSpacing: '-0.012em',
+        borderBottom: '1px solid var(--md2-rule)',
+        paddingBottom: '0.25em',
+      },
       h3: { fontSize: '1.25em', fontWeight: 620 },
       h4: { fontSize: '1.06em', fontWeight: 600 },
       h5: { fontSize: '0.94em', fontWeight: 600, fontVariant: 'small-caps', letterSpacing: '0.05em' },
-      h6: { fontSize: '0.85em', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--md2-muted)' },
+      h6: {
+        fontSize: '0.85em',
+        fontWeight: 600,
+        textTransform: 'uppercase',
+        letterSpacing: '0.08em',
+        color: 'var(--md2-muted)',
+      },
     },
   },
   technical: {
@@ -728,12 +740,30 @@ export const TYPOGRAPHY_PRESETS: Readonly<Record<TypographyPresetName, Typograph
     measure: '76ch',
     hyphens: 'none',
     headings: {
-      h1: { fontSize: '2em', fontWeight: 700, letterSpacing: '-0.025em', borderBottom: '2px solid var(--md2-rule)', paddingBottom: '0.3em' },
-      h2: { fontSize: '1.45em', fontWeight: 650, letterSpacing: '-0.015em', borderBottom: '1px solid var(--md2-rule)', paddingBottom: '0.2em' },
+      h1: {
+        fontSize: '2em',
+        fontWeight: 700,
+        letterSpacing: '-0.025em',
+        borderBottom: '2px solid var(--md2-rule)',
+        paddingBottom: '0.3em',
+      },
+      h2: {
+        fontSize: '1.45em',
+        fontWeight: 650,
+        letterSpacing: '-0.015em',
+        borderBottom: '1px solid var(--md2-rule)',
+        paddingBottom: '0.2em',
+      },
       h3: { fontSize: '1.2em', fontWeight: 600 },
       h4: { fontSize: '1.05em', fontWeight: 600 },
       h5: { fontSize: '0.92em', fontWeight: 600, color: 'var(--md2-muted)' },
-      h6: { fontSize: '0.84em', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--md2-muted)' },
+      h6: {
+        fontSize: '0.84em',
+        fontWeight: 600,
+        textTransform: 'uppercase',
+        letterSpacing: '0.06em',
+        color: 'var(--md2-muted)',
+      },
     },
     blockquote: { fontStyle: 'normal' },
   },
@@ -750,7 +780,13 @@ export const TYPOGRAPHY_PRESETS: Readonly<Record<TypographyPresetName, Typograph
       h3: { fontSize: '1.15em', fontWeight: 600, marginTop: '1em', marginBottom: '0.3em' },
       h4: { fontSize: '1em', fontWeight: 600, marginTop: '0.9em', marginBottom: '0.25em' },
       h5: { fontSize: '0.9em', fontWeight: 600, marginTop: '0.8em', marginBottom: '0.2em' },
-      h6: { fontSize: '0.82em', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--md2-muted)' },
+      h6: {
+        fontSize: '0.82em',
+        fontWeight: 600,
+        textTransform: 'uppercase',
+        letterSpacing: '0.06em',
+        color: 'var(--md2-muted)',
+      },
     },
     paragraph: { marginBottom: '0.7em' },
     list: { itemGap: '0.15em' },
@@ -769,7 +805,13 @@ export const TYPOGRAPHY_PRESETS: Readonly<Record<TypographyPresetName, Typograph
       h3: { fontSize: '1.2em', fontWeight: 600, fontVariant: 'small-caps', letterSpacing: '0.03em' },
       h4: { fontSize: '1.05em', fontWeight: 600 },
       h5: { fontSize: '0.95em', fontWeight: 600, color: 'var(--md2-muted)' },
-      h6: { fontSize: '0.88em', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--md2-muted)' },
+      h6: {
+        fontSize: '0.88em',
+        fontWeight: 600,
+        textTransform: 'uppercase',
+        letterSpacing: '0.07em',
+        color: 'var(--md2-muted)',
+      },
     },
     paragraph: { marginBottom: '0.9em', textAlign: 'justify' },
   },
@@ -1057,7 +1099,9 @@ md2-tabpanel > md2-section > :last-child {
 }`;
 
 function safeCssValue(v: string | number): string {
-  return String(v).replace(/[{};<>\\\r\n]/g, '').trim();
+  return String(v)
+    .replace(/[{};<>\\\r\n]/g, '')
+    .trim();
 }
 
 function decl(prop: string, value: string | number | undefined): string {
@@ -1119,8 +1163,8 @@ export function typographyCss(options?: TypographyOptions | TypographyPresetName
       rule(
         'md2-document p',
         decl('margin-bottom', o.paragraph.marginBottom) +
-        decl('text-indent', o.paragraph.indent) +
-        decl('text-align', o.paragraph.textAlign),
+          decl('text-indent', o.paragraph.indent) +
+          decl('text-align', o.paragraph.textAlign),
       ),
     );
   }
@@ -1129,8 +1173,8 @@ export function typographyCss(options?: TypographyOptions | TypographyPresetName
       rule(
         'md2-document a',
         decl('color', o.link.color) +
-        decl('text-underline-offset', o.link.underlineOffset) +
-        decl('text-decoration-thickness', o.link.underlineThickness),
+          decl('text-underline-offset', o.link.underlineOffset) +
+          decl('text-decoration-thickness', o.link.underlineThickness),
       ),
     );
   }
@@ -1150,9 +1194,9 @@ export function typographyCss(options?: TypographyOptions | TypographyPresetName
       rule(
         'md2-document :not(pre) > code',
         decl('font-size', o.code.fontSize) +
-        decl('background', o.code.background) +
-        decl('color', o.code.color) +
-        decl('border-radius', o.code.borderRadius),
+          decl('background', o.code.background) +
+          decl('color', o.code.color) +
+          decl('border-radius', o.code.borderRadius),
       ),
     );
   }
@@ -1161,12 +1205,12 @@ export function typographyCss(options?: TypographyOptions | TypographyPresetName
       rule(
         'md2-document pre',
         decl('font-size', o.pre.fontSize) +
-        decl('line-height', o.pre.lineHeight) +
-        decl('background', o.pre.background) +
-        decl('border-left', o.pre.borderLeft) +
-        decl('border-radius', o.pre.borderRadius) +
-        decl('padding', o.pre.padding) +
-        decl('tab-size', o.pre.tabSize),
+          decl('line-height', o.pre.lineHeight) +
+          decl('background', o.pre.background) +
+          decl('border-left', o.pre.borderLeft) +
+          decl('border-radius', o.pre.borderRadius) +
+          decl('padding', o.pre.padding) +
+          decl('tab-size', o.pre.tabSize),
       ),
     );
   }
@@ -1175,10 +1219,10 @@ export function typographyCss(options?: TypographyOptions | TypographyPresetName
       rule(
         'md2-document blockquote',
         decl('border-left', o.blockquote.borderLeft) +
-        decl('background', o.blockquote.background) +
-        decl('color', o.blockquote.color) +
-        decl('font-style', o.blockquote.fontStyle) +
-        decl('padding', o.blockquote.padding),
+          decl('background', o.blockquote.background) +
+          decl('color', o.blockquote.color) +
+          decl('font-style', o.blockquote.fontStyle) +
+          decl('padding', o.blockquote.padding),
       ),
     );
   }
@@ -1188,9 +1232,7 @@ export function typographyCss(options?: TypographyOptions | TypographyPresetName
     out.push(rule('md2-document li::marker', decl('color', o.list.markerColor)));
   }
   if (o.hr) {
-    out.push(
-      rule('md2-document hr', decl('border-top-color', o.hr.color) + decl('margin', o.hr.margin)),
-    );
+    out.push(rule('md2-document hr', decl('border-top-color', o.hr.color) + decl('margin', o.hr.margin)));
   }
   if (o.table) {
     out.push(rule('md2-document table', decl('font-size', o.table.fontSize)));
@@ -1208,10 +1250,10 @@ export function typographyCss(options?: TypographyOptions | TypographyPresetName
       rule(
         'md2-tabs',
         decl('--md2-tabs-border', o.tabs.borderColor) +
-        decl('--md2-tabs-bar-bg', o.tabs.tabBackground) +
-        decl('--md2-tabs-active-color', o.tabs.activeColor) +
-        decl('--md2-tabs-active-bg', o.tabs.activeBackground) +
-        decl('--md2-tabs-radius', o.tabs.radius),
+          decl('--md2-tabs-bar-bg', o.tabs.tabBackground) +
+          decl('--md2-tabs-active-color', o.tabs.activeColor) +
+          decl('--md2-tabs-active-bg', o.tabs.activeBackground) +
+          decl('--md2-tabs-radius', o.tabs.radius),
       ),
     );
   }

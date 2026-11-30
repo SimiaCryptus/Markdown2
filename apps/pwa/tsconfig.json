@@ -17,7 +17,9 @@
     "paths": {
       "@markdown2/core": ["../../packages/core/src/index.ts"],
       "@tartlet/*": ["../../../tartlet/packages/*/src/index.ts"],
-      "@datacalc/core": ["../../../DataCalculator/src/index.ts"]
+      "@datacalc/core": ["../../../DataCalculator/src/index.ts"],
+      "@observatory/gcx-adapter/demo": ["../../../RTS/packages/gcx-adapter/dist/demo-source.d.ts"],
+      "@observatory/*": ["../../../RTS/packages/*/dist/index.d.ts"]
     }
   },
   "include": ["src", "test", "vite.config.ts"]

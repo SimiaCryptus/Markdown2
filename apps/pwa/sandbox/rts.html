@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      Opaque-origin sandbox for live R / Observatory (RTS) components.
+      WebR WebAssembly assets load from https://webr.r-wasm.org only after the
+      reader has granted permission for that origin. 'unsafe-eval' is required
+      by Emscripten EM_ASM/EM_JS dylib linking and webr::eval_js; it buys
+      nothing outside this opaque-origin frame.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://webr.r-wasm.org; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data: blob:; connect-src 'self' ws: blob: https:"
+    />
+    <title>R Component</title>
+    <style>
+      html, body { margin: 0; background: transparent; overflow: hidden; }
+      #root { width: 100%; padding: 2px; box-sizing: border-box; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/sandbox/rts.ts"></script>
+  </body>
+</html>

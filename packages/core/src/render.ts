@@ -249,7 +249,10 @@ async function renderItems(nodes: readonly ResolvedNode[], ctx: Ctx, base: numbe
   });
   const { runsByFirstId, memberIds } = findSiblingTabRuns(candidates);
 
-  const renderResource = async (n: ResolvedResource, inSiblingTabs: boolean): Promise<{ html: string; shown: ResolvedResource }> => {
+  const renderResource = async (
+    n: ResolvedResource,
+    inSiblingTabs: boolean,
+  ): Promise<{ html: string; shown: ResolvedResource }> => {
     const id = n.node.id;
     const rel = orphanSet.has(id) ? 'inline' : effectiveRel(n.node.rel);
     // "Render at most one of the two" (A.1, spec-issues #18).

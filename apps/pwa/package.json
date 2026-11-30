@@ -11,7 +11,8 @@
     "build": "tsc -p tsconfig.json --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "theme:solve": "node ../../.themecad/themecad.mjs solve ../../theme.themecad.js --strict --json"
   },
   "dependencies": {
     "@viz-js/viz": "^3.11.0",

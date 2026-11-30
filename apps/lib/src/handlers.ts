@@ -213,7 +213,8 @@ export type SandboxFrameKind =
   | 'plotly'
   | 'vega'
   | 'tartlet'
-  | 'datacalc';
+  | 'datacalc'
+  | 'rts';
 
 export interface SandboxHandlerOptions {
   /**
@@ -249,6 +250,8 @@ const CODE_TYPES: Readonly<Record<string, string>> = {
 
 const GCHART_ORIGIN = 'https://www.gstatic.com';
 const MAP_ORIGIN = 'https://tiles.openfreemap.org';
+const WEBR_ORIGIN = 'https://webr.r-wasm.org';
+const RTS_WINDOW = /^[\w.+-]{1,32}$/;
 
 function defaultSandboxBase(): string {
   try {
@@ -499,7 +502,49 @@ export function sandboxHandlers(options: SandboxHandlerOptions = {}): Md2Handler
     },
   };
 
-  return [mermaid, graphviz, math, tartlet, datacalc, plotly, vega, gchart, map, x3d, code];
+  const rts: Md2Handler = {
+    types: ['text/vnd.rts', 'text/vnd.observatory.r'],
+    remote: (bytes) => {
+      try {
+        strictUtf8(bytes);
+        return { origin: WEBR_ORIGIN, label: 'WebR runtime (webr.r-wasm.org)' };
+      } catch {
+        return null;
+      }
+    },
+    render: (bytes, ctx) => {
+      const src = strictUtf8(bytes);
+      const attrs = ctx.node?.resource.attributes;
+      const title = attrs?.get('title') ?? 'R Component';
+      const rawMode = attrs?.get('rts-mode');
+      const mode = rawMode === 'manual' ? 'manual' : 'auto';
+      const rawWindow = attrs?.get('rts-window');
+      const start = rawWindow !== undefined && RTS_WINDOW.test(rawWindow) ? rawWindow : undefined;
+      const rawCode = attrs?.get('rts-code');
+      const showCode = rawCode === 'show' ? true : rawCode === 'hide' ? false : undefined;
+      const rawEditable = attrs?.get('rts-editable');
+      const editable = rawEditable === 'false' ? false : undefined;
+      const rawNetwork = attrs?.get('rts-network');
+      const allowNetwork = rawNetwork === 'false' ? false : undefined;
+
+      const allowed = ctx.remoteAllowed(WEBR_ORIGIN);
+      if (!allowed && ctx.policy) logBlockedEmbed(ctx.policy, ctx.node, WEBR_ORIGIN, 'WebR runtime (webr.r-wasm.org)');
+      const cfg: Record<string, unknown> = { title, mode };
+      if (start !== undefined) cfg.start = start;
+      if (showCode !== undefined) cfg.showCode = showCode;
+      if (editable !== undefined) cfg.editable = editable;
+      if (allowNetwork !== undefined) cfg.allowNetwork = allowNetwork;
+
+      const note = allowed
+        ? 'Loading R component (WebR)…'
+        : 'Live R component, not loaded (requires webr.r-wasm.org). Its source is shown below.';
+      const frame = allowed ? sandboxFrameHtml(base, 'rts', src, title, JSON.stringify(cfg)) : '';
+      const slot = allowed ? '' : '<span class="m2-load-slot"></span>';
+      return `<div class="m2-frame-host m2-rts"><div class="m2-frame-fallback"><p class="m2-chart-note">${escapeHtml(note)}</p>${slot}<pre><code class="language-r">${escapeHtml(src)}</code></pre></div>${frame}</div>`;
+    },
+  };
+
+  return [mermaid, graphviz, math, tartlet, datacalc, rts, plotly, vega, gchart, map, x3d, code];
 }
 
 /** Type essence → handler, for synchronous lookup. Later entries win. */

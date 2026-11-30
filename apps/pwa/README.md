@@ -62,6 +62,12 @@
   - The handler loads the workbook to list its named values and authoring errors as escaped text; the live form
     and grids run in an opaque-origin frame (`/sandbox/datacalc.html`). Authoring errors render inside the view;
     only non-UTF-8 or oversized payloads fall back with `handler-error`.
+- **R components (RTS / Observatory)** (`public/docs/r.md`)
+  - `text/vnd.rts`, `text/vnd.observatory.r`, and ```` ```rts ```` / ```` ```observatory ```` / ```` ```r-live ````:
+    live R & Observatory statistical components powered by `@observatory/embed` from the sibling `RTS/` folder.
+  - Runs in an opaque-origin frame (`/sandbox/rts.html`) using WebR (`https://webr.r-wasm.org`). Waits for reader
+    permission before loading WebR, showing the escaped R source until allowed. Supports `rts-mode`, `rts-code`,
+    `rts-editable`, and `rts-window` attributes.
 - **Web pages and charts** (`public/docs/embeds.md`)
   - `text/uri-list`: an `https:` page on another site in a sandboxed frame (no top navigation, no referrer).
   - `application/vnd.google.charts+json`: Google Charts in an opaque-origin frame (`/sandbox/gchart.html`).

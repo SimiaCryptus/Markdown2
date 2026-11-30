@@ -47,6 +47,8 @@ import { docLinkTarget, docNameFor, fetchDocument, resolveDocUrl } from './remot
 import { SAMPLE } from './sample.js';
 import { planSave } from './save-plan.js';
 import { installTabs, revealTabPanel } from './tabs.js';
+import { tokenToHex } from './language.js';
+import { applyTheme as applyThemeManifest, defaultTheme, getTheme, themeIds, themes } from './themes.js';
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
@@ -73,6 +75,8 @@ const saveStateEl = $('save-state');
 const docNameEl = $('doc-name');
 const diagSummary = $<HTMLButtonElement>('diag-summary');
 const dropEl = $('drop');
+const themeBtn = $<HTMLButtonElement>('theme');
+const themeMenu = $('theme-menu');
 const helpBtn = $<HTMLButtonElement>('help-btn');
 const helpMenu = $('help-menu');
 
@@ -195,27 +199,104 @@ function savePrefs(): void {
 }
 
 // ---------------------------------------------------------------- workspace: theme, layout, inspector
-type Theme = 'auto' | 'light' | 'dark';
 const storedTheme = localStorage.getItem(THEME_KEY);
-let theme: Theme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'auto';
+let theme: string = storedTheme !== null && themeIds.includes(storedTheme) ? storedTheme : 'auto';
 
 const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 let sourceEditor: SourceEditor | null = null;
 
-function applyTheme(): void {
-  if (theme === 'auto') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = theme;
-  const name = theme.charAt(0).toUpperCase() + theme.slice(1);
-  $('theme-label').textContent = name;
-  $('theme').title = `Theme: ${name} (click to change)`;
-  sourceEditor?.setTheme(isDark());
+function resolvedThemeId(): string {
+  if (theme !== 'auto') return theme;
+  return colorSchemeQuery.matches && getTheme('dark') ? 'dark' : defaultTheme;
 }
 function isDark(): boolean {
-  return theme === 'dark' || (theme === 'auto' && colorSchemeQuery.matches);
+  return getTheme(resolvedThemeId())?.colorScheme === 'dark';
+}
+function applyTheme(): void {
+  applyThemeManifest(theme === 'auto' ? null : theme);
+  const resolved = getTheme(resolvedThemeId());
+  const dark = resolved?.colorScheme === 'dark';
+  document.documentElement.dataset.colorScheme = dark ? 'dark' : 'light';
+  const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.content = tokenToHex(resolved?.tokens['--color-header-bg'], '#1c1a24');
+  }
+  const label = theme === 'auto' ? 'Auto' : (resolved?.label ?? theme);
+  $('theme-label').textContent = label;
+  themeBtn.title = `Color theme: ${label}`;
+  sourceEditor?.setTheme(resolvedThemeId());
+}
+function makeSwatches(colors: readonly string[]): HTMLSpanElement {
+  const wrap = el('span', 'theme-swatches');
+  wrap.setAttribute('aria-hidden', 'true');
+  for (const hex of colors) {
+    const dot = el('span', 'theme-swatch');
+    dot.style.background = hex;
+    wrap.append(dot);
+  }
+  return wrap;
+}
+function renderThemeMenu(): void {
+  themeMenu.replaceChildren();
+  themeMenu.append(el('div', 'menu-head', 'Color theme'));
+  const selectTheme = (id: string): void => {
+    theme = id;
+    localStorage.setItem(THEME_KEY, theme);
+    applyTheme();
+    closeThemeMenu(true);
+    void refresh(); // frames pick up the new theme
+  };
+  const autoItem = el('button', 'menu-item theme-item');
+  autoItem.type = 'button';
+  autoItem.setAttribute('role', 'menuitemradio');
+  autoItem.setAttribute('aria-checked', String(theme === 'auto'));
+  const lightSwatches = getTheme(defaultTheme)?.swatches;
+  const darkSwatches = getTheme('dark')?.swatches;
+  const autoText = el('span', 'theme-item-text');
+  autoText.append(el('span', 'menu-title', 'Auto'), el('span', 'menu-sub', 'Follow system appearance'));
+  autoItem.append(
+    makeSwatches([lightSwatches?.canvas ?? '#ebe4d6', darkSwatches?.canvas ?? '#121117', lightSwatches?.brand ?? '#b0802a']),
+    autoText,
+  );
+  autoItem.addEventListener('click', () => {
+    selectTheme('auto');
+  });
+  themeMenu.append(autoItem, el('div', 'menu-sep'));
+
+  for (const t of themes) {
+    const item = el('button', 'menu-item theme-item');
+    item.type = 'button';
+    item.setAttribute('role', 'menuitemradio');
+    item.setAttribute('aria-checked', String(theme === t.id));
+    const textWrap = el('span', 'theme-item-text');
+    textWrap.append(
+      el('span', 'menu-title', t.label),
+      el('span', 'menu-sub', t.colorScheme === 'dark' ? 'Dark' : 'Light'),
+    );
+    item.append(makeSwatches([t.swatches.canvas, t.swatches.brand, t.swatches.text]), textWrap);
+    item.addEventListener('click', () => {
+      selectTheme(t.id);
+    });
+    themeMenu.append(item);
+  }
+}
+function openThemeMenu(): void {
+  closeHelpMenu();
+  renderThemeMenu();
+  themeMenu.hidden = false;
+  themeBtn.setAttribute('aria-expanded', 'true');
+  const active = themeMenu.querySelector<HTMLButtonElement>('[aria-checked="true"]');
+  (active ?? themeMenu.querySelector<HTMLButtonElement>('.menu-item'))?.focus();
+}
+function closeThemeMenu(restoreFocus = false): void {
+  if (themeMenu.hidden) return;
+  themeMenu.hidden = true;
+  themeBtn.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) themeBtn.focus();
 }
 colorSchemeQuery.addEventListener('change', () => {
   if (theme === 'auto') {
-    sourceEditor?.setTheme(isDark());
+    applyTheme();
     void refresh();
   }
 });
@@ -658,9 +739,9 @@ function glow(target: HTMLElement): void {
   if (reduceMotion.matches) return;
   target.animate(
     [
-      { boxShadow: '0 0 0 0 rgba(200, 151, 63, 0)' },
-      { boxShadow: '0 0 0 6px rgba(200, 151, 63, 0.45)' },
-      { boxShadow: '0 0 0 0 rgba(200, 151, 63, 0)' },
+      { boxShadow: '0 0 0 0 transparent' },
+      { boxShadow: '0 0 0 6px color-mix(in oklab, var(--color-brand) 45%, transparent)' },
+      { boxShadow: '0 0 0 0 transparent' },
     ],
     { duration: 1400, easing: 'ease-out' },
   );
@@ -1328,7 +1409,7 @@ function closeHelpMenu(focusButton = false): void {
 // ---------------------------------------------------------------- wiring
 sourceEditor = createSourceEditor({
   container: editorHost,
-  dark: isDark(),
+  themeId: resolvedThemeId(),
   onChange: () => {
     updateSaveState();
     schedule();
@@ -1362,15 +1443,35 @@ $('user-styles').addEventListener('click', editUserStyles);
 $('inspector-toggle').addEventListener('click', () => {
   setInspector(document.body.dataset.inspector !== 'open');
 });
-$('theme').addEventListener('click', () => {
-  theme = theme === 'auto' ? 'light' : theme === 'light' ? 'dark' : 'auto';
-  localStorage.setItem(THEME_KEY, theme);
-  applyTheme();
-  void refresh(); // frames pick up the new theme
+themeBtn.addEventListener('click', () => {
+  if (themeMenu.hidden) openThemeMenu();
+  else closeThemeMenu();
+});
+themeMenu.addEventListener('keydown', (e) => {
+  const items = [...themeMenu.querySelectorAll<HTMLButtonElement>('.menu-item')];
+  if (items.length === 0) return;
+  const at = items.findIndex((b) => b === document.activeElement);
+  let next: number;
+  if (e.key === 'ArrowDown') next = (at + 1) % items.length;
+  else if (e.key === 'ArrowUp') next = at <= 0 ? items.length - 1 : at - 1;
+  else if (e.key === 'Home') next = 0;
+  else if (e.key === 'End') next = items.length - 1;
+  else if (e.key === 'Escape') {
+    e.preventDefault();
+    closeThemeMenu(true);
+    return;
+  } else if (e.key === 'Tab') {
+    closeThemeMenu();
+    return;
+  } else return;
+  e.preventDefault();
+  items[next]?.focus();
 });
 helpBtn.addEventListener('click', () => {
-  if (helpMenu.hidden) openHelpMenu();
-  else closeHelpMenu();
+  if (helpMenu.hidden) {
+    closeThemeMenu();
+    openHelpMenu();
+  } else closeHelpMenu();
 });
 helpMenu.addEventListener('keydown', (e) => {
   const items = [...helpMenu.querySelectorAll<HTMLButtonElement>('.menu-item')];
@@ -1393,9 +1494,10 @@ helpMenu.addEventListener('keydown', (e) => {
   items[next]?.focus();
 });
 document.addEventListener('pointerdown', (e) => {
-  if (helpMenu.hidden) return;
   const t = e.target;
-  if (t instanceof Node && !helpMenu.contains(t) && !helpBtn.contains(t)) closeHelpMenu();
+  if (!(t instanceof Node)) return;
+  if (!helpMenu.hidden && !helpMenu.contains(t) && !helpBtn.contains(t)) closeHelpMenu();
+  if (!themeMenu.hidden && !themeMenu.contains(t) && !themeBtn.contains(t)) closeThemeMenu();
 });
 diagSummary.addEventListener('click', () => {
   openInspectorAt('diag');
@@ -1435,6 +1537,10 @@ const isTyping = (t: EventTarget | null): boolean =>
 
 document.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
+  if (e.key === 'Escape' && !themeMenu.hidden) {
+    closeThemeMenu(true);
+    return;
+  }
   if (e.key === 'Escape' && !helpMenu.hidden) {
     closeHelpMenu(true);
     return;

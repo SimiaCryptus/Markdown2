@@ -52,7 +52,8 @@ export type FrameKind =
   | 'plotly'
   | 'vega'
   | 'tartlet'
-  | 'datacalc';
+  | 'datacalc'
+  | 'rts';
 
 /** Fence info-string names → Monaco language ids (basic languages only). */
 const LANGS: Readonly<Record<string, string>> = {
@@ -325,6 +326,14 @@ export const GCHART_ORIGIN = 'https://www.gstatic.com';
 export const GEOJSON_TYPE = 'application/geo+json';
 /** OpenFreeMap serves styles, tiles, glyphs and sprites from this one origin. */
 export const MAP_ORIGIN = 'https://tiles.openfreemap.org';
+/** Provisional media types for live R / Observatory (RTS) components. */
+export const RTS_TYPE = 'text/vnd.rts';
+export const RTS_OBSERVATORY_TYPE = 'text/vnd.observatory.r';
+export const RTS_TYPES: readonly string[] = [RTS_TYPE, RTS_OBSERVATORY_TYPE];
+/** WebR fetches its WebAssembly runtime from this origin inside the opaque sandbox. */
+export const WEBR_ORIGIN = 'https://webr.r-wasm.org';
+const MAX_RTS = 200_000;
+const RTS_WINDOW = /^[\w.+-]{1,32}$/;
 const MAX_GEOJSON_BYTES = 5_000_000;
 const SHOWN_FEATURES = 50;
 
@@ -408,6 +417,15 @@ export function remoteNeed(type: string | undefined, bytes: Uint8Array, appOrigi
     try {
       parseGeo(bytes);
       return { origin: MAP_ORIGIN, label: 'OpenFreeMap (tiles.openfreemap.org)' };
+    } catch {
+      return null;
+    }
+  }
+  if (t === RTS_TYPE || t === RTS_OBSERVATORY_TYPE) {
+    try {
+      if (bytes.length > MAX_RTS) return null;
+      strictUtf8(bytes);
+      return { origin: WEBR_ORIGIN, label: 'WebR runtime (webr.r-wasm.org)' };
     } catch {
       return null;
     }
@@ -627,6 +645,50 @@ export const vegaLiteHandler: Handler = {
 };
 
 
+function rtsHandler(o: PwaHandlerOptions): Handler {
+  return {
+    types: RTS_TYPES,
+    capabilities: ['view'],
+    render: (bytes, ctx) =>
+      new Promise<string>((resolve) => {
+        if (bytes.length > MAX_RTS) throw new Error('R component too large');
+        const src = strictUtf8(bytes);
+        const attrs = ctx.node?.resource.attributes;
+        const title = attrs?.get('title') ?? 'R Component';
+        const rawMode = attrs?.get('rts-mode');
+        const mode = rawMode === 'manual' ? 'manual' : 'auto';
+        const rawWindow = attrs?.get('rts-window');
+        const start = rawWindow !== undefined && RTS_WINDOW.test(rawWindow) ? rawWindow : undefined;
+        const rawCode = attrs?.get('rts-code');
+        const showCode = rawCode === 'show' ? true : rawCode === 'hide' ? false : undefined;
+        const rawEditable = attrs?.get('rts-editable');
+        const editable = rawEditable === 'false' ? false : undefined;
+        const rawNetwork = attrs?.get('rts-network');
+        const allowNetwork = rawNetwork === 'false' ? false : undefined;
+
+        const allowed = o.remoteAllowed?.(ctx.node, WEBR_ORIGIN) ?? false;
+        if (!allowed) {
+          const p = o.policy?.();
+          if (p) logBlockedEmbed(p, ctx.node, WEBR_ORIGIN, 'WebR runtime (webr.r-wasm.org)');
+        }
+        const cfg: Record<string, unknown> = { title, mode };
+        if (start !== undefined) cfg.start = start;
+        if (showCode !== undefined) cfg.showCode = showCode;
+        if (editable !== undefined) cfg.editable = editable;
+        if (allowNetwork !== undefined) cfg.allowNetwork = allowNetwork;
+
+        const note = allowed
+          ? 'Loading R component (WebR)…'
+          : 'Live R component, not loaded (requires webr.r-wasm.org). Its source is shown below.';
+        const frame = allowed ? frameHtml('rts', src, title, JSON.stringify(cfg)) : '';
+        const slot = allowed ? '' : '<span class="m2-load-slot"></span>';
+        resolve(
+          `<div class="m2-frame-host m2-rts"><div class="m2-frame-fallback"><p class="m2-chart-note">${escapeHtml(note)}</p>${slot}<pre><code class="language-r">${escapeHtml(src)}</code></pre></div>${frame}</div>`,
+        );
+      }),
+  };
+}
+
 export function createHandlers(o: PwaHandlerOptions = {}): HandlerRegistry {
   const r = defaultHandlers();
   for (const h of [
@@ -638,6 +700,7 @@ export function createHandlers(o: PwaHandlerOptions = {}): HandlerRegistry {
     x3dHandler,
     tartletHandler,
     datacalcHandler,
+    rtsHandler(o),
     pageHandler(o),
     chartHandler(o),
     mapHandler(o),

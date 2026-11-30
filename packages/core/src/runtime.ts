@@ -27,6 +27,11 @@ export const DID_YOU_MEAN: Readonly<Record<string, string>> = {
   'text/datacalc': 'text/vnd.datacalc',
   'text/x-datacalc': 'text/vnd.datacalc',
   'application/datacalc+json': 'application/vnd.datacalc+json',
+  'text/rts': 'text/vnd.rts',
+  'text/x-rts': 'text/vnd.rts',
+  'text/observatory': 'text/vnd.rts',
+  'text/r': 'text/vnd.rts',
+  'text/x-r': 'text/vnd.rts',
 };
 
 /** Media type essence; comparison stays exact, no content is inspected. */

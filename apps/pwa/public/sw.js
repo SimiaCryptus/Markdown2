@@ -1,6 +1,6 @@
 // Barebones offline support: network first, cache fallback, same-origin GETs only.
 // Remote `uri` resources are cross-origin and are never cached here.
-const CACHE = 'm2-v10';
+const CACHE = 'm2-v11';
 const SHELL = [
   '/',
   '/index.html',
@@ -19,6 +19,7 @@ const SHELL = [
   '/docs/charts.md',
   '/docs/calculators.md',
   '/docs/music.md',
+  '/docs/r.md',
   '/docs/community.md',
   '/docs/data/planets.csv',
 ];
