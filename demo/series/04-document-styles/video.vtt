@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:03.318 --> 00:00:13.078
+Markdown2 documents can carry ordinary CSS in stylesheet resources, giving readers named choices and toggles while keeping the reader in complete control.
+
+2
+00:00:13.693 --> 00:00:24.333
+In the Styles tab, this document offers a Page tint choice. Switching between Paper, Sepia, and Night updates the page immediately and remembers your preference by name.
+
+3
+00:00:24.938 --> 00:00:32.698
+A single-member style group acts as a switch. Turning on Summary mode hides every detailed nested document in one click.
+
+4
+00:00:33.301 --> 00:00:42.261
+Resources can also render as accessible tab groups, either from consecutive siblings or from top-level headings inside a single Markdown resource.
+
+5
+00:00:42.860 --> 00:00:51.980
+Press Unstyled in the toolbar — or Control Shift U — to strip every document stylesheet at once. The words and structure stay intact.
+
+6
+00:00:52.587 --> 00:00:59.147
+You can also open My styles to define your own user CSS that takes priority over every document.
+

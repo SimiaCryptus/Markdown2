@@ -1,0 +1,24 @@
+1
+00:00:03,225 --> 00:00:13,785
+Opening a Markdown2 document grants nothing automatically. Encrypted sections, remote links, and corrupted payloads all stay sealed and visible as labelled cards.
+
+2
+00:00:14,388 --> 00:00:24,628
+In the Resources tab, you can see the age-encrypted launch plan marked locked, the remote icon waiting for permission, and the corrupted attachment safely failed closed.
+
+3
+00:00:25,110 --> 00:00:33,430
+Click Unlock on the encrypted card and enter the passphrase. Keys stay strictly in memory for this browser tab and never touch disk.
+
+4
+00:00:33,887 --> 00:00:41,407
+The nested Markdown document decrypts live right inside the page, complete with its own headings and interactive milestone table.
+
+5
+00:00:42,005 --> 00:00:49,925
+Meanwhile, the linked icon still requires its own separate approval — unlocking one resource never grants permission to another.
+
+6
+00:00:50,581 --> 00:00:59,461
+Click Forget keys in the toolbar to purge every key and grant from memory immediately. The confidential section seals right back into a locked card.
+
