@@ -57,7 +57,8 @@ const LAB_SAMPLES = {
     title: 'Concentric',
     text: `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">${Array.from(
       { length: 12 },
-      (_, i) => `<circle cx="80" cy="80" r="${76 - i * 6}" fill="${i % 2 ? '#0f6b5f' : '#b0802a'}"/>`,
+      (_, i) =>
+        `<circle cx="80" cy="80" r="${76 - i * 6}" fill="${i % 2 ? '#0f6b5f' : '#b0802a'}"/>`
     ).join('')}</svg>`,
   },
   tartlet: {
@@ -143,12 +144,13 @@ async function demoLab() {
     if (enc !== 'none') parts.push(`Encoded in ${ms(encodeMs)}.`);
     if (collisions > 0) {
       parts.push(
-        `The payload already holds ${collisions === 1 ? 'a line' : `${collisions} lines`} that would end the block early, so the terminator became ${token} instead of ${cleanBase}.`,
+        `The payload already holds ${collisions === 1 ? 'a line' : `${collisions} lines`} that would end the block early, so the terminator became ${token} instead of ${cleanBase}.`
       );
     } else {
       parts.push(`Terminator: ${token}.`);
     }
-    if (enc === 'age') parts.push('The view below stays locked until you unlock it with the passphrase.');
+    if (enc === 'age')
+      parts.push('The view below stays locked until you unlock it with the passphrase.');
     $('lab-stats').textContent = parts.join(' ');
 
     if (url) URL.revokeObjectURL(url);
@@ -156,7 +158,11 @@ async function demoLab() {
     $('lab-download').href = url;
 
     if (!view) {
-      view = mount($('lab-view'), src, { baseUrl: location.href, handlers: allHandlers, consent: defaultConsent });
+      view = mount($('lab-view'), src, {
+        baseUrl: location.href,
+        handlers: allHandlers,
+        consent: defaultConsent,
+      });
       await view.ready;
     } else {
       await view.update(src);
@@ -201,7 +207,10 @@ function dollsSource(depth, same) {
   const coreTok = same ? 'DOC' : 'CORE';
   let inner = `<<<${coreTok} type="text/plain" title="The core"\nYou reached the core, ${depth} document${depth === 1 ? '' : 's'} down.\n${coreTok}`;
   for (let k = depth; k >= 1; k--) {
-    const line = k === depth ? 'The innermost document.' : `Each level is a whole document. ${depth - k} more inside.`;
+    const line =
+      k === depth
+        ? 'The innermost document.'
+        : `Each level is a whole document. ${depth - k} more inside.`;
     inner = `<<<${tok(k)} type="text/markdown" title="Level ${k} of ${depth}"\n**Level ${k}.** ${line}\n\n${inner}\n${tok(k)}`;
   }
   return `# Matryoshka\n\n${inner}\n\nBack at the surface.\n`;

@@ -17,12 +17,15 @@
   <body>
     <header class="top sub-top">
       <div class="wrap">
-        <p class="kicker"><a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span></p>
+        <p class="kicker">
+          <a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span>
+        </p>
         <h1>Interactive Playground: one primitive, thirteen scenes</h1>
         <p class="lede">
-          Pick a scene and then break it. The center view is <code>mount()</code> with <code>sandboxHandlers()</code>:
-          a shadow root with its own permission controls. The panel on the right is your app, driving the same view through its API.
-          The demo passphrase is <code>markdown2</code>.
+          Pick a scene and then break it. The center view is <code>mount()</code> with
+          <code>sandboxHandlers()</code>: a shadow root with its own permission controls. The panel
+          on the right is your app, driving the same view through its API. The demo passphrase is
+          <code>markdown2</code>.
         </p>
         <nav class="toc" aria-label="Showcase pages">
           <span class="toc-label">Start</span>
@@ -53,7 +56,8 @@
         <div class="live-grid">
           <div class="live-editor">
             <label for="live-src" class="label">Source</label>
-            <textarea id="live-src" spellcheck="false" autocapitalize="off" wrap="off">Preparing encrypted examples…</textarea>
+            <textarea id="live-src" spellcheck="false" autocapitalize="off" wrap="off">
+Preparing encrypted examples…</textarea>
             <div class="row">
               <button id="reset-src" type="button" class="btn">Reset scene</button>
               <span id="play-time" class="note"></span>
@@ -71,13 +75,21 @@
               <option value="once">Auto: remote once, batches yes, keys ask</option>
               <option value="deny">Deny everything, silently</option>
             </select>
-            <label class="check"><input type="checkbox" id="doc-styles" checked /> Document styles</label>
+            <label class="check"
+              ><input type="checkbox" id="doc-styles" checked /> Document styles</label
+            >
             <div class="row">
               <button id="forget" type="button" class="btn">Forget keys</button>
               <button id="app-unlock" type="button" class="btn">Unlock with the app's key</button>
             </div>
             <form id="allow-form" class="row">
-              <input id="allow-input" type="url" placeholder="https://www.openstreetmap.org" aria-label="Origin to trust" required />
+              <input
+                id="allow-input"
+                type="url"
+                placeholder="https://www.openstreetmap.org"
+                aria-label="Origin to trust"
+                required
+              />
               <button class="btn" type="submit">Trust origin</button>
             </form>
             <p id="allow-error" class="err" hidden></p>
@@ -85,14 +97,26 @@
             <ul id="origins" class="list"></ul>
 
             <div class="tabs" role="tablist" aria-label="Inspector">
-              <button type="button" class="tab" role="tab" aria-selected="true" data-tab="res">Resources <small id="live-diags"></small></button>
-              <button type="button" class="tab" role="tab" aria-selected="false" data-tab="xray">X-ray</button>
-              <button type="button" class="tab" role="tab" aria-selected="false" data-tab="log">Consent log</button>
+              <button type="button" class="tab" role="tab" aria-selected="true" data-tab="res">
+                Resources <small id="live-diags"></small>
+              </button>
+              <button type="button" class="tab" role="tab" aria-selected="false" data-tab="xray">
+                X-ray
+              </button>
+              <button type="button" class="tab" role="tab" aria-selected="false" data-tab="log">
+                Consent log
+              </button>
             </div>
             <div data-pane="res" role="tabpanel">
               <div class="table-wrap">
                 <table id="res-table">
-                  <thead><tr><th>Resource</th><th>State</th><th>Actions</th></tr></thead>
+                  <thead>
+                    <tr>
+                      <th>Resource</th>
+                      <th>State</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
                   <tbody></tbody>
                 </table>
               </div>
@@ -104,7 +128,9 @@
               <ul id="play-diags" class="diags"></ul>
             </div>
             <div data-pane="log" role="tabpanel" hidden>
-              <ol id="consent-log" class="list log"><li class="muted">No requests yet.</li></ol>
+              <ol id="consent-log" class="list log">
+                <li class="muted">No requests yet.</li>
+              </ol>
             </div>
           </aside>
         </div>

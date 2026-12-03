@@ -1,6 +1,7 @@
 ---
 title: Web pages and charts
 ---
+
 # Web pages and charts
 
 Two handlers bring live content from the web into a page:
@@ -15,11 +16,13 @@ Both reach the network, so both wait for you. Opening a document never loads the
 A `text/uri-list` resource holds one `https:` address. Blank lines and lines starting with `#` are ignored:
 
 <<<MAP type="text/uri-list" title="OpenStreetMap: Greenwich"
+
 # The Royal Observatory and its park
+
 https://www.openstreetmap.org/export/embed.html?bbox=-0.0106%2C51.4747%2C0.0057%2C51.4813&layer=mapnik
 MAP
 
-Choose *Load from www.openstreetmap.org…* right under the address, or *Load…* in the **Resources** tab. You are told which site will be contacted. *Load this one* allows only this resource; *Always allow* adds the site to your list, so its pages load without asking from then on. **Remote…** in the toolbar shows and edits that list.
+Choose _Load from www.openstreetmap.org…_ right under the address, or _Load…_ in the **Resources** tab. You are told which site will be contacted. _Load this one_ allows only this resource; _Always allow_ adds the site to your list, so its pages load without asking from then on. **Remote…** in the toolbar shows and edits that list.
 
 The source is short:
 
@@ -63,19 +66,19 @@ REVENUE
 
 <<<GROWTH type="application/vnd.google.charts+json" title="Readers per month"
 {
-  "chartType": "LineChart",
-  "data": [
-    ["Month", "Web", "App"],
-    ["Jan", 120, 40],
-    ["Feb", 180, 90],
-    ["Mar", 260, 170],
-    ["Apr", 310, 260]
-  ],
-  "options": { "title": "Readers per month", "curveType": "function", "legend": { "position": "bottom" }, "height": 300 }
+"chartType": "LineChart",
+"data": [
+["Month", "Web", "App"],
+["Jan", 120, 40],
+["Feb", 180, 90],
+["Mar", 260, 170],
+["Apr", 310, 260]
+],
+"options": { "title": "Readers per month", "curveType": "function", "legend": { "position": "bottom" }, "height": 300 }
 }
 GROWTH
 
-Choose *Load from www.gstatic.com…* above a chart's data table to draw it. Pick *Always allow* once and every chart draws without asking.
+Choose _Load from www.gstatic.com…_ above a chart's data table to draw it. Pick _Always allow_ once and every chart draws without asking.
 
 - Google's library is loaded from `www.gstatic.com` into a sandboxed frame with an opaque origin. It cannot reach this app.
 - Your data stays in this tab: the frame receives it from the app, never from the network. Some chart types, such as `GeoChart` with place names, ask Google to look locations up.
@@ -85,7 +88,6 @@ Choose *Load from www.gstatic.com…* above a chart's data table to draw it. Pic
 `application/vnd.google.charts+json` is not registered with IANA. Markdown2 uses it as a provisional name, like `text/vnd.mermaid`.
 
 ## Next
-
 
 - [Back to the welcome page](index.md)
 - Tour stop 8: [Data tables](tables.md), CSV and TSV as sortable, filterable, resizable grids.

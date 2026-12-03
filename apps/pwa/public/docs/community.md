@@ -1,6 +1,7 @@
 ---
 title: Join the community
 ---
+
 # Join the community
 
 Markdown2 is an open project: a small specification, a reference implementation and this reader. All of it lives on GitHub:
@@ -13,7 +14,7 @@ The **GitHub** button in the toolbar and the **Help** menu take you there too.
 
 - **Star the repository**, so others can find it.
 - **Try it on your own documents**, and tell us where it falls short.
-- **[Report a bug](https://github.com/SimiaCryptus/Markdown2/issues/new/choose)**. A short document that shows the problem helps most. Use *Save* to attach one.
+- **[Report a bug](https://github.com/SimiaCryptus/Markdown2/issues/new/choose)**. A short document that shows the problem helps most. Use _Save_ to attach one.
 - **Question the specification.** The draft (`idea.md`) and its open questions (`spec-issues.md`) are in the repository. If a rule is unclear, or two readers could disagree, that is a bug in the spec.
 - **Write a handler.** Handlers are small: bytes in, a view out. CSV grids, Mermaid diagrams and maths all started that way.
 - **Implement Markdown2 in another language.** The conformance fixtures in `packages/core/test/fixtures` are language-neutral: a source document and its expected tree.

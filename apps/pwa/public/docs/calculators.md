@@ -1,29 +1,30 @@
 ---
 title: Calculators
 ---
+
 # Calculators
 
 A **DataCalculator** workbook is a small, live calculator written as named values and formulas. You declare the inputs and how the results follow from them. The reader builds the form, and every result updates as you type.
 
-| Form           | Fence name | Resource type                    |
-| :------------- | :--------- | :------------------------------- |
-| Text syntax    | `datacalc` | `text/vnd.datacalc`              |
-| Canonical JSON |            | `application/vnd.datacalc+json`  |
+| Form           | Fence name | Resource type                   |
+| :------------- | :--------- | :------------------------------ |
+| Text syntax    | `datacalc` | `text/vnd.datacalc`             |
+| Canonical JSON |            | `application/vnd.datacalc+json` |
 
 Both names are provisional and not registered with IANA.
 
 ## A mortgage calculator
 
 <<<MORTGAGE type="text/vnd.datacalc" title="Mortgage"
-input principal: money(USD) = 300000   { min: 0 }
-input annualRate: percent   = 6.5%     { min: 0, max: 30% }
-input years: integer        = 30       { min: 1, max: 50 }
+input principal: money(USD) = 300000 { min: 0 }
+input annualRate: percent = 6.5% { min: 0, max: 30% }
+input years: integer = 30 { min: 1, max: 50 }
 
 monthlyRate = annualRate / 12
-n           = years * 12
-payment: money(USD)   = PMT(monthlyRate, n, -principal)
+n = years * 12
+payment: money(USD) = PMT(monthlyRate, n, -principal)
 totalPaid: money(USD) = payment * n
-interest: money(USD)  = totalPaid - principal
+interest: money(USD) = totalPaid - principal
 
 view form(principal, annualRate, years) -> payment, totalPaid, interest
 MORTGAGE
@@ -62,27 +63,27 @@ Sheets are typed lists of rows. Rows travel in the JSON form, which holds the fo
 
 <<<SHOP type="application/vnd.datacalc+json" title="Shop margins"
 {
-  "datacalc": "1.0",
-  "params": {
-    "factor": { "input": true, "type": "number", "formula": "1.2", "opts": { "min": "1" } },
-    "avgMargin": { "formula": "AVG(Products.margin)" }
-  },
-  "sheets": {
-    "Products": {
-      "columns": {
-        "id": { "type": "string", "key": true },
-        "name": { "type": "string" },
-        "cost": { "type": "number", "opts": { "min": "0" } },
-        "price": { "formula": "cost * factor" },
-        "margin": { "formula": "price - cost" }
-      },
-      "rows": [
-        { "id": "p1", "name": "Widget", "cost": 10 },
-        { "id": "p2", "name": "Gadget", "cost": 25 },
-        { "id": "p3", "name": "Gizmo", "cost": 4 }
-      ]
-    }
-  }
+"datacalc": "1.0",
+"params": {
+"factor": { "input": true, "type": "number", "formula": "1.2", "opts": { "min": "1" } },
+"avgMargin": { "formula": "AVG(Products.margin)" }
+},
+"sheets": {
+"Products": {
+"columns": {
+"id": { "type": "string", "key": true },
+"name": { "type": "string" },
+"cost": { "type": "number", "opts": { "min": "0" } },
+"price": { "formula": "cost * factor" },
+"margin": { "formula": "price - cost" }
+},
+"rows": [
+{ "id": "p1", "name": "Widget", "cost": 10 },
+{ "id": "p2", "name": "Gadget", "cost": 25 },
+{ "id": "p3", "name": "Gizmo", "cost": 4 }
+]
+}
+}
 }
 SHOP
 

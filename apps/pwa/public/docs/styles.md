@@ -4,9 +4,9 @@ title: Document styles
 
 <<<BASE type="text/css" rel="stylesheet"
 md2-resource.callout {
-  border-left: 4px solid #b0802a;
-  /* Remote url() references are removed before the sheet applies: this is never fetched. */
-  background-image: url(https://example.org/never-fetched.png);
+border-left: 4px solid #b0802a;
+/* Remote url() references are removed before the sheet applies: this is never fetched. */
+background-image: url(https://example.org/never-fetched.png);
 }
 md2-resource.callout md2-document p { margin: 0; }
 BASE
@@ -33,7 +33,7 @@ SUMMARY
 A document can offer styles. You decide whether to use them. Styles are ordinary CSS, carried in resources with `rel="stylesheet"`. They change how the page looks, never what it says.
 
 <<<TIP type="text/markdown" md2-class="callout" title="Try it"
-Open the **Styles** tab in the inspector. This page offers a *Page tint* choice and a *Summary mode* switch.
+Open the **Styles** tab in the inspector. This page offers a _Page tint_ choice and a _Summary mode_ switch.
 TIP
 
 ## What this page offers
@@ -41,12 +41,13 @@ TIP
 Five stylesheets sit at the top of this page's source, each inside the compatibility wrapper so that ordinary Markdown previews hide them:
 
 - `BASE` is **persistent**. It has no group, so it applies whenever document styles are on. It gives the tip above its gold edge.
-- `PAPER`, `SEPIA` and `NIGHT` share the group *Page tint*. A group of several members is a **choice**: exactly one applies.
-- `SUMMARY` is alone in the group *Summary mode*. A group of one is a **switch**. It starts off, because it says `md2-default="off"`.
+- `PAPER`, `SEPIA` and `NIGHT` share the group _Page tint_. A group of several members is a **choice**: exactly one applies.
+- `SUMMARY` is alone in the group _Summary mode_. A group of one is a **switch**. It starts off, because it says `md2-default="off"`.
 
-Turn on *Summary mode* and the section below disappears:
+Turn on _Summary mode_ and the section below disappears:
 
 <<<DETAILS type="text/markdown" md2-class="details" title="Details"
+
 ### The details
 
 This nested document carries `md2-class="details"`, so the summary stylesheet can hide it with `md2-resource.details { display: none; }`. Markdown has no classes, so wrapping prose in a nested document is how a stretch of text gets one.
@@ -73,6 +74,7 @@ Selectors match a fixed, documented tree:
 Consecutive sibling resources that share `md2-tabs="<group>"` render as an accessible tab group, or a single `text/markdown` resource with `md2-tabs="true"` turns its top-level headings into tabs:
 
 <<<TAB_EXAMPLE type="text/markdown" md2-tabs="true" title="Tab examples"
+
 ## Sibling resources
 
 Give consecutive resources the same `md2-tabs` group name and a `title`:
@@ -113,8 +115,8 @@ That is how an encrypted or third-party section is kept from restyling the docum
 
 - **Unstyled** in the toolbar, or **Ctrl+Shift+U**, removes every document style with one keystroke.
 - The Styles tab can turn document styles off for every document by default.
-- Your choices are remembered by group name and title. Another document that offers *Page tint* with a *Sepia* member opens the same way.
-- *My styles…* holds your own CSS, applied to every document. Your `!important` rules beat the document's.
+- Your choices are remembered by group name and title. Another document that offers _Page tint_ with a _Sepia_ member opens the same way.
+- _My styles…_ holds your own CSS, applied to every document. Your `!important` rules beat the document's.
 
 ## What styles cannot do
 

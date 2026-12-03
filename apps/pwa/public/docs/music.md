@@ -1,6 +1,7 @@
 ---
 title: Music
 ---
+
 # Music
 
 Short pieces of music travel as **Tartlet** sketches, declared as `text/vnd.tartlet`. Tartlet reads Strudel-style patterns: a few lines of text become drums, basslines and chords.

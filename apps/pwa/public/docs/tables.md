@@ -1,6 +1,7 @@
 ---
 title: Data tables
 ---
+
 # Data tables
 
 Markdown tables are fine for a handful of rows. For real data, embed it as **CSV** or **TSV**, or link to a separate file. Either way, the reader shows it as a live grid.
@@ -9,7 +10,7 @@ Every table on this page, the Markdown one included, works the same way:
 
 - **Sort.** Click a column heading. Click again to reverse, a third time to restore the original order. Numbers sort as numbers, and empty cells always go last.
 - **Filter.** Type in the box above a table. Choose a column to search only that one.
-- **Hide columns.** Open *Columns* and untick the ones you do not need.
+- **Hide columns.** Open _Columns_ and untick the ones you do not need.
 - **Resize columns.** Drag the right edge of a heading. Double-click an edge to reset every width. From the keyboard, focus a heading and press Alt+← or Alt+→.
 - **Resize rows.** Drag the bottom edge of a row. Taller rows wrap their text. Double-click the edge to reset.
 - **Reset** puts everything back.
@@ -44,7 +45,7 @@ Number,Symbol,Name,Atomic mass,Category,Discovered
 20,Ca,Calcium,40.078,Alkaline earth metal,1808
 ELEMENTS
 
-Try it: sort by *Atomic mass*, filter for `noble`, or hide *Symbol*. Columns that hold only numbers are right-aligned and sort numerically. *Discovered* mixes years with `Ancient`, so it sorts naturally instead.
+Try it: sort by _Atomic mass_, filter for `noble`, or hide _Symbol_. Columns that hold only numbers are right-aligned and sort numerically. _Discovered_ mixes years with `Ancient`, so it sorts naturally instead.
 
 Quoting keeps awkward values intact:
 
@@ -61,12 +62,12 @@ BOOKS
 `text/tab-separated-values` separates fields with tab characters and has no quoting, which makes it the natural format for data pasted from a spreadsheet:
 
 <<<TIMES type="text/tab-separated-values" title="A timetable"
-Departs	Arrives	Train	Platform	Notes
-06:42	07:31	IC 201	4	
-07:15	08:02	RE 17	2	Bicycles allowed
-07:48	08:29	IC 203	4	Quiet coach
-08:20	09:14	RB 42	1	Stops everywhere
-09:05	09:51	IC 205	3	
+Departs Arrives Train Platform Notes
+06:42 07:31 IC 201 4
+07:15 08:02 RE 17 2 Bicycles allowed
+07:48 08:29 IC 203 4 Quiet coach
+08:20 09:14 RB 42 1 Stops everywhere
+09:05 09:51 IC 205 3
 TIMES
 
 ## Without a header row
@@ -93,7 +94,7 @@ PLANETS
 data/planets.csv
 PLANETS
 
-Like every remote resource, it stays locked until you choose *Load…*. Then the file is fetched without cookies, and the declared type, `text/csv`, decides how it is shown.
+Like every remote resource, it stays locked until you choose _Load…_. Then the file is fetched without cookies, and the declared type, `text/csv`, decides how it is shown.
 
 - A relative address such as `data/planets.csv` resolves against the address of a document opened by URL, like this page, and must stay on that site.
 - In a local draft there is no address to resolve against, so use an absolute `https:` address instead.
@@ -113,21 +114,20 @@ Rust,2015,Static
 
 And a plain Markdown table gets the same controls:
 
-| Format | Separator | Quoting      | Media type                  |
-| :----- | :-------: | :----------- | :-------------------------- |
-| CSV    | `,`       | `"…"`        | `text/csv`                  |
-| TSV    | tab       | none         | `text/tab-separated-values` |
-| GFM    | `\|`      | backslash    | prose, no type              |
+| Format | Separator | Quoting   | Media type                  |
+| :----- | :-------: | :-------- | :-------------------------- |
+| CSV    |    `,`    | `"…"`     | `text/csv`                  |
+| TSV    |    tab    | none      | `text/tab-separated-values` |
+| GFM    |   `\|`    | backslash | prose, no type              |
 
 ## Limits and fallbacks
 
 - A table shows up to 10,000 rows and 256 columns. Larger data says how many rows were left out.
 - Invalid UTF-8 shows the resource's fallback with `handler-error`.
 - Every cell is text. Nothing in a table can run or fetch anything.
-- *Save* in the Resources tab downloads the data as `.csv` or `.tsv`.
+- _Save_ in the Resources tab downloads the data as `.csv` or `.tsv`.
 
 ## Next
-
 
 - Tour stop 9: [Maps](maps.md), GeoJSON on an interactive map.
 - [Back to the welcome page](index.md), the showcase where it all started.

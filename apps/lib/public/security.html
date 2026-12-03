@@ -17,11 +17,13 @@
   <body>
     <header class="top sub-top">
       <div class="wrap">
-        <p class="kicker"><a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span></p>
+        <p class="kicker">
+          <a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span>
+        </p>
         <h1>Security Red Team, Permissions &amp; Guarantees</h1>
         <p class="lede">
-          Nine hostile documents tested live in your browser, upfront permission whitelisting for integrating apps,
-          and the complete list of library security guarantees.
+          Nine hostile documents tested live in your browser, upfront permission whitelisting for
+          integrating apps, and the complete list of library security guarantees.
         </p>
         <nav class="toc" aria-label="Showcase pages">
           <span class="toc-label">Start</span>
@@ -49,9 +51,10 @@
       <section id="redteam" class="card">
         <h2>1. Red team: try to break it</h2>
         <p>
-          Nine hostile documents, each rendered by <code>marked.parse()</code>. Before the HTML reaches the page, it
-          is parsed into an inert <code>&lt;template&gt;</code> and checked in your browser: no script, frame or object
-          elements, no event handlers, no <code>javascript:</code> URLs, no remote loads, no leaked payloads.
+          Nine hostile documents, each rendered by <code>marked.parse()</code>. Before the HTML
+          reaches the page, it is parsed into an inert <code>&lt;template&gt;</code> and checked in
+          your browser: no script, frame or object elements, no event handlers, no
+          <code>javascript:</code> URLs, no remote loads, no leaked payloads.
         </p>
         <p id="rt-summary" class="verdict">Running…</p>
         <div id="rt-grid" class="rt-grid"></div>
@@ -60,8 +63,9 @@
       <section id="permissions" class="card">
         <h2>2. Upfront permission whitelisting</h2>
         <p>
-          Everything stays fail-closed by default, and integrating pages can whitelist trusted origins, split
-          fetch vs. embed permissions, supply keys, or tune actionable console diagnostics in three ways:
+          Everything stays fail-closed by default, and integrating pages can whitelist trusted
+          origins, split fetch vs. embed permissions, supply keys, or tune actionable console
+          diagnostics in three ways:
         </p>
         <pre><code>// 1. JavaScript options (mount, marked.parse, marked.use, new Marked)
 const view = mount(el, source, {
@@ -85,15 +89,43 @@ const view = mount(el, source, {
       <section id="security" class="card">
         <h2>3. What the library guarantees</h2>
         <ul class="guarantees">
-          <li><strong>Escaped output.</strong> Raw HTML is never passed through; links are limited to safe schemes.</li>
-          <li><strong>Nothing implicit.</strong> No key is used and nothing is fetched or framed without a grant from the user or your app.</li>
-          <li><strong>Per resource.</strong> Grants are bound to one resource's payload and never inherited by nested resources.</li>
-          <li><strong>No sniffing.</strong> The declared type picks the handler; a server's <code>Content-Type</code> is ignored.</li>
-          <li><strong>Fail closed.</strong> Broken, locked or unknown resources show a labelled stub, never their bytes.</li>
-          <li><strong>Inert images.</strong> SVG, WaveDrom, Graphviz and MathJax output is drawn through <code>&lt;img&gt;</code>, where scripts never run.</li>
-          <li><strong>Opaque sandboxes.</strong> Rich viewers (Mermaid, Graphviz, Tartlet, Plotly, Vega-Lite, X3D, DataCalculator, Monaco) run in <code>sandbox="allow-scripts"</code> frames with no <code>allow-same-origin</code>.</li>
-          <li><strong>Contained styles.</strong> Document CSS cannot fetch, and in <code>mount()</code> it is scoped to its own document.</li>
-          <li><strong>Safe saving.</strong> A document cannot pick an active file extension without consent.</li>
+          <li>
+            <strong>Escaped output.</strong> Raw HTML is never passed through; links are limited to
+            safe schemes.
+          </li>
+          <li>
+            <strong>Nothing implicit.</strong> No key is used and nothing is fetched or framed
+            without a grant from the user or your app.
+          </li>
+          <li>
+            <strong>Per resource.</strong> Grants are bound to one resource's payload and never
+            inherited by nested resources.
+          </li>
+          <li>
+            <strong>No sniffing.</strong> The declared type picks the handler; a server's
+            <code>Content-Type</code> is ignored.
+          </li>
+          <li>
+            <strong>Fail closed.</strong> Broken, locked or unknown resources show a labelled stub,
+            never their bytes.
+          </li>
+          <li>
+            <strong>Inert images.</strong> SVG, WaveDrom, Graphviz and MathJax output is drawn
+            through <code>&lt;img&gt;</code>, where scripts never run.
+          </li>
+          <li>
+            <strong>Opaque sandboxes.</strong> Rich viewers (Mermaid, Graphviz, Tartlet, Plotly,
+            Vega-Lite, X3D, DataCalculator, Monaco) run in
+            <code>sandbox="allow-scripts"</code> frames with no <code>allow-same-origin</code>.
+          </li>
+          <li>
+            <strong>Contained styles.</strong> Document CSS cannot fetch, and in
+            <code>mount()</code> it is scoped to its own document.
+          </li>
+          <li>
+            <strong>Safe saving.</strong> A document cannot pick an active file extension without
+            consent.
+          </li>
         </ul>
       </section>
     </main>

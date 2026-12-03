@@ -17,11 +17,13 @@
   <body>
     <header class="top sub-top">
       <div class="wrap">
-        <p class="kicker"><a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span></p>
+        <p class="kicker">
+          <a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span>
+        </p>
         <h1>Maps (GeoJSON), 3D Scenes (X3D) &amp; Code (Monaco)</h1>
         <p class="lede">
-          Geographic data on interactive vector tiles, ISO-standard 3D scenes with X_ITE, and read-only
-          syntax-highlighted code resources — each isolated in an opaque-origin sandbox.
+          Geographic data on interactive vector tiles, ISO-standard 3D scenes with X_ITE, and
+          read-only syntax-highlighted code resources — each isolated in an opaque-origin sandbox.
         </p>
         <nav class="toc" aria-label="Showcase pages">
           <span class="toc-label">Start</span>
@@ -55,14 +57,21 @@
           <span class="media-tag">basemap="liberty|bright|positron"</span>
         </div>
         <p>
-          Map tiles come from <code>tiles.openfreemap.org</code>, so the map waits for permission and lists its
-          features in a table until you click <em>Load from tiles.openfreemap.org…</em>. Choose a basemap style below:
+          Map tiles come from <code>tiles.openfreemap.org</code>, so the map waits for permission
+          and lists its features in a table until you click
+          <em>Load from tiles.openfreemap.org…</em>. Choose a basemap style below:
         </p>
         <div class="row" id="basemap-buttons" aria-label="Map basemap">
           <span class="label inline">basemap=</span>
-          <button type="button" class="btn small" data-basemap="liberty" aria-pressed="true">liberty</button>
-          <button type="button" class="btn small" data-basemap="bright" aria-pressed="false">bright</button>
-          <button type="button" class="btn small" data-basemap="positron" aria-pressed="false">positron</button>
+          <button type="button" class="btn small" data-basemap="liberty" aria-pressed="true">
+            liberty
+          </button>
+          <button type="button" class="btn small" data-basemap="bright" aria-pressed="false">
+            bright
+          </button>
+          <button type="button" class="btn small" data-basemap="positron" aria-pressed="false">
+            positron
+          </button>
         </div>
         <div class="split-demo">
           <div class="split-editor tall">
@@ -89,8 +98,8 @@
           <span class="media-tag">offline · opaque-origin sandbox</span>
         </div>
         <p>
-          Drag to orbit, scroll to zoom. External network textures and <code>Inline</code> worlds are blocked;
-          scenes run completely offline with zero access to the host page.
+          Drag to orbit, scroll to zoom. External network textures and <code>Inline</code> worlds
+          are blocked; scenes run completely offline with zero access to the host page.
         </p>
         <div class="split-demo">
           <div class="split-editor tall">
@@ -117,8 +126,9 @@
           <span class="media-tag">text/css</span>
         </div>
         <p>
-          Code declared as an opaque resource never needs fence escaping — even triple backticks or Markdown
-          headings inside the code stay untouched — and renders in a read-only sandboxed Monaco editor.
+          Code declared as an opaque resource never needs fence escaping — even triple backticks or
+          Markdown headings inside the code stay untouched — and renders in a read-only sandboxed
+          Monaco editor.
         </p>
         <div class="split-demo">
           <div class="split-editor">

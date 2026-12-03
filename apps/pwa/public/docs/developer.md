@@ -1,6 +1,7 @@
 ---
 title: Developer features
 ---
+
 # Developer features
 
 A handful of handlers make Markdown2 at home in technical writing:
@@ -14,14 +15,14 @@ A handful of handlers make Markdown2 at home in technical writing:
 
 None of them is new syntax. Each is a handler for a declared type, or a compatibility alias for a fenced code block. A reader without them still shows every character of the source.
 
-| Feature  | Fence names          | Resource type                                         | Drawn by                 |
-| :------- | :------------------- | :---------------------------------------------------- | :----------------------- |
-| Code     | `ts`, `python`, …    | `text/javascript`, `text/css`, …                      | Monaco, sandboxed frame  |
-| Mermaid  | `mermaid`            | `text/vnd.mermaid`                                    | Mermaid, sandboxed frame |
-| Graphviz | `dot`, `graphviz`    | `text/vnd.graphviz`                                   | Graphviz (WebAssembly)   |
-| WaveDrom | `wavedrom`           | `text/vnd.wavedrom`                                   | WaveDrom, as an image    |
-| Maths    | `math`               | `application/x-tex`, `application/mathml+xml`         | MathJax, as an image     |
-| 3D       | `x3d`                | `model/x3d+xml`, `model/x3d-vrml`, `model/vrml`       | X_ITE, sandboxed frame   |
+| Feature  | Fence names       | Resource type                                   | Drawn by                 |
+| :------- | :---------------- | :---------------------------------------------- | :----------------------- |
+| Code     | `ts`, `python`, … | `text/javascript`, `text/css`, …                | Monaco, sandboxed frame  |
+| Mermaid  | `mermaid`         | `text/vnd.mermaid`                              | Mermaid, sandboxed frame |
+| Graphviz | `dot`, `graphviz` | `text/vnd.graphviz`                             | Graphviz (WebAssembly)   |
+| WaveDrom | `wavedrom`        | `text/vnd.wavedrom`                             | WaveDrom, as an image    |
+| Maths    | `math`            | `application/x-tex`, `application/mathml+xml`   | MathJax, as an image     |
+| 3D       | `x3d`             | `model/x3d+xml`, `model/x3d-vrml`, `model/vrml` | X_ITE, sandboxed frame   |
 
 ## Code that knows its language
 
@@ -98,11 +99,11 @@ The same diagram language works as a resource of type `text/vnd.mermaid`, which 
 
 <<<FLOW type="text/vnd.mermaid" title="The decode pipeline"
 flowchart LR
-  P[payload] --> B[base64]
-  B --> G[gzip]
-  G --> H{handler for the type?}
-  H -- yes --> V[view]
-  H -- no --> F[fallback stub]
+P[payload] --> B[base64]
+B --> G[gzip]
+G --> H{handler for the type?}
+H -- yes --> V[view]
+H -- no --> F[fallback stub]
 FLOW
 
 Mermaid runs in a sandboxed frame with its strict security level. A diagram that does not parse keeps showing its source, with the error underneath. `text/vnd.mermaid` is not yet registered with IANA. Markdown2 lists it as a provisional name.
@@ -140,11 +141,11 @@ As a resource, a graph is `text/vnd.graphviz`. The `layout` attribute picks the 
 
 <<<NETWORK type="text/vnd.graphviz" layout="neato" title="A small network"
 graph network {
-  node [shape=circle, style=filled, fillcolor="#d8ece7"];
-  edge [color="#b0802a"];
-  hub [shape=doublecircle, fillcolor="#f3e4c3"];
-  hub -- a; hub -- b; hub -- c; hub -- d;
-  a -- b; c -- d;
+node [shape=circle, style=filled, fillcolor="#d8ece7"];
+edge [color="#b0802a"];
+hub [shape=doublecircle, fillcolor="#f3e4c3"];
+hub -- a; hub -- b; hub -- c; hub -- d;
+a -- b; c -- d;
 }
 NETWORK
 
@@ -184,12 +185,12 @@ WaveDrom also draws register maps. As a resource, a diagram is `text/vnd.wavedro
 
 <<<CTRL type="text/vnd.wavedrom" title="CTRL register"
 { reg: [
-  { bits: 1, name: "EN",   attr: "RW" },
-  { bits: 3, name: "MODE", attr: "RW" },
-  { bits: 4 },
-  { bits: 8, name: "DIV",  attr: "RW" }
+{ bits: 1, name: "EN", attr: "RW" },
+{ bits: 3, name: "MODE", attr: "RW" },
+{ bits: 4 },
+{ bits: 8, name: "DIV", attr: "RW" }
 ],
-  config: { hspace: 640, bits: 16 }
+config: { hspace: 640, bits: 16 }
 }
 CTRL
 
@@ -232,22 +233,22 @@ X3D is the ISO standard for 3D content on the web. A resource of type `model/x3d
 
 <<<SCENE type="model/x3d+xml" title="A box and a sphere"
 <X3D profile='Interchange' version='4.0'>
-   <Scene>
-     <Background skyColor='0.96 0.93 0.85'/>
-     <Viewpoint position='0 0 8' description='Front'/>
-     <Transform translation='-1.5 0 0' rotation='1 1 0 0.6'>
-       <Shape>
-         <Appearance><Material diffuseColor='0.06 0.42 0.37'/></Appearance>
-         <Box size='2 2 2'/>
-       </Shape>
-     </Transform>
-     <Transform translation='1.5 0 0'>
-       <Shape>
-         <Appearance><Material diffuseColor='0.69 0.5 0.16'/></Appearance>
-         <Sphere radius='1.2'/>
-       </Shape>
-     </Transform>
-   </Scene>
+<Scene>
+<Background skyColor='0.96 0.93 0.85'/>
+<Viewpoint position='0 0 8' description='Front'/>
+<Transform translation='-1.5 0 0' rotation='1 1 0 0.6'>
+<Shape>
+<Appearance><Material diffuseColor='0.06 0.42 0.37'/></Appearance>
+<Box size='2 2 2'/>
+</Shape>
+</Transform>
+<Transform translation='1.5 0 0'>
+<Shape>
+<Appearance><Material diffuseColor='0.69 0.5 0.16'/></Appearance>
+<Sphere radius='1.2'/>
+</Shape>
+</Transform>
+</Scene>
 </X3D>
 SCENE
 

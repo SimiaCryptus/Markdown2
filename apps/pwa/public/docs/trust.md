@@ -1,6 +1,7 @@
 ---
 title: Locks, keys and remote resources
 ---
+
 # Locks, keys and remote resources
 
 Opening a document never grants it anything. It cannot reach the network, read your files or use your keys. A resource that needs one of those stays **locked** until you say otherwise, and it remains visible as a sealed card.
@@ -13,7 +14,7 @@ This resource lives on the web:
 https://md2.cognotik.com/icon.svg
 REMOTE
 
-It is locked. Choose *Load from md2.cognotik.com…* on its card, or *Unlock…* in the **Resources** tab. You are told which site will be contacted, and you can allow just this resource or always allow the site.
+It is locked. Choose _Load from md2.cognotik.com…_ on its card, or _Unlock…_ in the **Resources** tab. You are told which site will be contacted, and you can allow just this resource or always allow the site.
 
 If the fetch fails, the resource fails closed and says why. A fetch can fail because the server does not allow cross-origin reads.
 
@@ -37,7 +38,7 @@ To make one with the `age` tool, encrypt, then base64-encode:
 age --passphrase notes.md | base64 -w 76
 ```
 
-Paste the output as the payload. In the app, *Unlock…* asks for a passphrase or an `age` identity. Keys stay in memory for this tab only. **Forget keys** in the toolbar clears every key and grant at once.
+Paste the output as the payload. In the app, _Unlock…_ asks for a passphrase or an `age` identity. Keys stay in memory for this tab only. **Forget keys** in the toolbar clears every key and grant at once.
 
 A few rules always hold:
 

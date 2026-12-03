@@ -1,6 +1,7 @@
 ---
 title: Resources and encodings
 ---
+
 # Resources and encodings
 
 Every resource answers three questions:
@@ -16,10 +17,13 @@ Every resource answers three questions:
 Once a resource begins, nothing inside it is interpreted until its terminator line. Backticks, headings and other `<<<` lines are just bytes:
 
 <<<OPAQUE type="text/plain" title="Opaque payload"
-```javascript
-const x = "```";
-```
+
+````javascript
+const x = '```';
+````
+
 ## still not a heading
+
 <<<OTHER type="text/plain"
 OTHER
 OPAQUE

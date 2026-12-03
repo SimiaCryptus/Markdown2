@@ -1,6 +1,7 @@
 ---
 title: Maps
 ---
+
 # Maps
 
 Places, routes and areas travel as **GeoJSON**, the open format for geographic data (RFC 7946), declared as `application/geo+json`. The reader draws them on an interactive map with [MapLibre GL JS](https://maplibre.org), over free map tiles from [OpenFreeMap](https://openfreemap.org), built from OpenStreetMap data.
@@ -9,7 +10,7 @@ Tiles come from the network, so a map waits for you. Until you allow it, it list
 
 ## A walk through Greenwich
 
-Choose *Load from tiles.openfreemap.org…* right under the summary, or *Load…* in the **Resources** tab. *Always allow* adds OpenFreeMap to your list, and every map draws without asking from then on. Then drag to pan, Ctrl+scroll (⌘+scroll on a Mac) to zoom, and click a marker, the route or the park for details.
+Choose _Load from tiles.openfreemap.org…_ right under the summary, or _Load…_ in the **Resources** tab. _Always allow_ adds OpenFreeMap to your list, and every map draws without asking from then on. Then drag to pan, Ctrl+scroll (⌘+scroll on a Mac) to zoom, and click a marker, the route or the park for details.
 
 <<<WALK type="application/geo+json" title="A walk through Greenwich"
 {
@@ -80,14 +81,14 @@ Positions are `[longitude, latitude]`, in that order. The map fits itself to the
 
 ## Colours and the basemap
 
-Features can carry their own colours with the common *simplestyle* properties:
+Features can carry their own colours with the common _simplestyle_ properties:
 
-| Property                  | Applies to       | Example     |
-| :------------------------ | :--------------- | :---------- |
-| `marker-color`            | points           | `"#b4441c"` |
-| `stroke`, `stroke-width`  | lines, outlines  | `"#3f7a3a"` |
-| `stroke-opacity`          | lines, outlines  | `0.8`       |
-| `fill`, `fill-opacity`    | areas            | `0.2`       |
+| Property                 | Applies to      | Example     |
+| :----------------------- | :-------------- | :---------- |
+| `marker-color`           | points          | `"#b4441c"` |
+| `stroke`, `stroke-width` | lines, outlines | `"#3f7a3a"` |
+| `stroke-opacity`         | lines, outlines | `0.8`       |
+| `fill`, `fill-opacity`   | areas           | `0.2`       |
 
 Other properties appear in the popup when you click a feature, always as plain text.
 
@@ -128,15 +129,38 @@ A fenced block named `geojson` is drawn too. Ordinary Markdown previews show it 
 ```geojson
 {
   "type": "Feature",
-  "properties": { "name": "The Bermuda Triangle", "fill": "#0f6b5f", "fill-opacity": 0.15 },
+  "properties": {
+    "name": "The Bermuda Triangle",
+    "fill": "#0f6b5f",
+    "fill-opacity": 0.15
+  },
   "geometry": {
     "type": "Polygon",
-    "coordinates": [[[-80.19, 25.76], [-64.78, 32.30], [-66.11, 18.47], [-80.19, 25.76]]]
+    "coordinates": [
+      [
+        [
+          -80.19,
+          25.76
+        ],
+        [
+          -64.78,
+          32.30
+        ],
+        [
+          -66.11,
+          18.47
+        ],
+        [
+          -80.19,
+          25.76
+        ]
+      ]
+    ]
   }
 }
 ```
 
-A fence has no resource behind it, so it has no *Load…* button. It draws once you have allowed OpenFreeMap with *Always allow* or **Remote…**.
+A fence has no resource behind it, so it has no _Load…_ button. It draws once you have allowed OpenFreeMap with _Always allow_ or **Remote…**.
 
 ## Large data in its own file
 
@@ -155,7 +179,7 @@ ROUTES
 - **Checked, never run.** GeoJSON is read as data. Positions must be longitudes and latitudes in degrees. Anything else shows the resource's fallback with `handler-error`.
 - **Text only.** Feature properties are shown as text, so a property holding HTML is just characters.
 - **Graceful.** Offline or blocked, a map keeps listing its features.
-- *Save* in the Resources tab downloads the data as `.geojson`.
+- _Save_ in the Resources tab downloads the data as `.geojson`.
 
 ## Next
 

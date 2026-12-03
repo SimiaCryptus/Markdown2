@@ -22,23 +22,34 @@ async function vaultSource() {
   const inner = await encryptAge(
     'The innermost secret. It needed its own unlock: keys never pass from a document to the resources inside it.\n',
     PASS,
-    { workFactor: WORK_FACTOR },
+    { workFactor: WORK_FACTOR }
   );
   const vaultMd = [
     '## Q3 notes',
     '',
     'Revenue grew **12%** quarter on quarter.',
     '',
-    resource({ type: 'text/csv', title: 'Revenue by region', token: 'FIG', payload: 'Region,Revenue\nNorth,42\nSouth,31\nEast,18' }),
+    resource({
+      type: 'text/csv',
+      title: 'Revenue by region',
+      token: 'FIG',
+      payload: 'Region,Revenue\nNorth,42\nSouth,31\nEast,18',
+    }),
     '',
-    resource({ type: 'text/plain', encoding: 'base64 age', title: 'Inner vault', token: 'INNER', payload: inner }),
+    resource({
+      type: 'text/plain',
+      encoding: 'base64 age',
+      title: 'Inner vault',
+      token: 'INNER',
+      payload: inner,
+    }),
     '',
   ].join('\n');
   const vault = await encryptAge(vaultMd, PASS, { workFactor: WORK_FACTOR });
   const vault2 = await encryptAge(
     'A second vault, sealed with the same passphrase.\n\nAfter the first unlock, the view offers to try that key here too, and lists every resource first.\n',
     PASS,
-    { workFactor: WORK_FACTOR },
+    { workFactor: WORK_FACTOR }
   );
 
   return [
@@ -64,22 +75,41 @@ async function vaultSource() {
       title: 'Styled by the document',
       token: 'CALLOUT',
       attributes: { 'md2-class': 'callout' },
-      payload: "This card's gold edge comes from the document's own stylesheet. Untick *Document styles* in the panel and it goes.",
+      payload:
+        "This card's gold edge comes from the document's own stylesheet. Untick *Document styles* in the panel and it goes.",
     }),
     '',
     '## Encrypted sections',
     '',
     'The passphrase is `markdown2`. Unlocking the outer vault reveals a third one inside it, still locked.',
     '',
-    resource({ type: 'text/markdown', encoding: 'base64 age', title: 'Q3 notes (encrypted)', token: 'VAULT', payload: vault }),
+    resource({
+      type: 'text/markdown',
+      encoding: 'base64 age',
+      title: 'Q3 notes (encrypted)',
+      token: 'VAULT',
+      payload: vault,
+    }),
     '',
-    resource({ type: 'text/markdown', encoding: 'base64 age', title: 'Second vault', token: 'VAULT2', payload: vault2 }),
+    resource({
+      type: 'text/markdown',
+      encoding: 'base64 age',
+      title: 'Second vault',
+      token: 'VAULT2',
+      payload: vault2,
+    }),
     '',
     '## Saving',
     '',
     'This attachment asks to be saved as `page.html`. *Download* in the panel offers the safe name first:',
     '',
-    resource({ type: 'text/html', rel: 'attachment', filename: 'page.html', token: 'PAGE', payload: '<h1>Saved, never rendered</h1>' }),
+    resource({
+      type: 'text/html',
+      rel: 'attachment',
+      filename: 'page.html',
+      token: 'PAGE',
+      payload: '<h1>Saved, never rendered</h1>',
+    }),
     '',
   ].join('\n');
 }
@@ -359,19 +389,72 @@ BADJSON
 `;
 
 const PRESETS = {
-  vaults: { label: 'Vaults & locks', blurb: 'Encrypted sections, nested vaults and a key that is never inherited. Passphrase: markdown2.', source: vaultSource },
-  diagrams: { label: 'Diagrams', blurb: 'Mermaid, Graphviz (WASM), WaveDrom and inert SVG in one document.', source: DIAGRAMS },
-  math: { label: 'Math', blurb: 'TeX (fenced and resource) and MathML rendered by MathJax to inert SVG.', source: MATH },
-  music: { label: 'Music (Tartlet)', blurb: 'Strudel-style music sketches synthesized locally in an opaque-origin sandbox.', source: MUSIC },
-  charts: { label: 'Charts', blurb: 'Offline Plotly and Vega-Lite alongside a consent-gated Google Chart.', source: CHARTS },
-  calculators: { label: 'Calculators', blurb: 'Reactive DataCalculator workbook with pure formulas and typed inputs.', source: CALCULATORS },
-  maps3d: { label: 'Maps & 3D', blurb: 'Consent-gated GeoJSON map and an offline interactive X3D scene.', source: MAPS_3D },
-  opacity: { label: 'Opacity', blurb: 'Everything inside a resource is bytes until its terminator. Nothing needs escaping.', source: OPACITY },
-  nesting: { label: 'Nesting', blurb: 'Documents inside documents, each with its own scoped stylesheet.', source: NESTING },
-  data: { label: 'Data', blurb: 'JSON, CSV with quoting and hostile YAML (never instantiated).', source: DATA },
-  alternates: { label: 'Alternates', blurb: 'Future formats with plain-text alternates and safe attachment saving.', source: ALTERNATES },
-  remote: { label: 'Remote', blurb: 'Images and embedded pages that wait for permission. Try the consent policy switch.', source: REMOTE },
-  failures: { label: 'Fail closed', blurb: 'Broken resources become labelled stubs and diagnostics — never leaked bytes.', source: FAILURES },
+  vaults: {
+    label: 'Vaults & locks',
+    blurb:
+      'Encrypted sections, nested vaults and a key that is never inherited. Passphrase: markdown2.',
+    source: vaultSource,
+  },
+  diagrams: {
+    label: 'Diagrams',
+    blurb: 'Mermaid, Graphviz (WASM), WaveDrom and inert SVG in one document.',
+    source: DIAGRAMS,
+  },
+  math: {
+    label: 'Math',
+    blurb: 'TeX (fenced and resource) and MathML rendered by MathJax to inert SVG.',
+    source: MATH,
+  },
+  music: {
+    label: 'Music (Tartlet)',
+    blurb: 'Strudel-style music sketches synthesized locally in an opaque-origin sandbox.',
+    source: MUSIC,
+  },
+  charts: {
+    label: 'Charts',
+    blurb: 'Offline Plotly and Vega-Lite alongside a consent-gated Google Chart.',
+    source: CHARTS,
+  },
+  calculators: {
+    label: 'Calculators',
+    blurb: 'Reactive DataCalculator workbook with pure formulas and typed inputs.',
+    source: CALCULATORS,
+  },
+  maps3d: {
+    label: 'Maps & 3D',
+    blurb: 'Consent-gated GeoJSON map and an offline interactive X3D scene.',
+    source: MAPS_3D,
+  },
+  opacity: {
+    label: 'Opacity',
+    blurb: 'Everything inside a resource is bytes until its terminator. Nothing needs escaping.',
+    source: OPACITY,
+  },
+  nesting: {
+    label: 'Nesting',
+    blurb: 'Documents inside documents, each with its own scoped stylesheet.',
+    source: NESTING,
+  },
+  data: {
+    label: 'Data',
+    blurb: 'JSON, CSV with quoting and hostile YAML (never instantiated).',
+    source: DATA,
+  },
+  alternates: {
+    label: 'Alternates',
+    blurb: 'Future formats with plain-text alternates and safe attachment saving.',
+    source: ALTERNATES,
+  },
+  remote: {
+    label: 'Remote',
+    blurb: 'Images and embedded pages that wait for permission. Try the consent policy switch.',
+    source: REMOTE,
+  },
+  failures: {
+    label: 'Fail closed',
+    blurb: 'Broken resources become labelled stubs and diagnostics — never leaked bytes.',
+    source: FAILURES,
+  },
 };
 
 function presetSource(key) {
@@ -398,7 +481,12 @@ function describeRequest(req) {
 
 function describeAnswer(req, answer) {
   if (req.kind === 'key') return answer ? 'key given (memory only)' : 'cancelled';
-  if (req.kind === 'remote') return answer === 'always' ? `always allow ${req.host}` : answer === 'once' ? 'this one only' : 'not now';
+  if (req.kind === 'remote')
+    return answer === 'always'
+      ? `always allow ${req.host}`
+      : answer === 'once'
+        ? 'this one only'
+        : 'not now';
   return answer === true ? 'yes' : 'no';
 }
 
@@ -411,8 +499,8 @@ function logConsent(req, answer, by) {
       {},
       h('strong', { textContent: describeRequest(req) }),
       h('span', { textContent: ` → ${describeAnswer(req, answer)} ` }),
-      h('em', { textContent: by === 'ask' ? '(asked)' : `(policy: ${by})` }),
-    ),
+      h('em', { textContent: by === 'ask' ? '(asked)' : `(policy: ${by})` })
+    )
   );
 }
 
@@ -426,7 +514,9 @@ function xray(src) {
   try {
     tokens = marked.lexer(src);
   } catch (e) {
-    $('xray').replaceChildren(h('li', { textContent: `lexer() threw: ${e instanceof Error ? e.message : e}` }));
+    $('xray').replaceChildren(
+      h('li', { textContent: `lexer() threw: ${e instanceof Error ? e.message : e}` })
+    );
     return;
   }
   $('xray').replaceChildren(
@@ -438,11 +528,14 @@ function xray(src) {
       return h(
         'li',
         { className: `tok tok-${t.type}${t.error ? ' tok-err' : ''}` },
-        h('span', { className: 'tok-line', textContent: typeof t.line === 'number' ? `L${t.line + 1}` : '' }),
+        h('span', {
+          className: 'tok-line',
+          textContent: typeof t.line === 'number' ? `L${t.line + 1}` : '',
+        }),
         h('span', { className: 'tok-type', textContent: t.type }),
-        h('span', { className: 'tok-desc', textContent: desc }),
+        h('span', { className: 'tok-desc', textContent: desc })
       );
-    }),
+    })
   );
 }
 
@@ -476,10 +569,15 @@ run(async () => {
     handedOff = null;
   }
   const urlScene = new URLSearchParams(location.search).get('scene');
-  let current = handedOff ? null : urlScene && Object.hasOwn(PRESETS, urlScene) ? urlScene : 'vaults';
+  let current = handedOff
+    ? null
+    : urlScene && Object.hasOwn(PRESETS, urlScene)
+      ? urlScene
+      : 'vaults';
 
   const markChips = () => {
-    for (const b of chips.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.preset === current));
+    for (const b of chips.querySelectorAll('button'))
+      b.setAttribute('aria-pressed', String(b.dataset.preset === current));
   };
   chips.replaceChildren(
     ...Object.entries(PRESETS).map(([key, p]) => {
@@ -489,7 +587,7 @@ run(async () => {
         void select(key);
       });
       return b;
-    }),
+    })
   );
   markChips();
 
@@ -512,7 +610,8 @@ run(async () => {
           actions.append(b);
         };
         if (r.needs === 'key') btn('Unlock…', () => view.unlock(r.id));
-        else if (r.needs === 'remote' && r.state === 'locked') btn(`Fetch from ${r.remote?.host ?? 'the web'}…`, () => view.unlock(r.id));
+        else if (r.needs === 'remote' && r.state === 'locked')
+          btn(`Fetch from ${r.remote?.host ?? 'the web'}…`, () => view.unlock(r.id));
         else if (r.needs === 'remote') btn(`Load ${r.remote?.host ?? ''}…`, () => view.load(r.id));
         if (r.state === 'decoded') btn('Download', () => view.download(r.id, 'decoded'));
         btn('Raw', () => view.download(r.id, 'raw'));
@@ -520,11 +619,20 @@ run(async () => {
           'td',
           {},
           h('span', { className: 'res-label', textContent: r.label }),
-          h('small', { textContent: `${r.type ?? '(no type)'}${r.rel !== 'inline' ? ` · ${r.rel}` : ''}${r.nested ? ' · nested' : ''}` }),
+          h('small', {
+            textContent: `${r.type ?? '(no type)'}${r.rel !== 'inline' ? ` · ${r.rel}` : ''}${r.nested ? ' · nested' : ''}`,
+          })
         );
-        const st = h('td', {}, h('span', { className: `state state-${r.state}`, textContent: r.error ? `${r.state} · ${r.error}` : r.state }));
+        const st = h(
+          'td',
+          {},
+          h('span', {
+            className: `state state-${r.state}`,
+            textContent: r.error ? `${r.state} · ${r.error}` : r.state,
+          })
+        );
         return h('tr', {}, name, st, actions);
-      }),
+      })
     );
 
     const origins = $('origins');
@@ -532,12 +640,16 @@ run(async () => {
       ...(state.origins.length === 0
         ? [h('li', { className: 'muted', textContent: 'None. Every remote resource asks first.' })]
         : state.origins.map((o) => {
-            const b = h('button', { type: 'button', className: 'btn small', textContent: 'Revoke' });
+            const b = h('button', {
+              type: 'button',
+              className: 'btn small',
+              textContent: 'Revoke',
+            });
             b.addEventListener('click', () => {
               void view.revokeOrigin(o);
             });
             return h('li', {}, h('code', { textContent: o }), b);
-          })),
+          }))
     );
     $('live-diags').textContent = `· ${state.diagnostics.length}`;
     showDiagnostics($('play-diags'), state.diagnostics);
@@ -549,11 +661,18 @@ run(async () => {
     onChange: renderPanel,
     consent: async (req) => {
       let answer;
-      if (policy === 'deny') answer = req.kind === 'batch' || req.kind === 'save-name' ? false : null;
+      if (policy === 'deny')
+        answer = req.kind === 'batch' || req.kind === 'save-name' ? false : null;
       else if (policy === 'once' && req.kind === 'remote') answer = 'once';
       else if (policy === 'once' && req.kind === 'batch') answer = true;
       else answer = await defaultConsent(req);
-      logConsent(req, answer, policy === 'ask' || (policy === 'once' && req.kind !== 'remote' && req.kind !== 'batch') ? 'ask' : policy);
+      logConsent(
+        req,
+        answer,
+        policy === 'ask' || (policy === 'once' && req.kind !== 'remote' && req.kind !== 'batch')
+          ? 'ask'
+          : policy
+      );
       return answer;
     },
   });
@@ -584,7 +703,7 @@ run(async () => {
     'input',
     debounce(() => {
       void apply(editor.value);
-    }, 250),
+    }, 250)
   );
   $('reset-src').addEventListener('click', () => {
     editor.value = currentSource;

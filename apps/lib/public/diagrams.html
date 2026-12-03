@@ -17,11 +17,14 @@
   <body>
     <header class="top sub-top">
       <div class="wrap">
-        <p class="kicker"><a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span></p>
+        <p class="kicker">
+          <a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span>
+        </p>
         <h1>Diagrams: Mermaid, Graphviz, WaveDrom &amp; SVG</h1>
         <p class="lede">
-          Every diagram runs offline, never evaluates user source as JavaScript, and renders either through
-          an inert <code>&lt;img&gt;</code> or an opaque-origin sandboxed frame. Edit any source on the left.
+          Every diagram runs offline, never evaluates user source as JavaScript, and renders either
+          through an inert <code>&lt;img&gt;</code> or an opaque-origin sandboxed frame. Edit any
+          source on the left.
         </p>
         <nav class="toc" aria-label="Showcase pages">
           <span class="toc-label">Start</span>
@@ -55,13 +58,19 @@
           <span class="media-tag">opaque-origin sandbox</span>
         </div>
         <p>
-          Both fenced <code>```mermaid</code> blocks and opaque <code>text/vnd.mermaid</code> resources render
-          inside an opaque-origin frame with Mermaid's strict security level. Invalid syntax falls back to the source.
+          Both fenced <code>```mermaid</code> blocks and opaque
+          <code>text/vnd.mermaid</code> resources render inside an opaque-origin frame with
+          Mermaid's strict security level. Invalid syntax falls back to the source.
         </p>
         <div class="split-demo">
           <div class="split-editor">
             <label for="mermaid-src" class="label">Source</label>
-            <textarea id="mermaid-src" spellcheck="false" autocapitalize="off" wrap="off"></textarea>
+            <textarea
+              id="mermaid-src"
+              spellcheck="false"
+              autocapitalize="off"
+              wrap="off"
+            ></textarea>
             <div class="row">
               <button id="mermaid-reset" type="button" class="btn small">Reset</button>
               <span id="mermaid-time" class="note"></span>
@@ -83,17 +92,28 @@
           <span class="media-tag">layout="dot|neato|circo|fdp|twopi|..."</span>
         </div>
         <p>
-          Compiled to WebAssembly in an opaque-origin frame, with the resulting SVG displayed through
-          <code>&lt;img&gt;</code> so graph <code>URL</code> and <code>href</code> attributes stay inert.
-          Pick a layout engine below to update the <code>layout</code> attribute live:
+          Compiled to WebAssembly in an opaque-origin frame, with the resulting SVG displayed
+          through
+          <code>&lt;img&gt;</code> so graph <code>URL</code> and <code>href</code> attributes stay
+          inert. Pick a layout engine below to update the <code>layout</code> attribute live:
         </p>
         <div class="row" id="gv-engines" aria-label="Graphviz layout engine">
           <span class="label inline">layout=</span>
-          <button type="button" class="btn small" data-engine="dot" aria-pressed="false">dot</button>
-          <button type="button" class="btn small" data-engine="neato" aria-pressed="true">neato</button>
-          <button type="button" class="btn small" data-engine="circo" aria-pressed="false">circo</button>
-          <button type="button" class="btn small" data-engine="fdp" aria-pressed="false">fdp</button>
-          <button type="button" class="btn small" data-engine="twopi" aria-pressed="false">twopi</button>
+          <button type="button" class="btn small" data-engine="dot" aria-pressed="false">
+            dot
+          </button>
+          <button type="button" class="btn small" data-engine="neato" aria-pressed="true">
+            neato
+          </button>
+          <button type="button" class="btn small" data-engine="circo" aria-pressed="false">
+            circo
+          </button>
+          <button type="button" class="btn small" data-engine="fdp" aria-pressed="false">
+            fdp
+          </button>
+          <button type="button" class="btn small" data-engine="twopi" aria-pressed="false">
+            twopi
+          </button>
         </div>
         <div class="split-demo">
           <div class="split-editor">
@@ -120,8 +140,9 @@
           <span class="media-tag">JSON5 parsed, never eval'd</span>
         </div>
         <p>
-          WaveDrom is built right into <code>markdown2.js</code> (no sandbox frame needed). WaveJSON is parsed
-          as relaxed JSON5 data — never evaluated as JavaScript — and rendered to SVG via <code>&lt;img&gt;</code>.
+          WaveDrom is built right into <code>markdown2.js</code> (no sandbox frame needed). WaveJSON
+          is parsed as relaxed JSON5 data — never evaluated as JavaScript — and rendered to SVG via
+          <code>&lt;img&gt;</code>.
         </p>
         <div class="split-demo">
           <div class="split-editor">
@@ -147,8 +168,9 @@
           <span class="media-tag">rendered via &lt;img&gt;</span>
         </div>
         <p>
-          SVGs are always rendered through <code>&lt;img src="data:image/svg+xml;base64,..."&gt;</code> and
-          never inlined into the DOM, so embedded <code>&lt;script&gt;</code> or event handlers cannot execute.
+          SVGs are always rendered through
+          <code>&lt;img src="data:image/svg+xml;base64,..."&gt;</code> and never inlined into the
+          DOM, so embedded <code>&lt;script&gt;</code> or event handlers cannot execute.
         </p>
         <div class="split-demo">
           <div class="split-editor">

@@ -43,9 +43,10 @@ TOURCOMPACT
 
 # Welcome to Markdown2
 
-**Markdown, plus one idea.** You can embed *opaque, typed resources*: pictures, data, diagrams, code, maths, charts, even whole other documents. Resources can nest inside each other. Everything else on this page follows from that one idea.
+**Markdown, plus one idea.** You can embed _opaque, typed resources_: pictures, data, diagrams, code, maths, charts, even whole other documents. Resources can nest inside each other. Everything else on this page follows from that one idea.
 
 <<<HERO type="text/markdown" md2-class="hero" title="Start here"
+
 ## This page is the tour
 
 Everything below is live. It is a Markdown2 document, rendered by the reader you are using right now.
@@ -63,8 +64,8 @@ Try these in order. Each takes a few seconds:
 
 1. **See the source.** Press **Ctrl+2**. The page updates as you type on the left.
 2. **Open the inspector.** Press **Ctrl+.**. It lists every resource on this page with its true state.
-3. **Change the look.** In the inspector's **Styles** tab, pick *Night* under *Page tint*. Then open [document styles](styles.md): it opens in Night too, because both pages offer the same choice.
-4. **Meet a lock.** In the **Resources** tab, find the card marked *locked* and choose *Unlock…*. You decide whether this page may contact a server.
+3. **Change the look.** In the inspector's **Styles** tab, pick _Night_ under _Page tint_. Then open [document styles](styles.md): it opens in Night too, because both pages offer the same choice.
+4. **Meet a lock.** In the **Resources** tab, find the card marked _locked_ and choose _Unlock…_. You decide whether this page may contact a server.
 5. **Break something.** In the source, delete the `type="…"` attribute from any resource. It turns into a failed card, and a diagnostic appears with a red dot in the gutter. Nothing leaks into the page. Press **Ctrl+Z** to undo.
 6. **Strip it bare.** Press **Ctrl+Shift+U** for the unstyled view, and again to come back.
 
@@ -72,18 +73,20 @@ Try these in order. Each takes a few seconds:
 
 A resource starts with `<<<`, a terminator token you choose, and some attributes. It ends at the first line that holds just that token:
 
-```text
+````text
 <<<NOTE type="text/plain" title="A note"
 Anything at all stays opaque here.
 # This is not a heading, and ``` is not a fence.
 NOTE
-```
+````
 
 Here is that exact block, live:
 
 <<<NOTE type="text/plain" title="A note"
 Anything at all stays opaque here.
+
 # This is not a heading, and ``` is not a fence.
+
 NOTE
 
 Four rules cover almost everything:
@@ -94,7 +97,7 @@ Four rules cover almost everything:
 - **Older readers still cope.** In an ordinary Markdown preview, a resource is just a few lines of text. Nothing is lost.
 
 <<<ASIDE1 type="text/markdown" md2-class="aside" title="Behind the scenes"
-The *Compact tour* switch in the Styles tab hides every card like this one. Each is a nested document with `md2-class="aside"`, and one line of this page's CSS can hide them all. That is how a stretch of Markdown gets a class.
+The _Compact tour_ switch in the Styles tab hides every card like this one. Each is a nested document with `md2-class="aside"`, and one line of this page's CSS can hide them all. That is how a stretch of Markdown gets a class.
 ASIDE1
 
 ## The showcase
@@ -135,10 +138,14 @@ type State = 'decoded' | 'locked' | 'unsupported' | 'failed';
 
 export function describe(state: State): string {
   switch (state) {
-    case 'decoded': return 'Shown by its handler';
-    case 'locked': return 'Waiting for you';
-    case 'unsupported': return 'Kept, with a fallback card';
-    case 'failed': return 'Failed closed, with a diagnostic';
+    case 'decoded':
+      return 'Shown by its handler';
+    case 'locked':
+      return 'Waiting for you';
+    case 'unsupported':
+      return 'Kept, with a fallback card';
+    case 'failed':
+      return 'Failed closed, with a diagnostic';
   }
 }
 ```
@@ -176,22 +183,22 @@ EULER
 
 ### Charts that wait for you
 
-A chart reaches the network for Google's library, so it waits for permission. Until you choose *Load…* in the Resources tab, you see its data as a table:
+A chart reaches the network for Google's library, so it waits for permission. Until you choose _Load…_ in the Resources tab, you see its data as a table:
 
 <<<HANDLERS type="application/vnd.google.charts+json" title="What this reader can show"
 {
-  "chartType": "ColumnChart",
-  "data": [
-    ["Family", "Handlers"],
-    ["Text and Markdown", 3],
-    ["Images", 2],
-    ["Data", 2],
-    ["Code", 2],
-    ["Diagrams", 1],
-    ["Maths", 2],
-    ["Web", 2]
-  ],
-  "options": { "title": "Handlers by family", "legend": { "position": "none" }, "colors": ["#0f6b5f"], "height": 300 }
+"chartType": "ColumnChart",
+"data": [
+["Family", "Handlers"],
+["Text and Markdown", 3],
+["Images", 2],
+["Data", 2],
+["Code", 2],
+["Diagrams", 1],
+["Maths", 2],
+["Web", 2]
+],
+"options": { "title": "Handlers by family", "legend": { "position": "none" }, "colors": ["#0f6b5f"], "height": 300 }
 }
 HANDLERS
 
@@ -207,7 +214,7 @@ Stacks such as `encoding="base64 gzip"` carry compressed binaries as plain text.
 
 ### Attachments
 
-`rel="attachment"` means "save me" rather than "show me". Find it in the Resources tab and choose *Save*:
+`rel="attachment"` means "save me" rather than "show me". Find it in the Resources tab and choose _Save_:
 
 <<<CARD type="text/plain" rel="attachment" filename="tour-card.txt" title="A souvenir"
 You took the Markdown2 tour.
@@ -236,9 +243,10 @@ CAD
 A `text/markdown` resource is rendered by Markdown2 itself, so documents nest. Each level has its own Markdown, its own resources and even its own styles:
 
 <<<OUTER type="text/markdown" title="Level one"
+
 ### Level one
 
-An ordinary nested document, with *emphasis* and a list:
+An ordinary nested document, with _emphasis_ and a list:
 
 - it can carry resources
 - it can carry documents
@@ -269,7 +277,7 @@ This resource lives on the web, so it is **locked**:
 https://md2.cognotik.com/icon.svg
 REMOTE
 
-Open the **Resources** tab and choose *Unlock…*. You see exactly which address will be contacted, and only this one resource is allowed. Whatever the server sends back, it is treated as the declared type, an SVG image, and nothing else.
+Open the **Resources** tab and choose _Unlock…_. You see exactly which address will be contacted, and only this one resource is allowed. Whatever the server sends back, it is treated as the declared type, an SVG image, and nothing else.
 
 Encrypted resources work the same way, with an `age` passphrase or identity instead of a server. Keys live in this tab's memory only, and **Forget keys** in the toolbar drops them all at once.
 
@@ -277,10 +285,10 @@ Encrypted resources work the same way, with an `age` passphrase or identity inst
 
 Open the **Styles** tab. This page offers two things:
 
-- **Page tint** is a *choice*: *Paper*, *Sepia* or *Night*. Exactly one applies. Your pick is remembered by group name and title, so every document that offers *Page tint* opens the same way.
-- **Compact tour** is a *switch*. Turn it on to hide the "Behind the scenes" cards.
+- **Page tint** is a _choice_: _Paper_, _Sepia_ or _Night_. Exactly one applies. Your pick is remembered by group name and title, so every document that offers _Page tint_ opens the same way.
+- **Compact tour** is a _switch_. Turn it on to hide the "Behind the scenes" cards.
 
-You always win. **Unstyled** removes every document style at once, and *My styles…* lets your own CSS override any document.
+You always win. **Unstyled** removes every document style at once, and _My styles…_ lets your own CSS override any document.
 
 ## What a document can never do
 
@@ -295,16 +303,16 @@ However it is written, a document opened here cannot:
 
 ## Cheat sheet
 
-| Attribute    | Example                     | What it does                                    |
-| :----------- | :-------------------------- | :---------------------------------------------- |
-| `type`       | `"image/svg+xml"`           | **Required.** What the bytes are                |
-| `encoding`   | `"base64 gzip"`             | Decoders, applied left to right                 |
-| `rel`        | `"attachment"`              | What the resource is to its document            |
-| `title`      | `"Q3 notes"`                | A human name, shown even when locked            |
-| `filename`   | `"notes.txt"`               | A suggested name for saving, never trusted      |
-| `md2-class`  | `"callout"`                 | A class for document styles to target           |
-| `md2-group`  | `"Page tint"`               | Groups stylesheets into a choice or a switch    |
-| `md2-default`| `"off"`                     | Whether a stylesheet starts on or off           |
+| Attribute     | Example           | What it does                                 |
+| :------------ | :---------------- | :------------------------------------------- |
+| `type`        | `"image/svg+xml"` | **Required.** What the bytes are             |
+| `encoding`    | `"base64 gzip"`   | Decoders, applied left to right              |
+| `rel`         | `"attachment"`    | What the resource is to its document         |
+| `title`       | `"Q3 notes"`      | A human name, shown even when locked         |
+| `filename`    | `"notes.txt"`     | A suggested name for saving, never trusted   |
+| `md2-class`   | `"callout"`       | A class for document styles to target        |
+| `md2-group`   | `"Page tint"`     | Groups stylesheets into a choice or a switch |
+| `md2-default` | `"off"`           | Whether a stylesheet starts on or off        |
 
 Fenced blocks named `mermaid` and `math`, and fences with a language name, need no attributes at all.
 
@@ -323,19 +331,21 @@ Paths on this site open straight away. Documents on other `https:` sites ask fir
 
 Each page ends with a link to the next, and the last one brings you back here.
 
-| Stop | Page                                           | What you will learn                                    |
-| :--: | :--------------------------------------------- | :----------------------------------------------------- |
-| 1    | [Using the app](guide.md)                      | Layouts, the inspector, drafts, saving, shortcuts      |
-| 2    | [Markdown formatting](markdown.md)             | Every Markdown feature the reader renders              |
-| 3    | [Resources and encodings](resources.md)        | Types, `base64`, `gzip`, relationships, placement      |
-| 4    | [Locks, keys and remote resources](trust.md)   | Encryption, remote fetches, and why you hold the keys  |
-| 5    | [Document styles](styles.md)                   | Themes and switches, and how you stay in charge        |
-| 6    | [Developer features](developer.md)             | Code, Mermaid, Graphviz, WaveDrom, maths, 3D scenes    |
-| 7    | [Web pages and charts](embeds.md)              | Embedded pages and Google Charts, on your say-so       |
-| 8    | [Data tables](tables.md)                       | CSV and TSV grids: sort, filter, hide, resize          |
-| 9    | [Maps](maps.md)                                | GeoJSON on an interactive map, on your say-so          |
-| 10   | [Charts](charts.md)                            | Plotly and Vega-Lite charts from inline data           |
+| Stop | Page                                         | What you will learn                                   |
+| :--: | :------------------------------------------- | :---------------------------------------------------- |
+|  1   | [Using the app](guide.md)                    | Layouts, the inspector, drafts, saving, shortcuts     |
+|  2   | [Markdown formatting](markdown.md)           | Every Markdown feature the reader renders             |
+|  3   | [Resources and encodings](resources.md)      | Types, `base64`, `gzip`, relationships, placement     |
+|  4   | [Locks, keys and remote resources](trust.md) | Encryption, remote fetches, and why you hold the keys |
+|  5   | [Document styles](styles.md)                 | Themes and switches, and how you stay in charge       |
+|  6   | [Developer features](developer.md)           | Code, Mermaid, Graphviz, WaveDrom, maths, 3D scenes   |
+|  7   | [Web pages and charts](embeds.md)            | Embedded pages and Google Charts, on your say-so      |
+|  8   | [Data tables](tables.md)                     | CSV and TSV grids: sort, filter, hide, resize         |
+|  9   | [Maps](maps.md)                              | GeoJSON on an interactive map, on your say-so         |
+|  10  | [Charts](charts.md)                          | Plotly and Vega-Lite charts from inline data          |
 
 Ready? [Start with using the app →](guide.md)
+
 ## Join the community
+
 Markdown2 is open source, and it is still a draft: the best time to shape it is now. Star it, try it, report what breaks and propose what is missing on **[GitHub](https://github.com/SimiaCryptus/Markdown2)**. The [community page](community.md) says how to help.

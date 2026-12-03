@@ -17,11 +17,14 @@
   <body>
     <header class="top sub-top">
       <div class="wrap">
-        <p class="kicker"><a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span></p>
+        <p class="kicker">
+          <a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span>
+        </p>
         <h1>Embed Guide, Custom Handlers &amp; Speed</h1>
         <p class="lede">
-          Drop-in <code>marked.parse()</code> (sync &amp; async), the <code>mount()</code> live view API,
-          <code>&lt;markdown2-view&gt;</code>, classic UMD script, custom handlers/hooks, and live parsing benchmarks.
+          Drop-in <code>marked.parse()</code> (sync &amp; async), the <code>mount()</code> live view
+          API, <code>&lt;markdown2-view&gt;</code>, classic UMD script, custom handlers/hooks, and
+          live parsing benchmarks.
         </p>
         <nav class="toc" aria-label="Showcase pages">
           <span class="toc-label">Start</span>
@@ -48,7 +51,10 @@
 
       <section id="install" class="card">
         <h2>1. Import it (ES module)</h2>
-        <p>One ES module. Nothing to install; <code>age</code> encryption and rich sandbox frames load only when used.</p>
+        <p>
+          One ES module. Nothing to install; <code>age</code> encryption and rich sandbox frames
+          load only when used.
+        </p>
         <pre><code>&lt;div id="out"&gt;&lt;/div&gt;
 &lt;script type="module"&gt;
   import { marked, defaultCss } from 'https://md2.cognotik.com/lib/markdown2.js';
@@ -62,10 +68,11 @@
   document.querySelector('#out').innerHTML = marked.parse(source);
 &lt;/script&gt;</code></pre>
         <p class="note">
-          The same names as marked: <code>marked()</code>, <code>marked.parse</code>, <code>parseInline</code>,
-          <code>use</code>, <code>setOptions</code>, <code>getDefaults</code>, <code>defaults</code>,
-          <code>lexer</code>, <code>parser</code>, <code>walkTokens</code>, <code>Marked</code>, <code>Lexer</code>,
-          <code>Parser</code>, <code>hooks</code>, <code>async</code> and <code>silent</code>. Raw HTML is never passed
+          The same names as marked: <code>marked()</code>, <code>marked.parse</code>,
+          <code>parseInline</code>, <code>use</code>, <code>setOptions</code>,
+          <code>getDefaults</code>, <code>defaults</code>, <code>lexer</code>, <code>parser</code>,
+          <code>walkTokens</code>, <code>Marked</code>, <code>Lexer</code>, <code>Parser</code>,
+          <code>hooks</code>, <code>async</code> and <code>silent</code>. Raw HTML is never passed
           through, so the output is safe for <code>innerHTML</code>.
         </p>
       </section>
@@ -73,9 +80,11 @@
       <section id="sync" class="card">
         <h2>2. Drop-in: <code>marked.parse(source)</code></h2>
         <p>
-          Synchronous, like marked. Everything that can be decoded without waiting is decoded: prose, tables,
-          <code>base64</code>, JSON, CSV, SVG, WaveDrom. A <code>gzip</code> resource needs the asynchronous pipeline,
-          so here it shows a fallback with <code>requires-async</code>. Locked resources stay locked.
+          Synchronous, like marked. Everything that can be decoded without waiting is decoded:
+          prose, tables,
+          <code>base64</code>, JSON, CSV, SVG, WaveDrom. A <code>gzip</code> resource needs the
+          asynchronous pipeline, so here it shows a fallback with <code>requires-async</code>.
+          Locked resources stay locked.
         </p>
         <p id="sync-note" class="note"></p>
         <div id="out-sync" class="md2-surface out" aria-live="polite">Rendering…</div>
@@ -90,8 +99,8 @@
       <section id="async" class="card">
         <h2>3. <code>await marked.parse(source, { async: true })</code></h2>
         <p>
-          The same document through the full pipeline: the compressed nested document now decodes. The remote
-          resource is still locked, because rendering never grants network access.
+          The same document through the full pipeline: the compressed nested document now decodes.
+          The remote resource is still locked, because rendering never grants network access.
         </p>
         <pre><code>const html = await marked.parse(source, { async: true });</code></pre>
         <div id="out-async" class="md2-surface out">Rendering…</div>
@@ -104,8 +113,9 @@
       <section id="mount-api" class="card">
         <h2>4. Live view API: <code>mount()</code> &amp; <code>sandboxHandlers()</code></h2>
         <p>
-          Pass <code>handlers: sandboxHandlers()</code> to enable Mermaid, Graphviz, MathJax, Tartlet, DataCalculator,
-          Plotly, Vega-Lite, Google Charts, GeoJSON Maps, X3D and Monaco code inside any <code>mount()</code> view.
+          Pass <code>handlers: sandboxHandlers()</code> to enable Mermaid, Graphviz, MathJax,
+          Tartlet, DataCalculator, Plotly, Vega-Lite, Google Charts, GeoJSON Maps, X3D and Monaco
+          code inside any <code>mount()</code> view.
         </p>
         <pre><code>import { mount, defaultConsent, sandboxHandlers } from 'https://md2.cognotik.com/lib/markdown2.js';
 
@@ -127,14 +137,21 @@ await view.forget();</code></pre>
       <section id="element" class="card">
         <h2>5. Declarative custom element: <code>&lt;markdown2-view&gt;</code></h2>
         <p>
-          Call <code>defineElement('markdown2-view', { handlers: sandboxHandlers() })</code> once, then write
-          Markdown2 straight into the page inside a <code>&lt;script type="text/markdown"&gt;</code>.
+          Call <code>defineElement('markdown2-view', { handlers: sandboxHandlers() })</code> once,
+          then write Markdown2 straight into the page inside a
+          <code>&lt;script type="text/markdown"&gt;</code>.
         </p>
         <div class="row" aria-label="Theme">
           <span class="label inline">theme=</span>
-          <button type="button" class="btn small theme-btn" data-theme="auto" aria-pressed="true">auto</button>
-          <button type="button" class="btn small theme-btn" data-theme="light" aria-pressed="false">light</button>
-          <button type="button" class="btn small theme-btn" data-theme="dark" aria-pressed="false">dark</button>
+          <button type="button" class="btn small theme-btn" data-theme="auto" aria-pressed="true">
+            auto
+          </button>
+          <button type="button" class="btn small theme-btn" data-theme="light" aria-pressed="false">
+            light
+          </button>
+          <button type="button" class="btn small theme-btn" data-theme="dark" aria-pressed="false">
+            dark
+          </button>
         </div>
         <markdown2-view id="demo-element" theme="auto">
           <script type="text/markdown">
@@ -144,14 +161,14 @@ await view.forget();</code></pre>
             default look.
 
             <<<NOTE type="text/plain" title="Opaque payload"
-            Nothing here is Markdown: # not a heading, *not emphasis*.
+            Nothing here is Markdown: # not a heading, _not emphasis_.
             NOTE
 
             <<<MAP type="text/uri-list" title="OpenStreetMap: Greenwich"
             https://www.openstreetmap.org/export/embed.html?bbox=-0.0106%2C51.4747%2C0.0057%2C51.4813&layer=mapnik
             MAP
 
-            The map above waits until you choose *Load from www.openstreetmap.org…*.
+            The map above waits until you choose _Load from www.openstreetmap.org…_.
           </script>
         </markdown2-view>
       </section>
@@ -159,8 +176,9 @@ await view.forget();</code></pre>
       <section id="extend" class="card">
         <h2>6. Custom handlers, hooks &amp; <code>walkTokens</code></h2>
         <p>
-          A handler turns bytes of one declared type into a view. These four took a few lines each: a palette drawn
-          as SVG, a Unicode sparkline, an INI file as a table, and a shout. The last sparkline throws — and fails closed.
+          A handler turns bytes of one declared type into a view. These four took a few lines each:
+          a palette drawn as SVG, a Unicode sparkline, an INI file as a table, and a shout. The last
+          sparkline throws — and fails closed.
         </p>
         <pre><code>const md2 = new Marked({
   handlers: [{
@@ -176,7 +194,9 @@ await view.forget();</code></pre>
 });</code></pre>
         <div id="out-extend" class="md2-surface out"></div>
         <h3>Tokens from <code>lexer()</code></h3>
-        <p class="note">Markdown2 tokens are runs of prose and opaque resources. <span id="walk-counts"></span></p>
+        <p class="note">
+          Markdown2 tokens are runs of prose and opaque resources. <span id="walk-counts"></span>
+        </p>
         <pre><code id="tokens"></code></pre>
       </section>
 
@@ -193,8 +213,9 @@ await view.forget();</code></pre>
       <section id="speed" class="card">
         <h2>8. Speed benchmark</h2>
         <p>
-          Each section of the generated document holds prose, a JSON record, a base64 string and a small CSV
-          table. Every resource is parsed, decoded, handled and escaped. Median of three runs, after a warm-up.
+          Each section of the generated document holds prose, a JSON record, a base64 string and a
+          small CSV table. Every resource is parsed, decoded, handled and escaped. Median of three
+          runs, after a warm-up.
         </p>
         <div class="row" id="speed-buttons">
           <button type="button" class="btn" data-n="100">100 sections</button>
@@ -204,9 +225,21 @@ await view.forget();</code></pre>
         <div class="table-wrap">
           <table id="speed-table" class="data-table">
             <thead>
-              <tr><th>Sections</th><th>Resources</th><th>Source</th><th>HTML out</th><th>Median</th><th>Throughput</th><th></th></tr>
+              <tr>
+                <th>Sections</th>
+                <th>Resources</th>
+                <th>Source</th>
+                <th>HTML out</th>
+                <th>Median</th>
+                <th>Throughput</th>
+                <th></th>
+              </tr>
             </thead>
-            <tbody><tr class="muted"><td colspan="7">Choose a size.</td></tr></tbody>
+            <tbody>
+              <tr class="muted">
+                <td colspan="7">Choose a size.</td>
+              </tr>
+            </tbody>
           </table>
         </div>
       </section>

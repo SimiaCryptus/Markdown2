@@ -1,6 +1,7 @@
 ---
 title: Using the app
 ---
+
 # Using the app
 
 This page explains the reader and editor around you. It is a Markdown2 document too: press **Ctrl+2** (⌘2 on a Mac) to see its source beside the page, and edit it freely. Your changes stay in this tab.
@@ -16,7 +17,7 @@ This page explains the reader and editor around you. It is a Markdown2 document 
 Press **Ctrl+.** to show or hide the inspector. It sits outside the page, in reader chrome, so nothing a document does can fake or hide what it shows.
 
 - **Diagnostics** lists everything the parser and decoders noticed. Click an entry to jump to its line.
-- **Resources** lists every resource with its true state: decoded, locked, unsupported or failed. Locked resources offer *Unlock…*, and every resource can be saved.
+- **Resources** lists every resource with its true state: decoded, locked, unsupported or failed. Locked resources offer _Unlock…_, and every resource can be saved.
 - **Styles** offers the style choices a document makes, plus your own styles.
 
 ## A diagnostic, on purpose
@@ -24,7 +25,9 @@ Press **Ctrl+.** to show or hide the inspector. It sits outside the page, in rea
 The resource below forgets its `type`. It still becomes a resource, in the `failed` state, and its payload stays opaque. Look for it in the Diagnostics tab and as a red dot in the gutter beside the source.
 
 <<<OOPS title="A resource without a type"
+
 # This is not a heading.
+
 It is the payload of a broken resource, and it never leaks into the page.
 OOPS
 
@@ -52,13 +55,13 @@ Paths on this site open straight away. Documents on other `https:` sites ask fir
 
 Whatever you type in an ordinary document is autosaved in this browser as your **local draft**.
 
-Documents opened through `?url=`, such as these help pages, are *not* autosaved, so reading the help never overwrites your draft. Choose *Back to my draft* in the Help menu, or press Back, to return to it. If you have edited a page opened by URL, you are asked before those edits are discarded.
+Documents opened through `?url=`, such as these help pages, are _not_ autosaved, so reading the help never overwrites your draft. Choose _Back to my draft_ in the Help menu, or press Back, to return to it. If you have edited a page opened by URL, you are asked before those edits are discarded.
 
 **Save** (Ctrl+S) writes the document to a file. A saved document becomes an ordinary document, with an autosaved draft.
 
 ## Saving resources
 
-Each resource in the Resources tab offers *Save*, for the decoded bytes, and *Save raw*, for the payload as written. File names come from the document, so they are untrusted. This attachment asks to be called `page.html`:
+Each resource in the Resources tab offers _Save_, for the decoded bytes, and _Save raw_, for the payload as written. File names come from the document, so they are untrusted. This attachment asks to be called `page.html`:
 
 <<<PAGE type="text/html" rel="attachment" filename="page.html"
 <h1>Saved, never rendered</h1>

@@ -33,11 +33,16 @@ const HANDLERS = [
   {
     types: ['text/x-sparkline'],
     render: (bytes) => {
-      const xs = decode(bytes).trim().split(/[\s,]+/).map(Number);
+      const xs = decode(bytes)
+        .trim()
+        .split(/[\s,]+/)
+        .map(Number);
       if (xs.length === 0 || xs.some(Number.isNaN)) throw new Error('every value must be a number');
       const lo = Math.min(...xs);
       const hi = Math.max(...xs);
-      const line = xs.map((x) => BARS[hi === lo ? 3 : Math.round(((x - lo) / (hi - lo)) * (BARS.length - 1))]).join('');
+      const line = xs
+        .map((x) => BARS[hi === lo ? 3 : Math.round(((x - lo) / (hi - lo)) * (BARS.length - 1))])
+        .join('');
       return `<p class="spark"><span class="spark-line" role="img" aria-label="${esc(`${xs.length} values from ${lo} to ${hi}`)}">${line}</span><small>min ${esc(lo)} · max ${esc(hi)} · last ${esc(xs.at(-1))}</small></p>`;
     },
   },
@@ -147,11 +152,24 @@ function demoExtend() {
     .map(([k, v]) => `${v} × ${k}`)
     .join(', ')}.`;
 
-  const tokens = md2.lexer(EXTEND_SRC).map((t) =>
-    t.type === 'markdown'
-      ? { type: t.type, line: t.line, text: t.text.length > 48 ? `${t.text.slice(0, 48)}…` : t.text }
-      : { type: t.type, token: t.token, mediaType: t.mediaType, rel: t.rel, line: t.line, ...(t.error ? { error: t.error } : {}) },
-  );
+  const tokens = md2
+    .lexer(EXTEND_SRC)
+    .map((t) =>
+      t.type === 'markdown'
+        ? {
+            type: t.type,
+            line: t.line,
+            text: t.text.length > 48 ? `${t.text.slice(0, 48)}…` : t.text,
+          }
+        : {
+            type: t.type,
+            token: t.token,
+            mediaType: t.mediaType,
+            rel: t.rel,
+            line: t.line,
+            ...(t.error ? { error: t.error } : {}),
+          }
+    );
   $('tokens').textContent = JSON.stringify(tokens, null, 2);
 }
 
@@ -235,7 +253,8 @@ async function demoParse() {
   });
   showDiagnostics($('diag-sync'), syncDiags);
   const waiting = $('out-sync').querySelectorAll(`md2-resource[error="${REQUIRES_ASYNC}"]`).length;
-  $('sync-note').textContent = `${waiting} resource${waiting === 1 ? '' : 's'} here need${waiting === 1 ? 's' : ''} async: true (error "${REQUIRES_ASYNC}").`;
+  $('sync-note').textContent =
+    `${waiting} resource${waiting === 1 ? '' : 's'} here need${waiting === 1 ? 's' : ''} async: true (error "${REQUIRES_ASYNC}").`;
 
   const asyncDiags = [];
   $('out-async').innerHTML = await marked.parse(src, {
@@ -279,10 +298,13 @@ function demoSpeed() {
           h('td', { className: 'num', textContent: fmtBytes(r.srcBytes) }),
           h('td', { className: 'num', textContent: fmtBytes(r.htmlBytes) }),
           h('td', { className: 'num', textContent: ms(r.median) }),
-          h('td', { className: 'num', textContent: `${Math.round(rate * 1000).toLocaleString()} resources/s · ${(((r.srcBytes / r.median) * 1000) / (1024 * 1024)).toFixed(1)} MB/s` }),
-          h('td', {}, bar),
+          h('td', {
+            className: 'num',
+            textContent: `${Math.round(rate * 1000).toLocaleString()} resources/s · ${(((r.srcBytes / r.median) * 1000) / (1024 * 1024)).toFixed(1)} MB/s`,
+          }),
+          h('td', {}, bar)
         );
-      }),
+      })
     );
   };
   for (const b of $('speed-buttons').querySelectorAll('button')) {

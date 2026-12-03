@@ -12,7 +12,10 @@ run(async () => {
     if (item.error) {
       card.append(
         h('h3', { textContent: item.attack.title }),
-        h('p', { className: 'err', textContent: `Could not run: ${item.error instanceof Error ? item.error.message : item.error}` }),
+        h('p', {
+          className: 'err',
+          textContent: `Could not run: ${item.error instanceof Error ? item.error.message : item.error}`,
+        })
       );
       continue;
     }
@@ -26,12 +29,23 @@ run(async () => {
         h('small', {
           className: item.good === item.results.length ? 'pass-count' : 'fail-count',
           textContent: `${item.good}/${item.results.length}`,
-        }),
+        })
       ),
       h('p', { className: 'note', textContent: item.attack.threat }),
-      h('ul', { className: 'checks' }, ...item.results.map(([label, ok]) => h('li', { className: ok ? 'pass' : 'fail', textContent: label }))),
-      h('details', {}, h('summary', { textContent: 'Attack source' }), h('pre', {}, h('code', { textContent: item.src }))),
-      out,
+      h(
+        'ul',
+        { className: 'checks' },
+        ...item.results.map(([label, ok]) =>
+          h('li', { className: ok ? 'pass' : 'fail', textContent: label })
+        )
+      ),
+      h(
+        'details',
+        {},
+        h('summary', { textContent: 'Attack source' }),
+        h('pre', {}, h('code', { textContent: item.src }))
+      ),
+      out
     );
   }
 

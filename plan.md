@@ -1,13 +1,13 @@
 # Markdown2 Reference Implementation: Project Plan
 
-*Targets: Markdown2 Working Draft 0.2 (`idea.md`)*
-*Stack: TypeScript, Vite, PWA*
+_Targets: Markdown2 Working Draft 0.2 (`idea.md`)_
+_Stack: TypeScript, Vite, PWA_
 
 ## 1. Purpose and Scope
 
 We are building the **reference parser and handler runtime** described in §9 of the spec. It ships as an installable, offline-capable PWA.
 
-The reference implementation is *a* realisation of the spec, not the spec. Two consequences follow:
+The reference implementation is _a_ realisation of the spec, not the spec. Two consequences follow:
 
 - Everything that defines behaviour lives in framework-free, DOM-free TypeScript packages. Those packages can be used from Node, Deno, Bun, workers or a CLI.
 - The conformance suite (§12) is published as **language-neutral fixtures**: a source document plus an expected normalised JSON tree. Implementations in other languages can run it without our code.
@@ -49,13 +49,13 @@ The reference implementation is *a* realisation of the spec, not the spec. Two c
 
 ## 2. Guiding Constraints
 
-| Constraint | Consequence for the implementation |
-|---|---|
-| Spec is the source of truth | Every normative rule is linked to a test ID. Ambiguities go to `spec-issues.md` (§11 of this plan) and are never resolved silently in code. |
-| Fail closed (§2.7) | No code path renders payload bytes as prose. This is enforced with property-based tests (M5). |
-| No sniffing (§6.1) | Handler selection is an exact lookup on the declared type. No code reads magic bytes or `Content-Type`. |
-| No implicit authority (§11) | Grants are per node, live in memory and never propagate. `uri` is locked for every scheme by default. |
-| Implementable from the spec alone | Core packages carry no hidden behaviour. Tunables such as limits are documented constants. |
+| Constraint                        | Consequence for the implementation                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec is the source of truth       | Every normative rule is linked to a test ID. Ambiguities go to `spec-issues.md` (§11 of this plan) and are never resolved silently in code. |
+| Fail closed (§2.7)                | No code path renders payload bytes as prose. This is enforced with property-based tests (M5).                                               |
+| No sniffing (§6.1)                | Handler selection is an exact lookup on the declared type. No code reads magic bytes or `Content-Type`.                                     |
+| No implicit authority (§11)       | Grants are per node, live in memory and never propagate. `uri` is locked for every scheme by default.                                       |
+| Implementable from the spec alone | Core packages carry no hidden behaviour. Tunables such as limits are documented constants.                                                  |
 
 ## 3. Technology Stack
 
@@ -88,8 +88,8 @@ The reference implementation is *a* realisation of the spec, not the spec. Two c
 ### Parsing
 
 - **micromark extension** for the resource construct, frontmatter shorthand and wrapper.
-  - micromark already handles CommonMark containers, lazy continuation and block-start precedence. The spec requires recognition in exactly that phase (§4.1, *Parser reality*).
-  - Its flow constructs, such as fenced code, receive container-prefix-stripped lines, which matches §4.1 *Placement*.
+  - micromark already handles CommonMark containers, lazy continuation and block-start precedence. The spec requires recognition in exactly that phase (§4.1, _Parser reality_).
+  - Its flow constructs, such as fenced code, receive container-prefix-stripped lines, which matches §4.1 _Placement_.
 - **mdast** utilities convert to and from the tree, and remark/rehype handle rendering.
 - **Risk mitigation:** see §10 of this plan. If micromark cannot express a rule exactly, we fall back to a purpose-built block parser behind the same public API.
 
@@ -121,15 +121,15 @@ The reference implementation is *a* realisation of the spec, not the spec. Two c
   - `require-trusted-types-for 'script'`
   - COOP `same-origin`
 - **SVG** renders only through `<img src="blob:…">`, a context where scripts are disabled. SVG is never inlined.
-- **Third-party handlers** run in `<iframe sandbox="allow-scripts">`, without `allow-same-origin`, and receive bytes over `postMessage` only (§11, *Handler isolation*).
+- **Third-party handlers** run in `<iframe sandbox="allow-scripts">`, without `allow-same-origin`, and receive bytes over `postMessage` only (§11, _Handler isolation_).
 
 ### Optional handlers (lazy-loaded)
 
-| Type | Library |
-|---|---|
-| `text/vnd.mermaid` | `mermaid`, run in a sandboxed iframe |
-| `application/x-tex` | KaTeX or Temml |
-| `application/mathml+xml` | Native MathML, sanitised |
+| Type                                   | Library                                                                                             |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `text/vnd.mermaid`                     | `mermaid`, run in a sandboxed iframe                                                                |
+| `application/x-tex`                    | KaTeX or Temml                                                                                      |
+| `application/mathml+xml`               | Native MathML, sanitised                                                                            |
 | `application/json`, `application/yaml` | Built-in tree viewer. YAML is parsed with `yaml` using the `core` schema and no custom tags (§4.2). |
 
 ## 4. Repository Layout
@@ -198,16 +198,16 @@ export type ErrorCode =
   | 'invalid-utf-8';
 
 export interface Resource {
-  type: string | undefined;                // raw declared string, never normalised
-  encoding: readonly string[];             // lower-cased decoder ids
-  payload: Uint8Array;                     // prefix-stripped, exact bytes
+  type: string | undefined; // raw declared string, never normalised
+  encoding: readonly string[]; // lower-cased decoder ids
+  payload: Uint8Array; // prefix-stripped, exact bytes
   attributes: ReadonlyMap<string, string>; // names lower-cased
 }
 
 export interface ResourceNode {
   kind: 'resource';
-  id: NodeId;           // structural path, e.g. "0/3/1"
-  rel: string;          // 'inline' when absent
+  id: NodeId; // structural path, e.g. "0/3/1"
+  rel: string; // 'inline' when absent
   resource: Resource;
   token: string | null; // null for frontmatter shorthand
   syntax: 'block' | 'frontmatter' | 'wrapped';
@@ -219,23 +219,23 @@ export interface ResourceNode {
 export function staticState(
   node: ResourceNode,
   reg: DecoderRegistry,
-  grants: GrantSet,
+  grants: GrantSet
 ): { state: DecodeState; error?: ErrorCode } | 'runnable';
 ```
 
 ```ts
 // @markdown2/decoders
 export interface Decoder {
-  id: string;                                            // case-insensitive
-  position: 'first' | 'any';                             // uri → 'first'
+  id: string; // case-insensitive
+  position: 'first' | 'any'; // uri → 'first'
   capability?: 'key' | 'network' | 'filesystem';
   decode(input: ReadableStream<Uint8Array>, ctx: DecodeContext): ReadableStream<Uint8Array>;
 }
 
 export interface DecodeContext {
   signal: AbortSignal;
-  quota: ByteQuota;     // shared, enforced per stage while bytes are produced
-  grant?: Grant;        // key or policy for gated stages only
+  quota: ByteQuota; // shared, enforced per stage while bytes are produced
+  grant?: Grant; // key or policy for gated stages only
   baseUri?: URL;
 }
 ```
@@ -243,7 +243,7 @@ export interface DecodeContext {
 ```ts
 // @markdown2/runtime
 export interface Handler {
-  types: readonly string[];               // exact strings, no wildcards
+  types: readonly string[]; // exact strings, no wildcards
   capabilities: readonly ('view' | 'thumbnail' | 'validate')[];
   render(bytes: Uint8Array, node: ResourceNode, ctx: RenderContext): Promise<View>;
 }
@@ -407,15 +407,15 @@ Each milestone ends with its listed exit criteria green in CI.
 
 ## 7. Testing Strategy
 
-| Layer | Tooling | Coverage target |
-|---|---|---|
-| Unit (core, decoders) | Vitest | ≥ 95% branches |
-| Conformance (§12 A–H) | Fixture runner (Node, and browser through Vitest browser mode) | 100% of normative cases |
-| CommonMark regression | Official spec JSON | 100% pass |
-| Property and fuzz | fast-check | Fail-closed and no-backtrack invariants |
-| E2E | Playwright (3 engines) | Critical user flows |
-| Accessibility | axe + manual screen-reader pass | WCAG 2.2 AA |
-| Security | CSP report-only in staging, dependency audit, manual review | Zero high findings |
+| Layer                 | Tooling                                                        | Coverage target                         |
+| --------------------- | -------------------------------------------------------------- | --------------------------------------- |
+| Unit (core, decoders) | Vitest                                                         | ≥ 95% branches                          |
+| Conformance (§12 A–H) | Fixture runner (Node, and browser through Vitest browser mode) | 100% of normative cases                 |
+| CommonMark regression | Official spec JSON                                             | 100% pass                               |
+| Property and fuzz     | fast-check                                                     | Fail-closed and no-backtrack invariants |
+| E2E                   | Playwright (3 engines)                                         | Critical user flows                     |
+| Accessibility         | axe + manual screen-reader pass                                | WCAG 2.2 AA                             |
+| Security              | CSP report-only in staging, dependency audit, manual review    | Zero high findings                      |
 
 Every normative MUST and SHOULD in the spec receives a requirement ID, such as `R-4.1-commit`. A traceability table in `docs/traceability.md` maps each ID to its tests. CI fails if a MUST has no test.
 
@@ -443,14 +443,14 @@ This plan assumes a small team of 2–3 engineers.
 
 ## 10. Risks and Mitigations
 
-| Risk | Impact | Mitigation |
-|---|---|---|
-| micromark's container and lazy-line handling differs subtly from §4.1 (prefix stripping, the bare `>` exception, unterminated at container end). | Non-conformant trees | Write the E.4 and E.5 fixtures first, in M1 week 1. If they cannot be met, switch to a custom block parser (ADR-001 fallback) behind the unchanged `parse()` API. |
-| `DecompressionStream` is missing or behaves differently across runtimes. | Broken gzip and quota enforcement | Feature-detect it and fall back to streaming `fflate`. Run the bomb tests in every engine. |
-| Browsers cannot enforce SSRF rules, because `fetch` has no IP visibility. | False assurance | Document that the SSRF rules apply to server-side and CLI renderers. The PWA relies on locked-by-default, user policy, CORS and CSP `connect-src`. |
-| Sandboxed handlers such as Mermaid are heavy, or need same-origin access. | Performance and UX | Lazy-load them, cache them in the service worker and keep them in opaque-origin iframes. Accept the cost as the price of isolation. |
-| Spec ambiguities (see §11) | Rework | Log every ambiguity, pick the most fail-closed reading, mark the code with the issue ID and add a fixture. |
-| Large inline payloads slow the editor. | UX | Fold opaque payloads in CodeMirror by default and parse in a worker. |
+| Risk                                                                                                                                             | Impact                            | Mitigation                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| micromark's container and lazy-line handling differs subtly from §4.1 (prefix stripping, the bare `>` exception, unterminated at container end). | Non-conformant trees              | Write the E.4 and E.5 fixtures first, in M1 week 1. If they cannot be met, switch to a custom block parser (ADR-001 fallback) behind the unchanged `parse()` API. |
+| `DecompressionStream` is missing or behaves differently across runtimes.                                                                         | Broken gzip and quota enforcement | Feature-detect it and fall back to streaming `fflate`. Run the bomb tests in every engine.                                                                        |
+| Browsers cannot enforce SSRF rules, because `fetch` has no IP visibility.                                                                        | False assurance                   | Document that the SSRF rules apply to server-side and CLI renderers. The PWA relies on locked-by-default, user policy, CORS and CSP `connect-src`.                |
+| Sandboxed handlers such as Mermaid are heavy, or need same-origin access.                                                                        | Performance and UX                | Lazy-load them, cache them in the service worker and keep them in opaque-origin iframes. Accept the cost as the price of isolation.                               |
+| Spec ambiguities (see §11)                                                                                                                       | Rework                            | Log every ambiguity, pick the most fail-closed reading, mark the code with the issue ID and add a fixture.                                                        |
+| Large inline payloads slow the editor.                                                                                                           | UX                                | Fold opaque payloads in CodeMirror by default and parse in a worker.                                                                                              |
 
 ## 11. Known Spec Questions (seed for `spec-issues.md`)
 

@@ -11,6 +11,7 @@ TOKEN
 ```
 
 **Opener**
+
 - Starts with `<<<` at block start: column 0, or the content position inside a list item or block quote. It may interrupt a paragraph.
 - `<<<` is followed by a TOKEN matching `[A-Za-z_][A-Za-z0-9_.-]*`, then a space, tab or EOL. `<<< X` and `<<<9X` are plain text.
 - Attributes: `name="v"` or `name='v'`, separated by spaces or tabs.
@@ -21,19 +22,20 @@ TOKEN
 
 **Attributes**
 
-| Attribute | Required | Meaning |
-|---|---|---|
-| `type` | yes | Media type of the fully decoded bytes |
-| `encoding` | no | Decoder stack, space-separated, applied left to right. Default `utf-8` |
-| `rel` | no | Relationship to the parent. Default `inline` |
-| `title` | no | Human label. Shown in locked and fallback stubs. Never affects decoding or handler choice |
-| `filename` | no | Suggested save name. Untrusted |
+| Attribute  | Required | Meaning                                                                                   |
+| ---------- | -------- | ----------------------------------------------------------------------------------------- |
+| `type`     | yes      | Media type of the fully decoded bytes                                                     |
+| `encoding` | no       | Decoder stack, space-separated, applied left to right. Default `utf-8`                    |
+| `rel`      | no       | Relationship to the parent. Default `inline`                                              |
+| `title`    | no       | Human label. Shown in locked and fallback stubs. Never affects decoding or handler choice |
+| `filename` | no       | Suggested save name. Untrusted                                                            |
 
 - Unknown attributes are preserved and ignored.
 - Core names have no `-`. Extensions are vendor-namespaced (`acme-thumbnail`). Do not use `x-`.
 - This reader's extension attributes: `md2-class`, `md2-group`, `md2-default`, `md2-tabs` (§7), `basemap` (maps), `layout` (Graphviz), `tartlet-seed` (music).
 
 **Closer**
+
 - The first later line equal to TOKEN, byte-exact and case-sensitive, optionally followed by spaces or tabs.
 - Leading whitespace prevents a match. Container prefixes are stripped first.
 - Nothing between opener and closer is interpreted while searching: no Markdown, fences, indentation, or other `<<<` lines.
@@ -41,17 +43,20 @@ TOKEN
 - Nested resources need **distinct tokens**. The outer block ends at its own first exact match.
 
 **Payload**
+
 - The bytes after the opener's EOL, up to but excluding the EOL before the closer.
 - An empty block (closer directly after the opener) has an empty payload.
 - Interior line terminators are preserved. CRLF and LF parse equivalently.
 
 **Unterminated block** (EOF reached, or the container ends first)
+
 - Emit a `failed` node with error `unterminated-resource`.
 - The payload runs to the point where the block ended.
 - Emit a diagnostic.
 - Never backtrack or reinterpret the content as Markdown.
 
 **Containers (list items, block quotes)**
+
 - Every line (opener, payload, closer) carries the container prefix: `>` markers plus indentation to the list content column.
 - The prefix is stripped before the closer test. Nothing else is stripped.
 - There is no lazy continuation. A payload line missing the prefix ends the container, so the resource is `failed`.
@@ -85,14 +90,14 @@ Resource syntax is plain text inside fenced code, indented code and HTML blocks,
 
 **`rel` tokens**
 
-| Token | Meaning |
-|---|---|
-| `inline` | Default. Rendered where it appears |
-| `metadata` | Data about the document. Consumed, not displayed |
-| `attachment` | Presented as something to save, not rendered inline |
-| `alternate` | Alternative to the previous sibling resource. At most one of the two is shown. Use it when the first is unsupported |
-| `describedby` | Text description of the previous sibling, used as alt text |
-| `stylesheet` | Reader extension: document CSS (§7) |
+| Token         | Meaning                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `inline`      | Default. Rendered where it appears                                                                                  |
+| `metadata`    | Data about the document. Consumed, not displayed                                                                    |
+| `attachment`  | Presented as something to save, not rendered inline                                                                 |
+| `alternate`   | Alternative to the previous sibling resource. At most one of the two is shown. Use it when the first is unsupported |
+| `describedby` | Text description of the previous sibling, used as alt text                                                          |
+| `stylesheet`  | Reader extension: document CSS (§7)                                                                                 |
 
 Unknown `rel` values are preserved and treated as `inline`.
 
@@ -136,29 +141,30 @@ BIG
 
 **Fence aliases.** Fences with these info strings are still fenced code in the tree, but the reader can draw them. Unsupported readers just show code.
 
-| Fence | Type |
-|---|---|
-| `mermaid` | `text/vnd.mermaid` |
-| `dot`, `graphviz` | `text/vnd.graphviz` |
-| `wavedrom` | `text/vnd.wavedrom` |
-| `math` | `application/x-tex` |
-| `x3d` | `model/x3d+xml` |
-| `json` | `application/json` |
-| `csv`, `tsv` | table grid |
-| `plotly` | `application/vnd.plotly.v1+json` |
-| `vega-lite`, `vegalite` | `application/vnd.vegalite.v5+json` |
-| `geojson` | `application/geo+json` |
-| `tartlet` | `text/vnd.tartlet` |
-| `datacalc` | `text/vnd.datacalc` |
-| `rts`, `observatory`, `r-live` | `text/vnd.rts` |
-| `ts`, `js`, `python`, `bash`, `rust`, `go`, … | code view in Monaco |
+| Fence                                         | Type                               |
+| --------------------------------------------- | ---------------------------------- |
+| `mermaid`                                     | `text/vnd.mermaid`                 |
+| `dot`, `graphviz`                             | `text/vnd.graphviz`                |
+| `wavedrom`                                    | `text/vnd.wavedrom`                |
+| `math`                                        | `application/x-tex`                |
+| `x3d`                                         | `model/x3d+xml`                    |
+| `json`                                        | `application/json`                 |
+| `csv`, `tsv`                                  | table grid                         |
+| `plotly`                                      | `application/vnd.plotly.v1+json`   |
+| `vega-lite`, `vegalite`                       | `application/vnd.vegalite.v5+json` |
+| `geojson`                                     | `application/geo+json`             |
+| `tartlet`                                     | `text/vnd.tartlet`                 |
+| `datacalc`                                    | `text/vnd.datacalc`                |
+| `rts`, `observatory`, `r-live`                | `text/vnd.rts`                     |
+| `ts`, `js`, `python`, `bash`, `rust`, `go`, … | code view in Monaco                |
 
-- Fences have no resource behind them, so no *Load…* button. Network-dependent fences draw only once the origin is allowed globally.
+- Fences have no resource behind them, so no _Load…_ button. Network-dependent fences draw only once the origin is allowed globally.
 - Version control: in repositories prefer `encoding="uri"` with a relative path. Inline payloads suit documents that travel.
 
 ## 7. Reader handlers (PWA reference reader)
 
 **Markdown**
+
 - CommonMark 0.31.2 plus GFM tables (alignment `:---`, `:---:`, `---:`; inline content only) and `~~strike~~`.
 - Raw HTML is never passed through. Embed HTML as a resource instead.
 - Images in prose (`![alt](url)`) are never fetched. They render as links.
@@ -167,34 +173,35 @@ BIG
 
 **Handlers by type**
 
-| Type | Behaviour |
-|---|---|
-| `text/plain` | Shown as text |
-| `text/markdown` | Nested document |
-| `application/json` | Pretty-printed |
-| `application/yaml` | Shown as text, never instantiated |
-| `image/svg+xml` | Drawn through an image. Scripts never run |
-| `image/*` (png etc.) | Image handler (declared type only) |
-| `text/csv`, `text/tab-separated-values` | Live grid. See below |
-| `text/javascript`, `text/css`, … code types | Monaco read-only, sandboxed |
-| `text/vnd.mermaid` | Mermaid diagram, strict level |
-| `text/vnd.graphviz` | Graphviz, WASM. Output is an inert image |
-| `text/vnd.wavedrom` | WaveDrom timing diagrams or register maps. Source is JSON5, never evaluated |
-| `application/x-tex` | MathJax SVG image (`base`, `ams` packages only) |
-| `application/mathml+xml` | MathJax SVG image |
-| `model/x3d+xml`, `model/x3d-vrml`, `model/vrml` | X_ITE 3D scene, sandboxed |
-| `application/vnd.plotly.v1+json` | Plotly chart |
-| `application/vnd.vegalite.v5+json` | Vega-Lite chart |
-| `application/vnd.google.charts+json` | Google Charts (network, waits) |
-| `text/uri-list` | Embedded page in a sandboxed iframe (network, waits) |
-| `application/geo+json` | MapLibre map (network, waits) |
-| `text/vnd.tartlet` | Tartlet music sketch with a player, sandboxed |
-| `text/vnd.datacalc`, `application/vnd.datacalc+json` | Live DataCalculator workbook (form, grids), sandboxed |
-| `text/vnd.rts`, `text/vnd.observatory.r` | Live R / Observatory statistical component (WebR, network, waits) |
-| `text/css` with `rel="stylesheet"` | Document styles |
-| anything else | Fallback stub (shown, not dropped) |
+| Type                                                 | Behaviour                                                                   |
+| ---------------------------------------------------- | --------------------------------------------------------------------------- |
+| `text/plain`                                         | Shown as text                                                               |
+| `text/markdown`                                      | Nested document                                                             |
+| `application/json`                                   | Pretty-printed                                                              |
+| `application/yaml`                                   | Shown as text, never instantiated                                           |
+| `image/svg+xml`                                      | Drawn through an image. Scripts never run                                   |
+| `image/*` (png etc.)                                 | Image handler (declared type only)                                          |
+| `text/csv`, `text/tab-separated-values`              | Live grid. See below                                                        |
+| `text/javascript`, `text/css`, … code types          | Monaco read-only, sandboxed                                                 |
+| `text/vnd.mermaid`                                   | Mermaid diagram, strict level                                               |
+| `text/vnd.graphviz`                                  | Graphviz, WASM. Output is an inert image                                    |
+| `text/vnd.wavedrom`                                  | WaveDrom timing diagrams or register maps. Source is JSON5, never evaluated |
+| `application/x-tex`                                  | MathJax SVG image (`base`, `ams` packages only)                             |
+| `application/mathml+xml`                             | MathJax SVG image                                                           |
+| `model/x3d+xml`, `model/x3d-vrml`, `model/vrml`      | X_ITE 3D scene, sandboxed                                                   |
+| `application/vnd.plotly.v1+json`                     | Plotly chart                                                                |
+| `application/vnd.vegalite.v5+json`                   | Vega-Lite chart                                                             |
+| `application/vnd.google.charts+json`                 | Google Charts (network, waits)                                              |
+| `text/uri-list`                                      | Embedded page in a sandboxed iframe (network, waits)                        |
+| `application/geo+json`                               | MapLibre map (network, waits)                                               |
+| `text/vnd.tartlet`                                   | Tartlet music sketch with a player, sandboxed                               |
+| `text/vnd.datacalc`, `application/vnd.datacalc+json` | Live DataCalculator workbook (form, grids), sandboxed                       |
+| `text/vnd.rts`, `text/vnd.observatory.r`             | Live R / Observatory statistical component (WebR, network, waits)           |
+| `text/css` with `rel="stylesheet"`                   | Document styles                                                             |
+| anything else                                        | Fallback stub (shown, not dropped)                                          |
 
 **CSV / TSV**
+
 - CSV follows RFC 4180: quoted fields may hold commas, newlines and `""`.
 - TSV has no quoting.
 - The first row is the header. For no header use `type='text/csv; header=absent'`.
@@ -203,6 +210,7 @@ BIG
 - Linked data: `encoding="uri"` with the path as payload. It stays locked until the user loads it.
 
 **Charts**
+
 - Plotly: standard Plotly JSON (`data`, `layout`).
   - `layout.width` is ignored. `layout.height` is kept, 150–2000, default 450.
   - Only the `config` keys `staticPlot`, `scrollZoom`, `displayModeBar` and `doubleClick` are honoured.
@@ -216,6 +224,7 @@ BIG
 - Both Plotly and Vega-Lite run sandboxed with no network, and parse JSON as data only.
 
 **Calculators (DataCalculator)**
+
 - Text syntax (`text/vnd.datacalc`, fence `datacalc`):
   - `input name: type = default { min: …, max: …, required }` for adjustable values.
   - `name = formula` for derived values; formulas are pure (no script, no I/O).
@@ -226,6 +235,7 @@ BIG
 - Input values are session state and are not written back to the document.
 
 **Maps**
+
 - GeoJSON (RFC 7946), positions `[lon, lat]`. A Feature, a bare geometry or a collection are all accepted.
 - `basemap="liberty|bright|positron"` (default `liberty`).
 - Simplestyle properties: `marker-color`, `stroke`, `stroke-width`, `stroke-opacity`, `fill`, `fill-opacity`.
@@ -233,14 +243,17 @@ BIG
 - Tiles come from `tiles.openfreemap.org` and wait for permission. Until then the map lists its features.
 
 **Embedded pages**
+
 - `text/uri-list`: one `https:` URL. Blank lines and `#` lines are ignored.
 - Only external `https:` is framed. Same-site, `http:` and URLs with credentials fail.
 - Frames are 16:9. They run sandboxed with no referrer.
 
 **Graphviz**
+
 - `layout` attribute: `dot` (default), `neato`, `fdp`, `sfdp`, `circo`, `twopi`, `osage` or `patchwork`. Any other value falls back to `dot`.
 
 **Document styles (`rel="stylesheet"`, `type="text/css"`)**
+
 - Plain CSS. Place sheets at the top of the file, wrapped for old previews.
 - `md2-group="G"` and `title="T"`:
   - Without `md2-group`, a sheet is persistent while document styles are on.
@@ -268,12 +281,13 @@ BIG
 - The user can switch to unstyled (Ctrl+Shift+U) and has "My styles" with `!important` priority.
 
 **Reader UI** (useful when giving the user instructions)
+
 - Ctrl+1/2/3: Write, Split, Read.
 - Ctrl+.: inspector (Diagnostics, Resources, Styles).
 - Ctrl+O and Ctrl+S: open and save.
 - `?url=` opens a document. Paths on the same site open directly. Other `https:` URLs prompt, send no cookies, and are not autosaved.
 - Toolbar: Remote… (allow-list of origins), Forget keys.
-- Per-resource *Unlock…*, *Load…*, *Save* (decoded) and *Save raw*.
+- Per-resource _Unlock…_, _Load…_, _Save_ (decoded) and _Save raw_.
 - Keys live in memory only. After a successful unlock the reader may offer to try the key on other locked resources, listing them first.
 
 ## 8. Provisional and baseline types

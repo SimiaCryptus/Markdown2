@@ -33,20 +33,20 @@ The bundled `observatory` R package is pre-loaded inside the sandbox with offlin
 
 <<<LATENCY type="text/vnd.rts" title="Checkout Latency & Baseline" rts-mode="manual" rts-code="show" rts-window="now-5y"
 latency <- metrics("http_request_duration_seconds") |>
-  collect()
+collect()
 
 summary(latency$value)
 LATENCY
 
 ## Attributes
 
-| Attribute | Values | Default | Purpose |
-|---|---|---|---|
-| `title` | text | `R Component` | Header label |
-| `rts-mode` | `auto`, `manual` | `auto` | Run on load, or wait for the reader to click **Run** |
-| `rts-code` | `show`, `hide` | `hide` (`auto`), `show` (`manual`) | Initial state of the code editor |
-| `rts-editable` | `true`, `false` | `true` | Allow readers to edit and re-run the R code |
-| `rts-window` | e.g. `now-1h`, `now-5y` | `now-5y` | Default Observatory `time_window` |
+| Attribute      | Values                  | Default                            | Purpose                                              |
+| -------------- | ----------------------- | ---------------------------------- | ---------------------------------------------------- |
+| `title`        | text                    | `R Component`                      | Header label                                         |
+| `rts-mode`     | `auto`, `manual`        | `auto`                             | Run on load, or wait for the reader to click **Run** |
+| `rts-code`     | `show`, `hide`          | `hide` (`auto`), `show` (`manual`) | Initial state of the code editor                     |
+| `rts-editable` | `true`, `false`         | `true`                             | Allow readers to edit and re-run the R code          |
+| `rts-window`   | e.g. `now-1h`, `now-5y` | `now-5y`                           | Default Observatory `time_window`                    |
 
 ## Security model
 

@@ -31,69 +31,190 @@
 
       <nav class="tools" aria-label="Commands">
         <div class="group" role="group" aria-label="Document">
-          <button id="open" class="tool" type="button" data-tip="Open a document" data-shortcut="Mod+O">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+          <button
+            id="open"
+            class="tool"
+            type="button"
+            data-tip="Open a document"
+            data-shortcut="Mod+O"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            </svg>
             <span class="label">Open</span>
           </button>
-          <button id="save-doc" class="tool" type="button" data-tip="Save the document" data-shortcut="Mod+S">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M7 3v5h8V3M7 21v-7h10v7" /></svg>
+          <button
+            id="save-doc"
+            class="tool"
+            type="button"
+            data-tip="Save the document"
+            data-shortcut="Mod+S"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+              <path d="M7 3v5h8V3M7 21v-7h10v7" />
+            </svg>
             <span class="label">Save</span>
           </button>
         </div>
 
         <div class="group segmented" role="group" aria-label="Layout">
-          <button class="tool" type="button" data-set-view="write" aria-pressed="false" data-tip="Write: source only" data-shortcut="Mod+1">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>
+          <button
+            class="tool"
+            type="button"
+            data-set-view="write"
+            aria-pressed="false"
+            data-tip="Write: source only"
+            data-shortcut="Mod+1"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20h4L19 9l-4-4L4 16z" />
+              <path d="M13.5 6.5l4 4" />
+            </svg>
             <span class="label">Write</span>
           </button>
-          <button class="tool" type="button" data-set-view="split" aria-pressed="true" data-tip="Split: source and page" data-shortcut="Mod+2">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M12 4v16" /></svg>
+          <button
+            class="tool"
+            type="button"
+            data-set-view="split"
+            aria-pressed="true"
+            data-tip="Split: source and page"
+            data-shortcut="Mod+2"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M12 4v16" />
+            </svg>
             <span class="label">Split</span>
           </button>
-          <button class="tool" type="button" data-set-view="read" aria-pressed="false" data-tip="Read: page only" data-shortcut="Mod+3">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z" /><path d="M12 6v13.5" /></svg>
+          <button
+            class="tool"
+            type="button"
+            data-set-view="read"
+            aria-pressed="false"
+            data-tip="Read: page only"
+            data-shortcut="Mod+3"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"
+              />
+              <path d="M12 6v13.5" />
+            </svg>
             <span class="label">Read</span>
           </button>
         </div>
 
         <div class="group" role="group" aria-label="Trust and style">
-          <button id="policy" class="tool" type="button" data-tip="Origins allowed to serve remote resources">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+          <button
+            id="policy"
+            class="tool"
+            type="button"
+            data-tip="Origins allowed to serve remote resources"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg>
             <span class="label">Remote…</span>
           </button>
           <button id="forget" class="tool" type="button" data-tip="Forget every key and grant">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="M11 12l9-9M17 6l3 3M15 8l2 2" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="8" cy="15" r="4" />
+              <path d="M11 12l9-9M17 6l3 3M15 8l2 2" />
+            </svg>
             <span class="label">Forget keys</span>
           </button>
-          <button id="unstyled" class="tool" type="button" aria-pressed="false" data-tip="Unstyled view" data-shortcut="Mod+Shift+U">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9.5 5 15 19M6.2 14h6.6" /><path d="M3 3l18 18" /></svg>
+          <button
+            id="unstyled"
+            class="tool"
+            type="button"
+            aria-pressed="false"
+            data-tip="Unstyled view"
+            data-shortcut="Mod+Shift+U"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 19 9.5 5 15 19M6.2 14h6.6" />
+              <path d="M3 3l18 18" />
+            </svg>
             <span class="label">Unstyled</span>
           </button>
         </div>
 
         <div class="group" role="group" aria-label="Workspace">
-          <button id="inspector-toggle" class="tool" type="button" aria-pressed="true" aria-controls="inspector" data-tip="Show or hide the inspector" data-shortcut="Mod+.">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16M17.5 8h1M17.5 11h1" /></svg>
+          <button
+            id="inspector-toggle"
+            class="tool"
+            type="button"
+            aria-pressed="true"
+            aria-controls="inspector"
+            data-tip="Show or hide the inspector"
+            data-shortcut="Mod+."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M15 4v16M17.5 8h1M17.5 11h1" />
+            </svg>
             <span class="label">Inspector</span>
           </button>
           <div class="menu-wrap">
-            <button id="theme" class="tool" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" data-tip="Color theme">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path class="fill" d="M12 4a8 8 0 0 0 0 16z" /></svg>
+            <button
+              id="theme"
+              class="tool"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="theme-menu"
+              data-tip="Color theme"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" />
+                <path class="fill" d="M12 4a8 8 0 0 0 0 16z" />
+              </svg>
               <span id="theme-label" class="label">Auto</span>
             </button>
-            <div id="theme-menu" class="menu theme-menu" role="menu" aria-label="Color theme" hidden></div>
+            <div
+              id="theme-menu"
+              class="menu theme-menu"
+              role="menu"
+              aria-label="Color theme"
+              hidden
+            ></div>
           </div>
-           <a id="github" class="tool" href="https://github.com/SimiaCryptus/Markdown2" target="_blank" rel="noopener noreferrer" data-tip="Markdown2 on GitHub: star, discuss, contribute">
-             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" /></svg>
-             <span class="label">GitHub</span>
-           </a>
-           <div class="menu-wrap">
-             <button id="help-btn" class="tool" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="help-menu" data-tip="Help and documentation">
-               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" /></svg>
-               <span class="label">Help</span>
-             </button>
-             <div id="help-menu" class="menu" role="menu" aria-label="Help" hidden></div>
-           </div>
+          <a
+            id="github"
+            class="tool"
+            href="https://github.com/SimiaCryptus/Markdown2"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-tip="Markdown2 on GitHub: star, discuss, contribute"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                class="fill"
+                d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+              />
+            </svg>
+            <span class="label">GitHub</span>
+          </a>
+          <div class="menu-wrap">
+            <button
+              id="help-btn"
+              class="tool"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="help-menu"
+              data-tip="Help and documentation"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" />
+              </svg>
+              <span class="label">Help</span>
+            </button>
+            <div id="help-menu" class="menu" role="menu" aria-label="Help" hidden></div>
+          </div>
         </div>
       </nav>
 
@@ -121,13 +242,36 @@
 
       <aside id="inspector" class="inspector" aria-label="Inspector">
         <div class="tabs" role="tablist" aria-label="Inspector sections">
-          <button id="tab-diag" class="tab" type="button" role="tab" aria-controls="panel-diag" aria-selected="true">
+          <button
+            id="tab-diag"
+            class="tab"
+            type="button"
+            role="tab"
+            aria-controls="panel-diag"
+            aria-selected="true"
+          >
             Diagnostics <span id="diag-count" class="count">0</span>
           </button>
-          <button id="tab-res" class="tab" type="button" role="tab" aria-controls="panel-res" aria-selected="false" tabindex="-1">
+          <button
+            id="tab-res"
+            class="tab"
+            type="button"
+            role="tab"
+            aria-controls="panel-res"
+            aria-selected="false"
+            tabindex="-1"
+          >
             Resources <span id="res-count" class="count">0</span>
           </button>
-          <button id="tab-style" class="tab" type="button" role="tab" aria-controls="panel-style" aria-selected="false" tabindex="-1">
+          <button
+            id="tab-style"
+            class="tab"
+            type="button"
+            role="tab"
+            aria-controls="panel-style"
+            aria-selected="false"
+            tabindex="-1"
+          >
             Styles
           </button>
         </div>
@@ -170,10 +314,20 @@
         <p id="unlock-desc" class="dlg-sub"></p>
         <fieldset class="choice">
           <legend>Key type</legend>
-          <label class="choice-card"><input type="radio" name="kind" value="passphrase" checked /><span><b>Passphrase</b><small>A shared secret phrase</small></span></label>
-          <label class="choice-card"><input type="radio" name="kind" value="identity" /><span><b>age identity</b><small>AGE-SECRET-KEY-1…</small></span></label>
+          <label class="choice-card"
+            ><input type="radio" name="kind" value="passphrase" checked /><span
+              ><b>Passphrase</b><small>A shared secret phrase</small></span
+            ></label
+          >
+          <label class="choice-card"
+            ><input type="radio" name="kind" value="identity" /><span
+              ><b>age identity</b><small>AGE-SECRET-KEY-1…</small></span
+            ></label
+          >
         </fieldset>
-        <label class="field">Key <input type="password" name="key" autocomplete="off" required /></label>
+        <label class="field"
+          >Key <input type="password" name="key" autocomplete="off" required
+        /></label>
         <p class="dlg-note">Keys stay in memory for this tab only and never touch storage.</p>
         <menu>
           <button class="btn" value="cancel" formnovalidate>Cancel</button>
@@ -186,7 +340,10 @@
         <span class="dlg-orn" aria-hidden="true">🌐</span>
         <h2 id="remote-title">Load remote content?</h2>
         <p id="remote-desc" class="dlg-sub"></p>
-        <p class="dlg-note">Sites you always allow load without asking. Review or remove them with <b>Remote…</b> in the toolbar.</p>
+        <p class="dlg-note">
+          Sites you always allow load without asking. Review or remove them with <b>Remote…</b> in
+          the toolbar.
+        </p>
         <menu>
           <button class="btn" value="cancel" formnovalidate>Not now</button>
           <button id="remote-always" class="btn" value="always">Always allow this site</button>
@@ -195,11 +352,12 @@
       </form>
     </dialog>
 
-
     <dialog id="user-css" class="dlg dlg-wide" aria-labelledby="user-css-title">
       <form method="dialog">
         <h2 id="user-css-title">My styles</h2>
-        <p class="dlg-sub">Applied to every document, in the user origin. <code>:root</code> means the document.</p>
+        <p class="dlg-sub">
+          Applied to every document, in the user origin. <code>:root</code> means the document.
+        </p>
         <textarea id="user-css-text" spellcheck="false" aria-label="User stylesheet"></textarea>
         <menu>
           <button class="btn" value="cancel">Cancel</button>
@@ -215,15 +373,45 @@
         <p id="encrypt-desc" class="dlg-sub"></p>
         <fieldset class="choice">
           <legend>Encryption key</legend>
-          <label class="choice-card"><input type="radio" name="kind" value="passphrase" checked /><span><b>Passphrase</b><small>A shared secret phrase</small></span></label>
-          <label class="choice-card"><input type="radio" name="kind" value="recipient" /><span><b>age recipient</b><small>age1… public key</small></span></label>
+          <label class="choice-card"
+            ><input type="radio" name="kind" value="passphrase" checked /><span
+              ><b>Passphrase</b><small>A shared secret phrase</small></span
+            ></label
+          >
+          <label class="choice-card"
+            ><input type="radio" name="kind" value="recipient" /><span
+              ><b>age recipient</b><small>age1… public key</small></span
+            ></label
+          >
         </fieldset>
-        <label class="field"><span id="encrypt-key-label">Passphrase</span> <input id="encrypt-key" type="password" name="key" autocomplete="off" required /></label>
+        <label class="field"
+          ><span id="encrypt-key-label">Passphrase</span>
+          <input id="encrypt-key" type="password" name="key" autocomplete="off" required
+        /></label>
         <div class="field-row">
-          <label id="encrypt-type-wrap" class="field">Media type <input id="encrypt-type" type="text" name="type" list="m2-media-types" value="text/markdown" /></label>
-          <label class="field">Title <small>(optional)</small> <input id="encrypt-title-input" type="text" name="title" placeholder="e.g. Private notes" /></label>
+          <label id="encrypt-type-wrap" class="field"
+            >Media type
+            <input
+              id="encrypt-type"
+              type="text"
+              name="type"
+              list="m2-media-types"
+              value="text/markdown"
+          /></label>
+          <label class="field"
+            >Title <small>(optional)</small>
+            <input
+              id="encrypt-title-input"
+              type="text"
+              name="title"
+              placeholder="e.g. Private notes"
+          /></label>
         </div>
-        <label class="opt dlg-check"><input id="encrypt-wrap" type="checkbox" name="wrapped" checked /><span>Wrap in <code>&lt;!-- --&gt;</code> compatibility comment</span></label>
+        <label class="opt dlg-check"
+          ><input id="encrypt-wrap" type="checkbox" name="wrapped" checked /><span
+            >Wrap in <code>&lt;!-- --&gt;</code> compatibility comment</span
+          ></label
+        >
         <p class="dlg-note">Keys stay in memory for this operation only and never touch storage.</p>
         <menu>
           <button class="btn" value="cancel" formnovalidate>Cancel</button>
@@ -238,11 +426,36 @@
         <h2 id="wrap-title">Wrap as resource block</h2>
         <p class="dlg-sub">Turn the selected text into an opaque, typed Markdown2 resource.</p>
         <div class="field-row">
-          <label class="field">Media type <input id="wrap-type" type="text" name="type" list="m2-media-types" value="text/markdown" required /></label>
-          <label class="field">Token <input id="wrap-token" type="text" name="token" value="RES" pattern="[A-Za-z_][A-Za-z0-9_.-]*" required /></label>
+          <label class="field"
+            >Media type
+            <input
+              id="wrap-type"
+              type="text"
+              name="type"
+              list="m2-media-types"
+              value="text/markdown"
+              required
+          /></label>
+          <label class="field"
+            >Token
+            <input
+              id="wrap-token"
+              type="text"
+              name="token"
+              value="RES"
+              pattern="[A-Za-z_][A-Za-z0-9_.-]*"
+              required
+          /></label>
         </div>
-        <label class="field">Title <small>(optional)</small> <input id="wrap-title-input" type="text" name="title" placeholder="Human-readable label" /></label>
-        <label class="opt dlg-check"><input id="wrap-compat" type="checkbox" name="wrapped" /><span>Wrap in <code>&lt;!-- --&gt;</code> compatibility comment</span></label>
+        <label class="field"
+          >Title <small>(optional)</small>
+          <input id="wrap-title-input" type="text" name="title" placeholder="Human-readable label"
+        /></label>
+        <label class="opt dlg-check"
+          ><input id="wrap-compat" type="checkbox" name="wrapped" /><span
+            >Wrap in <code>&lt;!-- --&gt;</code> compatibility comment</span
+          ></label
+        >
         <menu>
           <button class="btn" value="cancel" formnovalidate>Cancel</button>
           <button class="btn primary" value="ok">Wrap</button>
@@ -270,17 +483,37 @@
         <h2 id="help-title">Keyboard</h2>
         <p class="dlg-sub">Everything is a keystroke away.</p>
         <dl class="keys">
-          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">O</kbd></dt><dd>Open a document</dd>
-          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">S</kbd></dt><dd>Save</dd>
-          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">1</kbd> <kbd class="kbd">2</kbd> <kbd class="kbd">3</kbd></dt><dd>Write · Split · Read</dd>
-          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">.</kbd></dt><dd>Show or hide the inspector</dd>
-          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">U</kbd></dt><dd>Unstyled view</dd>
-          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">F</kbd></dt><dd>Find &amp; replace in source</dd>
-          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">[</kbd> <kbd class="kbd">]</kbd></dt><dd>Fold · Unfold section or resource</dd>
-          <dt><kbd class="kbd">Right-click</kbd></dt><dd>Encrypt, compress, decrypt or unwrap selection</dd>
-          <dt><kbd class="kbd">?</kbd></dt><dd>This sheet</dd>
+          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">O</kbd></dt>
+          <dd>Open a document</dd>
+          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">S</kbd></dt>
+          <dd>Save</dd>
+          <dt>
+            <kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">1</kbd> <kbd class="kbd">2</kbd>
+            <kbd class="kbd">3</kbd>
+          </dt>
+          <dd>Write · Split · Read</dd>
+          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">.</kbd></dt>
+          <dd>Show or hide the inspector</dd>
+          <dt>
+            <kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">U</kbd>
+          </dt>
+          <dd>Unstyled view</dd>
+          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">F</kbd></dt>
+          <dd>Find &amp; replace in source</dd>
+          <dt>
+            <kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">[</kbd>
+            <kbd class="kbd">]</kbd>
+          </dt>
+          <dd>Fold · Unfold section or resource</dd>
+          <dt><kbd class="kbd">Right-click</kbd></dt>
+          <dd>Encrypt, compress, decrypt or unwrap selection</dd>
+          <dt><kbd class="kbd">?</kbd></dt>
+          <dd>This sheet</dd>
         </dl>
-        <p class="dlg-note">Drop a <code>.md</code> file anywhere to open it. Nothing unlocks or fetches on its own: every key and every remote resource waits for you.</p>
+        <p class="dlg-note">
+          Drop a <code>.md</code> file anywhere to open it. Nothing unlocks or fetches on its own:
+          every key and every remote resource waits for you.
+        </p>
         <menu><button class="btn primary" value="ok">Close</button></menu>
       </form>
     </dialog>

@@ -2,7 +2,9 @@ import { $, initChrome, mountEditableDemo, run } from './shared.js';
 
 initChrome();
 
-const mapSource = (basemap) => `<<<WALK type="application/geo+json" basemap="${basemap}" title="A walk through Greenwich (${basemap})"
+const mapSource = (
+  basemap
+) => `<<<WALK type="application/geo+json" basemap="${basemap}" title="A walk through Greenwich (${basemap})"
 {
   "type": "FeatureCollection",
   "features": [

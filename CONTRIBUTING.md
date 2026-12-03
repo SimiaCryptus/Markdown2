@@ -4,9 +4,9 @@ Thank you for helping. Markdown2 is a specification first and code second, so co
 
 ## Before you start
 
-- **Bugs:** open an issue with the smallest document that shows the problem. Use *Save raw* in the reader to attach the resources involved.
-- **Spec questions:** open a *Spec question* issue. Quote the section, and describe two readings that would give different results. Ambiguities are recorded in `spec-issues.md` and never resolved silently in code.
-- **Features:** open an idea issue first. Each proposal is tested against one question from the spec: *can someone still implement this correctly from the spec alone?*
+- **Bugs:** open an issue with the smallest document that shows the problem. Use _Save raw_ in the reader to attach the resources involved.
+- **Spec questions:** open a _Spec question_ issue. Quote the section, and describe two readings that would give different results. Ambiguities are recorded in `spec-issues.md` and never resolved silently in code.
+- **Features:** open an idea issue first. Each proposal is tested against one question from the spec: _can someone still implement this correctly from the spec alone?_
 
 ## Principles
 

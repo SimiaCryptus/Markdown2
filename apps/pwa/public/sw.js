@@ -31,7 +31,9 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))),
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
   );
 });
 
@@ -60,10 +62,10 @@ self.addEventListener('fetch', (event) => {
           if (shell) return shell;
           return new Response(
             '<!doctype html><meta charset="utf-8"><title>Offline</title><p>Markdown2 is offline and has not been cached yet. Reconnect and reload.</p>',
-            { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } },
+            { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } }
           );
         }
         return Response.error();
-      }),
+      })
   );
 });

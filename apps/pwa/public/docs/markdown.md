@@ -1,13 +1,14 @@
 ---
 title: Markdown formatting
 ---
+
 # Markdown formatting
 
 Every Markdown2 document is Markdown first. This page shows each formatting feature the reader renders, live. Press **Ctrl+2** (⌘2 on a Mac) to see the source beside the page.
 
 ## Text
 
-Paragraphs are separated by a blank line. Inside them you can write *italic* or _italic_, **bold** or __bold__, ***bold italic***, ~~struck through~~ and `inline code`.
+Paragraphs are separated by a blank line. Inside them you can write _italic_ or _italic_, **bold** or **bold**, _**bold italic**_, ~~struck through~~ and `inline code`.
 
 A backslash keeps a character literal: \*not italic\*, \# not a heading, \`not code\`.
 
@@ -35,7 +36,7 @@ A line of `=` or `-` under a paragraph makes it a heading: `=` for the first lev
 
 ## Links and images
 
-- An inline link: [CommonMark](https://commonmark.org "The CommonMark specification").
+- An inline link: [CommonMark](https://commonmark.org 'The CommonMark specification').
 - An autolink: <https://spec.commonmark.org/0.31.2/>.
 - An e-mail autolink: <hello@example.org>.
 - A link to another help page: [using the app](guide.md).
@@ -98,13 +99,13 @@ An indented block, four spaces deep:
 
 ## Tables
 
-| Feature          | Syntax          | Notes                    |
-| :--------------- | :-------------: | -----------------------: |
-| Emphasis         | `*text*`        | `_text_` works too       |
-| Strong           | `**text**`      | `__text__` works too     |
-| Strikethrough    | `~~text~~`      | A GitHub extension       |
-| Links in a cell  | `[text](url)`   | [like this](resources.md) |
-| A pipe in a cell | `a \| b`        | Escape it with `\|`      |
+| Feature          |    Syntax     |                     Notes |
+| :--------------- | :-----------: | ------------------------: |
+| Emphasis         |   `*text*`    |        `_text_` works too |
+| Strong           |  `**text**`   |      `__text__` works too |
+| Strikethrough    |  `~~text~~`   |        A GitHub extension |
+| Links in a cell  | `[text](url)` | [like this](resources.md) |
+| A pipe in a cell |   `a \| b`    |       Escape it with `\|` |
 
 The second line sets the alignment of each column: `:---` left, `:---:` centred, `---:` right. Cells hold inline formatting, never blocks. A table ends at the first blank line.
 
@@ -112,7 +113,7 @@ The second line sets the alignment of each column: `:---` left, `:---:` centred,
 
 Three or more `*`, `-` or `_` on a line of their own draw a break:
 
-***
+---
 
 ## Raw HTML
 

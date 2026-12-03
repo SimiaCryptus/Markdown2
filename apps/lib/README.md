@@ -37,13 +37,21 @@ Everything remains fail-closed by default, and consuming pages can whitelist per
    ```
 2. **Custom element attributes (`<markdown2-view>`)**:
    ```html
-   <markdown2-view allow-origins="self https://www.openstreetmap.org" allow-fetch="https://cdn.example.com">
-     <script type="text/markdown">...</script>
+   <markdown2-view
+     allow-origins="self https://www.openstreetmap.org"
+     allow-fetch="https://cdn.example.com"
+   >
+     <script type="text/markdown">
+       ...
+     </script>
    </markdown2-view>
    ```
 3. **Page-level `<meta>` tag** (applies to every `marked` / `mount` / `<markdown2-view>` on the page):
    ```html
-   <meta name="markdown2-permissions" content="allow-origins self https://example.com; allow-embed https://www.openstreetmap.org">
+   <meta
+     name="markdown2-permissions"
+     content="allow-origins self https://example.com; allow-embed https://www.openstreetmap.org"
+   />
    ```
 
 When a resource cannot load (blocked origin, missing `baseUrl`, plain `http:`, locked key, `requires-async`, network/CORS/CSP error, or handler error), `[Markdown2]` logs an actionable `console.warn` explaining what failed, why, and the exact configuration to fix it. Set `logLevel: 'silent'` to suppress console logging.

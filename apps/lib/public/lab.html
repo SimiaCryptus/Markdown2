@@ -17,11 +17,14 @@
   <body>
     <header class="top sub-top">
       <div class="wrap">
-        <p class="kicker"><a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span></p>
+        <p class="kicker">
+          <a href="./index.html">← markdown2.js</a> <span id="version" class="pill">…</span>
+        </p>
         <h1>Resource Lab &amp; Matryoshka Nesting</h1>
         <p class="lede">
-          Pack any payload with <code>resource()</code>, compress or <code>age</code>-encrypt it in your browser with
-          collision-free terminators, and experiment with deeply nested <code>text/markdown</code> documents.
+          Pack any payload with <code>resource()</code>, compress or <code>age</code>-encrypt it in
+          your browser with collision-free terminators, and experiment with deeply nested
+          <code>text/markdown</code> documents.
         </p>
         <nav class="toc" aria-label="Showcase pages">
           <span class="toc-label">Start</span>
@@ -49,9 +52,10 @@
       <section id="lab" class="card">
         <h2>1. Resource lab: pack anything</h2>
         <p>
-          Type any payload, pick a declared media type and an encoding stack. The lab builds the resource with
-          <code>resource()</code>, compresses or encrypts it in your browser, and picks a terminator that cannot
-          collide with your payload. Nothing ever needs escaping.
+          Type any payload, pick a declared media type and an encoding stack. The lab builds the
+          resource with
+          <code>resource()</code>, compresses or encrypts it in your browser, and picks a terminator
+          that cannot collide with your payload. Nothing ever needs escaping.
         </p>
         <div class="row" id="lab-samples" aria-label="Samples"></div>
         <div class="lab-grid">
@@ -87,11 +91,20 @@
               </label>
             </div>
             <div class="field-row">
-              <label><span class="label">Title</span><input id="lab-title" class="input" value="Packed in the lab" /></label>
-              <label><span class="label">Terminator</span><input id="lab-token" class="input" value="DATA" /></label>
+              <label
+                ><span class="label">Title</span
+                ><input id="lab-title" class="input" value="Packed in the lab"
+              /></label>
+              <label
+                ><span class="label">Terminator</span
+                ><input id="lab-token" class="input" value="DATA"
+              /></label>
             </div>
             <div id="lab-pass-row" hidden>
-              <label><span class="label">Passphrase</span><input id="lab-pass" class="input" value="markdown2" autocomplete="off" /></label>
+              <label
+                ><span class="label">Passphrase</span
+                ><input id="lab-pass" class="input" value="markdown2" autocomplete="off"
+              /></label>
             </div>
           </form>
           <div class="lab-out">
@@ -114,14 +127,17 @@
       <section id="nest" class="card">
         <h2>2. Matryoshka: documents all the way down</h2>
         <p>
-          A <code>text/markdown</code> resource is a whole document, with its own prose, resources and styles. Drag
-          the slider to nest them up to 16 levels deep. Then tick the box to give every level the <em>same</em>
+          A <code>text/markdown</code> resource is a whole document, with its own prose, resources
+          and styles. Drag the slider to nest them up to 16 levels deep. Then tick the box to give
+          every level the <em>same</em>
           terminator and watch the outermost document close at the first matching line.
         </p>
         <div class="row controls">
           <label class="check" for="nest-depth">Depth <output id="nest-depth-out">5</output></label>
           <input id="nest-depth" type="range" min="1" max="16" value="5" />
-          <label class="check"><input type="checkbox" id="nest-same" /> Same terminator at every level</label>
+          <label class="check"
+            ><input type="checkbox" id="nest-same" /> Same terminator at every level</label
+          >
         </div>
         <p id="nest-stats" class="note"></p>
         <div id="out-nest" class="md2-surface out scroll"></div>

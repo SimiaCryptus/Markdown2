@@ -1,6 +1,6 @@
 # Markdown2 Style Sheets
 
-*Companion specification, working draft 0.1*
+_Companion specification, working draft 0.1_
 
 ## 1. Summary
 
@@ -24,7 +24,7 @@ Markdown2 core §10 excludes a `stylesheet` relationship from its baseline becau
 - M2SS adds **no syntax**. Stylesheets are ordinary resources (`type="text/css"`), and author hooks are ordinary extension attributes.
 - M2SS defines the `stylesheet` relationship token and the `md2-` attribute namespace. Both are reserved for Markdown2 companion specifications.
 
-**Open issue for core.** Core Appendix A.1 renders unknown `rel` tokens as `inline`. A core reader that does not implement M2SS would therefore show each stylesheet as a `text/css` fallback stub. The next core draft should list `stylesheet` in A.1 with the meaning: *presentation for the parent document; readers that do not apply it SHOULD NOT render it inline.* Until then, authors SHOULD use the compatibility wrapper (core §7.1) for stylesheets and accept that core-only readers show a stub.
+**Open issue for core.** Core Appendix A.1 renders unknown `rel` tokens as `inline`. A core reader that does not implement M2SS would therefore show each stylesheet as a `text/css` fallback stub. The next core draft should list `stylesheet` in A.1 with the meaning: _presentation for the parent document; readers that do not apply it SHOULD NOT render it inline._ Until then, authors SHOULD use the compatibility wrapper (core §7.1) for stylesheets and accept that core-only readers show a stub.
 
 ## 3. Design Principles
 
@@ -42,20 +42,20 @@ Readers that apply CSS MUST style a tree equivalent to the one defined in this s
 
 For ordinary Markdown, the styling tree is the HTML rendering shown in the CommonMark 0.31.2 specification examples. This includes:
 
-| Construct              | Element(s)                                                                    |
-|------------------------|-------------------------------------------------------------------------------|
-| ATX / setext heading   | `h1` … `h6`                                                                   |
-| Paragraph              | `p`                                                                           |
-| Block quote            | `blockquote`                                                                  |
-| Bullet / ordered list  | `ul` / `ol`, with `start` when the list does not begin at 1                   |
-| List item              | `li`. Tight lists omit the `p` wrapper, exactly as CommonMark renders them.   |
-| Fenced / indented code | `pre > code`. A fence info string's first word `x` gives `class="language-x"`.|
-| Thematic break         | `hr`                                                                          |
-| Emphasis / strong      | `em` / `strong`                                                               |
-| Code span              | `code`                                                                        |
-| Link                   | `a` with `href` and optional `title`                                          |
-| Image                  | `img` with `src`, `alt` and optional `title`                                  |
-| Hard line break        | `br`                                                                          |
+| Construct              | Element(s)                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| ATX / setext heading   | `h1` … `h6`                                                                    |
+| Paragraph              | `p`                                                                            |
+| Block quote            | `blockquote`                                                                   |
+| Bullet / ordered list  | `ul` / `ol`, with `start` when the list does not begin at 1                    |
+| List item              | `li`. Tight lists omit the `p` wrapper, exactly as CommonMark renders them.    |
+| Fenced / indented code | `pre > code`. A fence info string's first word `x` gives `class="language-x"`. |
+| Thematic break         | `hr`                                                                           |
+| Emphasis / strong      | `em` / `strong`                                                                |
+| Code span              | `code`                                                                         |
+| Link                   | `a` with `href` and optional `title`                                           |
+| Image                  | `img` with `src`, `alt` and optional `title`                                   |
+| Hard line break        | `br`                                                                           |
 
 Raw HTML is part of the styling tree only if the reader's HTML policy renders it. M2SS makes no promise about raw HTML.
 
@@ -84,7 +84,7 @@ Markdown has no sections, but CSS authors constantly need "the part under this h
 - Headings inside block quotes, list items or other containers never start sections.
 - Content before the first heading is not inside any section.
 
-````text
+```text
 md2-document
  ├─ p                       ; before the first heading
  ├─ md2-section level="1"
@@ -95,7 +95,7 @@ md2-document
  │       └─ ul
  └─ md2-section level="1"
      └─ h1
-````
+```
 
 Sections are part of the styling tree only. They are not part of the Markdown2 parse tree and carry no semantics.
 
@@ -103,17 +103,17 @@ Sections are part of the styling tree only. They are not part of the Markdown2 p
 
 Every resource node (core §3.2) appears as an `md2-resource` element at its position in the tree, including resources inside list items and block quotes.
 
-| Attribute  | Value                                                                                   |
-|------------|-----------------------------------------------------------------------------------------|
-| `type`     | The `type` attribute exactly as written, parameters included.                           |
-| `essence`  | The media type without parameters, ASCII-lowercased, e.g. `image/svg+xml`.              |
-| `encoding` | The decoder stack as written. Absent when the default applied.                          |
-| `rel`      | The relationship token. `inline` when absent in the source.                             |
-| `state`    | `decoded`, `locked`, `unsupported` or `failed` (core §5.5).                             |
-| `error`    | The error code when there is one, e.g. `unterminated-resource`.                         |
-| `title`    | The `title` attribute, if present.                                                      |
-| `filename` | The `filename` attribute, if present.                                                   |
-| `class`    | The value of the `md2-class` attribute (§4.3), if present.                              |
+| Attribute  | Value                                                                      |
+| ---------- | -------------------------------------------------------------------------- |
+| `type`     | The `type` attribute exactly as written, parameters included.              |
+| `essence`  | The media type without parameters, ASCII-lowercased, e.g. `image/svg+xml`. |
+| `encoding` | The decoder stack as written. Absent when the default applied.             |
+| `rel`      | The relationship token. `inline` when absent in the source.                |
+| `state`    | `decoded`, `locked`, `unsupported` or `failed` (core §5.5).                |
+| `error`    | The error code when there is one, e.g. `unterminated-resource`.            |
+| `title`    | The `title` attribute, if present.                                         |
+| `filename` | The `filename` attribute, if present.                                      |
+| `class`    | The value of the `md2-class` attribute (§4.3), if present.                 |
 
 `type` is case-sensitive as written. Authors who want case-insensitive matching use `essence`, or the CSS `i` flag.
 
@@ -140,13 +140,13 @@ Markdown has no way to put a class on a paragraph, and M2SS does not add one. Th
 
 To style a stretch of prose, wrap it in a nested document:
 
-````text
+```text
 <<<DETAILS type="text/markdown" md2-class="details"
 ## Methodology
 
 Revenue figures are taken from the audited ledger…
 DETAILS
-````
+```
 
 This matches `md2-resource.details > md2-document`.
 
@@ -158,23 +158,23 @@ Class names are author vocabulary. M2SS defines no class names and readers MUST 
 
 A stylesheet is a resource with `rel="stylesheet"`:
 
-````text
+```text
 <<<STYLE type="text/css" rel="stylesheet"
 md2-section[level="2"] { margin-block-start: 2em; }
 STYLE
-````
+```
 
 - Its `type` MUST have essence `text/css`. A `stylesheet` node of any other type is not applied, and the reader SHOULD emit a diagnostic.
 - It is applied only in the `decoded` state. A `locked` stylesheet, whether encrypted or `encoding="uri"`, is not applied until it is decoded. Granting it follows core §5.5 like any other resource.
 - It is never rendered inline. The UA stylesheet (Appendix A) hides it, and readers SHOULD list it in their style controls instead.
 - It may appear anywhere in its document. Its position affects only cascade order (§5.4).
 
-| Attribute     | Meaning                                                                                |
-|---------------|----------------------------------------------------------------------------------------|
-| `title`       | Label shown in the reader's style controls. REQUIRED for members of a group.           |
-| `md2-group`   | Name of the group the stylesheet belongs to (§5.2). Absent means persistent.           |
-| `md2-default` | `on` or `off`. Initial state within the group (§5.2).                                  |
-| `md2-media`   | A CSS media query list. The sheet applies only while the query matches.                |
+| Attribute     | Meaning                                                                      |
+| ------------- | ---------------------------------------------------------------------------- |
+| `title`       | Label shown in the reader's style controls. REQUIRED for members of a group. |
+| `md2-group`   | Name of the group the stylesheet belongs to (§5.2). Absent means persistent. |
+| `md2-default` | `on` or `off`. Initial state within the group (§5.2).                        |
+| `md2-media`   | A CSS media query list. The sheet applies only while the query matches.      |
 
 ### 5.2 Persistent, Alternative and Toggle Stylesheets
 
@@ -218,11 +218,11 @@ The viewer is the user's agent. Its choices always outrank the document's sugges
 
 M2SS maps onto the three CSS cascade origins without change:
 
-| CSS origin   | M2SS source                                                         |
-|--------------|---------------------------------------------------------------------|
-| user-agent   | The reader's baseline, including Appendix A.                        |
-| user         | Viewer-level stylesheets and preferences (§6.2).                    |
-| author       | Document stylesheets (§5).                                          |
+| CSS origin | M2SS source                                      |
+| ---------- | ------------------------------------------------ |
+| user-agent | The reader's baseline, including Appendix A.     |
+| user       | Viewer-level stylesheets and preferences (§6.2). |
+| author     | Document stylesheets (§5).                       |
 
 Ordinary CSS precedence follows: author rules beat user rules, and user `!important` beats author `!important`.
 
@@ -246,7 +246,7 @@ Preferences learned from one document MUST NOT be applied silently to a differen
 
 A report that collapses its detail for a quick read, offered as a toggle and a theme choice:
 
-````text
+```text
 ---
 title: Q3 Report
 ---
@@ -289,7 +289,7 @@ REV
 
 Figures are taken from the audited ledger…
 DETAILS
-````
+```
 
 The reader offers a `Summary mode` switch, off by default, and a `Theme` selector with `Light` and `Dark`. With summary mode on, the methodology disappears and the chart shrinks. A reader without style support still shows every word.
 
@@ -332,12 +332,12 @@ Authors MUST NOT use styling to withhold information. Use an encryption decoder.
 
 ## 9. Degradation
 
-| Reader                         | Behaviour                                                                                 |
-|--------------------------------|-------------------------------------------------------------------------------------------|
-| CommonMark only                | Wrapped stylesheets are hidden as HTML comments. Unwrapped ones appear as text.           |
-| Markdown2 core, no M2SS        | Stylesheets appear as `text/css` fallback stubs until core adopts §2's amendment.         |
-| Markdown2 with M2SS            | Stylesheets applied as specified.                                                         |
-| Any reader, styles disabled    | The complete document, unstyled.                                                          |
+| Reader                      | Behaviour                                                                         |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| CommonMark only             | Wrapped stylesheets are hidden as HTML comments. Unwrapped ones appear as text.   |
+| Markdown2 core, no M2SS     | Stylesheets appear as `text/css` fallback stubs until core adopts §2's amendment. |
+| Markdown2 with M2SS         | Stylesheets applied as specified.                                                 |
+| Any reader, styles disabled | The complete document, unstyled.                                                  |
 
 Authors SHOULD wrap stylesheets in the compatibility wrapper (core §7.1). CSS rarely contains `-->`, but authors must check, exactly as for other text payloads.
 
@@ -402,10 +402,14 @@ md2-document,
 md2-section,
 md2-resource,
 md2-view,
-md2-fallback { display: block; }
+md2-fallback {
+  display: block;
+}
 
-md2-resource[rel="metadata"],
-md2-resource[rel="stylesheet"] { display: none; }
+md2-resource[rel='metadata'],
+md2-resource[rel='stylesheet'] {
+  display: none;
+}
 
 md2-fallback {
   display: block !important;
@@ -415,10 +419,16 @@ md2-fallback {
   padding: 0.5em 0.75em;
 }
 
-md2-label  { display: inline; font-weight: bold; }
-md2-detail { display: block; font-size: 0.875em; }
+md2-label {
+  display: inline;
+  font-weight: bold;
+}
+md2-detail {
+  display: block;
+  font-size: 0.875em;
+}
 ```
 
 ---
 
-*In one sentence:* M2SS is plain CSS over a fixed, documented tree, with stylesheets that are ordinary resources the document can offer as stacked, alternative or on/off, and that the reader can always override.
+_In one sentence:_ M2SS is plain CSS over a fixed, documented tree, with stylesheets that are ordinary resources the document can offer as stacked, alternative or on/off, and that the reader can always override.

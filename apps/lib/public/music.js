@@ -21,7 +21,9 @@ $: note("<c2 c2 eb2 g1>*2").s("sawtooth").lpf(500).release(.1)
 \`\`\`
 `;
 
-const seedSource = (seed) => `<<<CHANCE type="text/vnd.tartlet" title="Chance (${seed})" tartlet-seed="${seed}"
+const seedSource = (
+  seed
+) => `<<<CHANCE type="text/vnd.tartlet" title="Chance (${seed})" tartlet-seed="${seed}"
 setcpm(124/4)
 $: s("bd*4, hh*16?0.4")
 $: note("c3 eb3 g3 bb3").s("triangle").degradeBy(.3).sometimesBy(.4, x => x.add(12)).release(.1)

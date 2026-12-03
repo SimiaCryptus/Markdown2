@@ -1,6 +1,6 @@
 # Markdown2: A Specification for Typed, Recursively Composable Markdown
 
-*Working draft 0.2*
+_Working draft 0.2_
 
 ## 1. Summary
 
@@ -45,10 +45,11 @@ The key words MUST, MUST NOT, REQUIRED, SHOULD, SHOULD NOT, RECOMMENDED, MAY and
    - authors can paste any existing serialisation in unchanged
    - parsers can slice payloads without copying
    - two parsers have no room to disagree about where a resource ends
+
 3. **Separation of concerns.**
-   - `type` answers *what are these bytes?*
-   - `encoding` answers *how do I obtain these bytes?* This covers transfer encoding, compression, encryption and retrieval.
-   - `rel` answers *what is this to its parent?*
+   - `type` answers _what are these bytes?_
+   - `encoding` answers _how do I obtain these bytes?_ This covers transfer encoding, compression, encryption and retrieval.
+   - `rel` answers _what is this to its parent?_
    - Everything else belongs to decoders, handlers or conventions.
 4. **Declarations are authoritative.** A resource is exactly the type it claims to be. Readers never sniff content.
 5. **Decoding may require user agency.** Opening a document does not grant permission to decode everything it contains.
@@ -161,7 +162,7 @@ SECTION
 
 - The opener begins with the literal `<<<` at the start of a block's content:
   - at top level, column 0 of a line
-  - inside a list item or block quote, the container's content position (see *Placement*)
+  - inside a list item or block quote, the container's content position (see _Placement_)
 - `<<<` is immediately followed by a **terminator token** matching `[A-Za-z_][A-Za-z0-9_.-]*`.
 - Zero or more **attributes** follow the token. Each attribute is separated by one or more spaces or tabs and has the form `name="value"` or `name='value'`.
   - A value may not contain its own quote character or a line break.
@@ -190,13 +191,13 @@ A line beginning `<<<` that is not followed by a valid token is ordinary text. E
 
 #### Attributes
 
-| Attribute  | Required | Meaning                                                                      |
-|------------|----------|------------------------------------------------------------------------------|
-| `type`     | yes      | Media type of the fully decoded bytes, with optional parameters.             |
-| `encoding` | no       | Space-separated decoder stack (§5). Default: `utf-8`.                        |
-| `rel`      | no       | Relationship of this node to its parent (§3.2, Appendix A).                  |
-| `title`    | no       | Human-readable label, shown in particular by locked and fallback stubs.      |
-| `filename` | no       | Suggested name when the resource is saved, subject to §6.2.                  |
+| Attribute  | Required | Meaning                                                                 |
+| ---------- | -------- | ----------------------------------------------------------------------- |
+| `type`     | yes      | Media type of the fully decoded bytes, with optional parameters.        |
+| `encoding` | no       | Space-separated decoder stack (§5). Default: `utf-8`.                   |
+| `rel`      | no       | Relationship of this node to its parent (§3.2, Appendix A).             |
+| `title`    | no       | Human-readable label, shown in particular by locked and fallback stubs. |
+| `filename` | no       | Suggested name when the resource is saved, subject to §6.2.             |
 
 `title` and `filename` are descriptive only. They MUST NOT influence decoding or handler selection, and they are as untrusted as the rest of the document.
 
@@ -208,7 +209,7 @@ Extension attributes use a vendor-namespaced form, `vendor-name`, for example `a
 
 #### Terminator rules
 
-- The closer is the first subsequent line whose content matches the token exactly, optionally followed by spaces or tabs. The line terminator is excluded, as is any container prefix (see *Placement*).
+- The closer is the first subsequent line whose content matches the token exactly, optionally followed by spaces or tabs. The line terminator is excluded, as is any container prefix (see _Placement_).
 - Matching is byte-exact and case-sensitive. Leading whitespace prevents a match. Trailing spaces and tabs do not.
 - **Nothing between opener and closer is interpreted while searching for the closer.** This includes Markdown, fences, indentation and other `<<<` lines.
 
@@ -221,7 +222,7 @@ Tolerating trailing horizontal whitespace costs nothing in opacity. The payload 
 A block is **unterminated** in either of two cases:
 
 - end of input is reached before a closer is found
-- inside a container, the container ends first (see *Placement*)
+- inside a container, the container ends first (see _Placement_)
 
 For an unterminated block:
 
@@ -267,7 +268,7 @@ The prefix is stripped before the closer test and before a line enters the paylo
 
 This is the only interpretation that happens inside a resource, and it is purely positional. It is the same rule as Ruby's `<<~` heredoc, or a fenced code block indented under a list item.
 
-````text
+```text
 1. Install the agent.
 2. Check the topology:
 
@@ -276,7 +277,7 @@ This is the only interpretation that happens inside a resource, and it is purely
    NET
 
 3. Restart the service.
-````
+```
 
 Lazy continuation does not apply. A payload line that does not carry the full prefix ends the container under CommonMark rules. It therefore also ends the resource, which becomes unterminated and `failed`.
 
@@ -373,16 +374,16 @@ Decoder identifiers are case-insensitive tokens.
 
 Every conforming reader MUST implement:
 
-| Decoder  | Input → Output                                                                                                                      |
-|----------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `utf-8`  | Payload bytes are used as-is and asserted to be valid UTF-8 text.                                                                   |
-| `base64` | RFC 4648 base64. ASCII whitespace is ignored. Invalid input is a decode failure.                                                   |
-| `gzip`   | RFC 1952 gzip. Output is the decompressed bytes. Corrupt input is a decode failure. Quotas apply as bytes are produced (§6.3).      |
+| Decoder  | Input → Output                                                                                                                 |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `utf-8`  | Payload bytes are used as-is and asserted to be valid UTF-8 text.                                                              |
+| `base64` | RFC 4648 base64. ASCII whitespace is ignored. Invalid input is a decode failure.                                               |
+| `gzip`   | RFC 1952 gzip. Output is the decompressed bytes. Corrupt input is a decode failure. Quotas apply as bytes are produced (§6.3). |
 
 The following decoder is defined but optional:
 
-| Decoder | Input → Output                                                                                                                                  |
-|---------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| Decoder | Input → Output                                                                                                                                               |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `uri`   | Input is a single URI (RFC 3986), with surrounding whitespace trimmed. Output is the bytes obtained by resolving it. MUST be the first decoder in the stack. |
 
 The `uri` decoder makes remote and filesystem resources mechanically consistent with inline ones:
@@ -418,19 +419,19 @@ Compression matters most for text-heavy assets such as SVG, JSON, CSV and nested
 - If the archive itself is the object being shared, for example a download the reader should save as `.gz`, it is `type="application/gzip"`. The reader shows or saves the archive and does not decompress it.
 - If compression is only how the bytes travel, it belongs in `encoding`.
 
-`encoding` says *undo this to obtain the object*. `type` says *this is the object*. This is the same distinction HTTP draws between `Content-Encoding` and `Content-Type`.
+`encoding` says _undo this to obtain the object_. `type` says _this is the object_. This is the same distinction HTTP draws between `Content-Encoding` and `Content-Type`.
 
-**Compression and encryption.** Ciphertext does not compress, so authors compress before they encrypt. The compression decoder therefore comes *after* the encryption decoder in the stack: `base64 age gzip`.
+**Compression and encryption.** Ciphertext does not compress, so authors compress before they encrypt. The compression decoder therefore comes _after_ the encryption decoder in the stack: `base64 age gzip`.
 
 There is a known hazard here. Compressing secret data together with data an adversary can influence, then encrypting the result, leaks information through the ciphertext length. This is the CRIME/BREACH class of attack. Authors SHOULD NOT compress encrypted resources that mix secrets with attacker-influenced content.
 
-**Compression bombs.** Ratios of 1000:1 are trivial to construct. The quotas of §6.3 are therefore enforced *while* each decoder runs, not after it finishes.
+**Compression bombs.** Ratios of 1000:1 are trivial to construct. The quotas of §6.3 are therefore enforced _while_ each decoder runs, not after it finishes.
 
 ### 5.4 Encryption Decoders
 
 Encryption is an **encoding, not a type**.
 
-A JPEG does not stop being a JPEG because its bytes were encrypted. Encryption changes the *accessibility* of a resource, not its *identity*.
+A JPEG does not stop being a JPEG because its bytes were encrypted. Encryption changes the _accessibility_ of a resource, not its _identity_.
 
 ```text
 <<<VAULT type="text/markdown" encoding="base64 age"
@@ -468,8 +469,8 @@ Layers may use different formats where profiles exist, for example `base64 age g
 
 **Layering versus nesting.**
 
-- Layered encryption protects *one resource* behind several keys.
-- Nesting an encrypted `text/markdown` resource inside another protects a *structure*. Unlocking the outer resource reveals a document whose inner sections stay locked, each with its own metadata and title.
+- Layered encryption protects _one resource_ behind several keys.
+- Nesting an encrypted `text/markdown` resource inside another protects a _structure_. Unlocking the outer resource reveals a document whose inner sections stay locked, each with its own metadata and title.
 
 Use layering when every key guards the same thing. Use nesting when each key reveals more.
 
@@ -485,12 +486,12 @@ payload → decoder → bytes → handler → view
 
 Each resource is in exactly one decode state:
 
-| State         | Meaning                                                                 |
-|---------------|-------------------------------------------------------------------------|
-| `decoded`     | All decoders succeeded. Bytes are available to a handler.               |
-| `locked`      | A decoder requires a capability that has not been granted.              |
-| `unsupported` | A decoder in the stack is not implemented by this reader.               |
-| `failed`      | The resource is malformed, or a decoder ran and reported an error.      |
+| State         | Meaning                                                            |
+| ------------- | ------------------------------------------------------------------ |
+| `decoded`     | All decoders succeeded. Bytes are available to a handler.          |
+| `locked`      | A decoder requires a capability that has not been granted.         |
+| `unsupported` | A decoder in the stack is not implemented by this reader.          |
+| `failed`      | The resource is malformed, or a decoder ran and reported an error. |
 
 #### State precedence
 
@@ -605,7 +606,7 @@ Draft 0.1 advised wrapping resource blocks in a long code fence. **That advice i
 
 Markdown2 instead defines a **compatibility wrapper** based on an HTML comment:
 
-````text
+```text
 The network topology is shown below.
 
 <!--
@@ -613,7 +614,7 @@ The network topology is shown below.
 H4sIAAAAAAAAA+2YW2/bNhTH3/0pBL7…
 TOPOLOGY
 -->
-````
+```
 
 - A wrapped resource opens with a line that is exactly `<!--`, immediately followed by an opener line at the same block position. Markdown2 checks for this pattern before it recognises HTML blocks.
 - The resource is parsed normally.
@@ -745,7 +746,7 @@ Decoder profiles provide precise definitions of optional decoders. Examples incl
 
 A PWA serves as the reference parser and handler runtime.
 
-It is *a* realisation of the spec, not the spec. Implementations in Rust, Java, Swift, .NET or shell utilities need nothing from it.
+It is _a_ realisation of the spec, not the spec. Implementations in Rust, Java, Swift, .NET or shell utilities need nothing from it.
 
 ## 10. Non-Goals
 
@@ -763,7 +764,7 @@ Minimalism has a cost: if everything beyond `metadata` is left unspecified, impl
 
 For the same reason, Appendix A defines no `stylesheet` relationship, because styling would make Markdown2 a layout system.
 
-Each new feature proposal should be tested against one question: *Can someone still implement this correctly from the spec alone?*
+Each new feature proposal should be tested against one question: _Can someone still implement this correctly from the spec alone?_
 
 ## 11. Security Considerations
 
@@ -782,7 +783,7 @@ Each new feature proposal should be tested against one question: *Can someone st
 - **Compression side channels.** Compressing secrets together with attacker-influenced data before encryption leaks information through length (§5.3).
 - **Locked content is not hidden content.**
   - The existence, type, title and size of an encrypted resource are visible.
-  - Authors who need to conceal the type SHOULD declare `type="text/markdown"` on the encrypted outer resource. The true typed resource, with its real type, title and filename, goes *inside* the encrypted document.
+  - Authors who need to conceal the type SHOULD declare `type="text/markdown"` on the encrypted outer resource. The true typed resource, with its real type, title and filename, goes _inside_ the encrypted document.
   - Draft 0.1 suggested `application/octet-stream` for this purpose. That advice is withdrawn: once such a resource is unlocked, the no-sniffing rule leaves the reader nothing to render.
   - Size remains visible in all cases. Length padding is a matter for encryption profiles.
 
@@ -865,15 +866,15 @@ Each test case is a source document plus an expected normalised tree of nodes, r
 
 ## 13. Normative References
 
-- **BCP 14**: RFC 2119 and RFC 8174, *Key words for use in RFCs to Indicate Requirement Levels*.
+- **BCP 14**: RFC 2119 and RFC 8174, _Key words for use in RFCs to Indicate Requirement Levels_.
 - **CommonMark Spec**, version 0.31.2.
-- **RFC 1952**, *GZIP file format specification version 4.3*.
-- **RFC 3629**, *UTF-8, a transformation format of ISO 10646*.
-- **RFC 3986**, *Uniform Resource Identifier (URI): Generic Syntax*.
-- **RFC 4648**, *The Base16, Base32, and Base64 Data Encodings*.
-- **RFC 6838**, *Media Type Specifications and Registration Procedures*.
-- **RFC 7763**, *The text/markdown Media Type*.
-- **RFC 9512**, *YAML Media Type*.
+- **RFC 1952**, _GZIP file format specification version 4.3_.
+- **RFC 3629**, _UTF-8, a transformation format of ISO 10646_.
+- **RFC 3986**, _Uniform Resource Identifier (URI): Generic Syntax_.
+- **RFC 4648**, _The Base16, Base32, and Base64 Data Encodings_.
+- **RFC 6838**, _Media Type Specifications and Registration Procedures_.
+- **RFC 7763**, _The text/markdown Media Type_.
+- **RFC 9512**, _YAML Media Type_.
 
 Informative:
 
@@ -889,27 +890,27 @@ Informative:
 
 These tokens are aligned in spirit with the IANA Link Relations registry. Unknown `rel` tokens are preserved and rendered as `inline`. Other tokens are vendor-namespaced (`vendor-name`).
 
-| Token         | Meaning                                                                                                      |
-|---------------|--------------------------------------------------------------------------------------------------------------|
-| `inline`      | Default when `rel` is absent. The resource is rendered where it appears.                                     |
-| `metadata`    | Data about the parent document. Readers MAY consume it rather than display it.                               |
-| `attachment`  | Accompanies the document. Readers SHOULD present it as a saveable item rather than render it inline.         |
-| `alternate`   | An alternative representation of the preceding sibling resource. Readers render at most one of the two.      |
-| `describedby` | A textual description of the preceding sibling resource, for example alternative text for accessibility.     |
+| Token         | Meaning                                                                                                  |
+| ------------- | -------------------------------------------------------------------------------------------------------- |
+| `inline`      | Default when `rel` is absent. The resource is rendered where it appears.                                 |
+| `metadata`    | Data about the parent document. Readers MAY consume it rather than display it.                           |
+| `attachment`  | Accompanies the document. Readers SHOULD present it as a saveable item rather than render it inline.     |
+| `alternate`   | An alternative representation of the preceding sibling resource. Readers render at most one of the two.  |
+| `describedby` | A textual description of the preceding sibling resource, for example alternative text for accessibility. |
 
 ### A.2 Media type names
 
 Readers MUST treat these as exact type strings. If IANA later registers a different name for a provisional entry, a future draft will add an alias rather than change the meaning of existing documents.
 
-| Content              | Media type               | Status                       |
-|----------------------|--------------------------|------------------------------|
-| Markdown / Markdown2 | `text/markdown`          | registered (RFC 7763)        |
-| YAML                 | `application/yaml`       | registered (RFC 9512)        |
-| JSON                 | `application/json`       | registered                   |
-| MathML               | `application/mathml+xml` | registered                   |
-| TeX / LaTeX math     | `application/x-tex`      | provisional, widely used     |
-| Mermaid diagrams     | `text/vnd.mermaid`       | provisional, not registered  |
+| Content              | Media type               | Status                      |
+| -------------------- | ------------------------ | --------------------------- |
+| Markdown / Markdown2 | `text/markdown`          | registered (RFC 7763)       |
+| YAML                 | `application/yaml`       | registered (RFC 9512)       |
+| JSON                 | `application/json`       | registered                  |
+| MathML               | `application/mathml+xml` | registered                  |
+| TeX / LaTeX math     | `application/x-tex`      | provisional, widely used    |
+| Mermaid diagrams     | `text/vnd.mermaid`       | provisional, not registered |
 
 ---
 
-*In one sentence:* Markdown2 is Markdown with recursively embeddable, explicitly typed, explicitly encoded opaque resources. Everything else is a handler, a decoder or a convention.
+_In one sentence:_ Markdown2 is Markdown with recursively embeddable, explicitly typed, explicitly encoded opaque resources. Everything else is a handler, a decoder or a convention.
