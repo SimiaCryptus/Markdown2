@@ -46,6 +46,15 @@ const rtsAlias: Record<string, string> = existsSync(rtsPkgs)
   : {};
 
 /**
+ * entropy-codec (ecdc WASM + pre-trained Markdown models) bundled from the
+ * sibling `entropy-codec/` folder.
+ */
+const ecdcRoot = here('../../../entropy-codec');
+const ecdcAlias: Record<string, string> = existsSync(`${ecdcRoot}/web/ecdc.wasm`)
+  ? { '@ecdc': ecdcRoot }
+  : {};
+
+/**
  * Sandboxed frames have an opaque origin ("null"), so their module scripts are
  * CORS requests. Local servers allow localhost and "null"; production gets the
  * same through a CloudFront response headers policy.
@@ -60,9 +69,11 @@ export default defineConfig({
   resolve: {
     alias: {
       '@markdown2/core': here('../../packages/core/src/index.ts'),
+      webr: here('./node_modules/webr/dist/webr.mjs'),
       ...tartletAlias,
       ...datacalcAlias,
       ...rtsAlias,
+      ...ecdcAlias,
     },
   },
   optimizeDeps: {
@@ -90,6 +101,7 @@ export default defineConfig({
         tartlet: here('./sandbox/tartlet.html'),
         datacalc: here('./sandbox/datacalc.html'),
         rts: here('./sandbox/rts.html'),
+        userscript: here('./sandbox/userscript.html'),
       },
     },
   },

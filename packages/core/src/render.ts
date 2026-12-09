@@ -108,8 +108,8 @@ async function renderChild(
   inSiblingTabs: boolean,
 ): Promise<Child> {
   const { node, result } = entry;
-  // Metadata is consumed and stylesheets are applied; neither is rendered inline.
-  if (rel === 'metadata' || rel === 'stylesheet') {
+  // Metadata, stylesheets, codecs, and reviews are consumed out-of-band; none are rendered inline.
+  if (rel === 'metadata' || rel === 'stylesheet' || rel === 'codec' || rel === 'review') {
     return result.state === 'decoded' ? { html: '<md2-view></md2-view>' } : fallbackChild(entry);
   }
   if (rel === 'attachment') return attachmentChild(entry);
@@ -137,9 +137,17 @@ async function renderChild(
         }
       : undefined;
 
-  // A nested payload starts on the line after its opener.
+  // A nested payload starts on the line after its opener (unless it came from an external URI).
+  const childOrigin = entry.originUri;
   const children = (): Promise<string> =>
-    renderDocument(entry.children ?? [], ctx, '', base + node.startLine + 1, tabOpts);
+    renderDocument(
+      entry.children ?? [],
+      ctx,
+      childOrigin !== undefined ? ` data-m2-source-uri="${escapeHtml(childOrigin)}"` : '',
+      childOrigin !== undefined ? 0 : base + node.startLine + 1,
+      tabOpts,
+      childOrigin,
+    );
   // A decoded text/markdown resource has an md2-document as its only child.
   if (type === 'text/markdown' && entry.children !== undefined) return { html: await children() };
   try {
@@ -212,7 +220,12 @@ function resourceAttrs(
   return out;
 }
 
-async function renderItems(nodes: readonly ResolvedNode[], ctx: Ctx, base: number): Promise<RenderedBlock[]> {
+async function renderItems(
+  nodes: readonly ResolvedNode[],
+  ctx: Ctx,
+  base: number,
+  originUri?: string,
+): Promise<RenderedBlock[]> {
   const { associations, orphans } = analyseRels(nodes.map((n) => (n.kind === 'prose' ? n : n.node)));
   const orphanSet = new Set(orphans);
   const byId = new Map<string, ResolvedResource>();
@@ -256,12 +269,22 @@ async function renderItems(nodes: readonly ResolvedNode[], ctx: Ctx, base: numbe
     const id = n.node.id;
     const rel = orphanSet.has(id) ? 'inline' : effectiveRel(n.node.rel);
     // "Render at most one of the two" (A.1, spec-issues #18).
-    const cands = rel === 'metadata' || rel === 'stylesheet' ? [n] : [n, ...(alternates.get(id) ?? [])];
+    const cands =
+      rel === 'metadata' || rel === 'stylesheet' || rel === 'codec' || rel === 'review'
+        ? [n]
+        : [n, ...(alternates.get(id) ?? [])];
     const shown = cands.find((c) => renderable(c, ctx.handlers)) ?? n;
     const child = await renderChild(shown, ctx, rel, base, inSiblingTabs);
 
     const attrs = resourceAttrs(n, shown, rel, child.error);
-    if (ctx.sourceLines) attrs.push(['data-m2-line', String(base + n.node.startLine)]);
+    if (ctx.sourceLines) {
+      if (originUri !== undefined) {
+        attrs.push(['data-m2-source-uri', originUri]);
+        attrs.push(['data-m2-source-line', String(n.node.startLine)]);
+      } else {
+        attrs.push(['data-m2-line', String(base + n.node.startLine)]);
+      }
+    }
     if (shown !== n) attrs.push(['data-m2-shown', shown.node.id]);
     const target = describes.get(id);
     if (target !== undefined) {
@@ -279,9 +302,16 @@ async function renderItems(nodes: readonly ResolvedNode[], ctx: Ctx, base: numbe
     if (n.kind === 'prose') {
       if (!/\S/.test(n.text)) continue;
       for (const b of await renderMarkdownBlocks(n.text, { fence })) {
-        items.push(
-          ctx.sourceLines && b.line !== undefined ? { ...b, html: withLine(b.html, base + n.startLine + b.line) } : b,
-        );
+        if (ctx.sourceLines && b.line !== undefined) {
+          if (originUri !== undefined) {
+            const lineAttr = ` data-m2-source-uri="${escapeHtml(originUri)}" data-m2-source-line="${n.startLine + b.line}"`;
+            items.push({ ...b, html: b.html.replace(/^<([A-Za-z][A-Za-z0-9-]*)/, `<$1${lineAttr}`) });
+          } else {
+            items.push({ ...b, html: withLine(b.html, base + n.startLine + b.line) });
+          }
+        } else {
+          items.push(b);
+        }
       }
       continue;
     }
@@ -322,8 +352,9 @@ async function renderDocument(
   attrs: string,
   base: number,
   tabOpts?: { idPrefix: string; group?: string; label?: string; defaultTab?: string },
+  originUri?: string,
 ): Promise<string> {
-  const rendered = await renderItems(nodes, ctx, base);
+  const rendered = await renderItems(nodes, ctx, base, originUri);
   const body = tabOpts ? sectionizeTabs(rendered, tabOpts) : sectionize(rendered);
   return `<md2-document${attrs}>${body}</md2-document>`;
 }

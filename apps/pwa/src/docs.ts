@@ -15,6 +15,11 @@ export const DOCS: readonly DocEntry[] = [
   { path: '/docs/resources.md', title: 'Resources and encodings', summary: 'Types, encodings, relationships, nesting' },
   { path: '/docs/trust.md', title: 'Locks, keys and remote resources', summary: 'Nothing unlocks on its own' },
   { path: '/docs/styles.md', title: 'Document styles', summary: 'Themes and toggles a document can offer' },
+  {
+    path: '/docs/customize.md',
+    title: 'Display scripts & custom styles',
+    summary: 'Personal CSS, themes, and local Greasemonkey-style scripts',
+  },
   { path: '/docs/developer.md', title: 'Developer features', summary: 'Code, Mermaid, Graphviz, WaveDrom, maths, X3D' },
   { path: '/docs/embeds.md', title: 'Web pages and charts', summary: 'Embedded pages and Google Charts' },
   { path: '/docs/tables.md', title: 'Data tables', summary: 'CSV and TSV grids: sort, filter, hide, resize' },

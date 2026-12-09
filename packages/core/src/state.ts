@@ -81,12 +81,18 @@ export interface StateResult {
   /** Human-readable reason for failure or lock (never contains secret key material). */
   detail?: string;
   bytes?: Uint8Array;
+  /** Resolved final URI when the first stage was `uri`. */
+  resolvedUri?: string;
 }
 
 export interface DecodeOptions {
   registry: DecoderRegistry;
   grants: GrantSet;
   uriPolicy?: UriPolicy;
+  /** Base URI of the enclosing document for resolving relative `uri` payloads. */
+  baseUri?: string;
+  /** Optional resolver for embedded `rel="codec"` resources (used by `ecdc`). */
+  resolveCodec?: (ref: string) => Promise<Uint8Array | undefined>;
   /** Optional upfront key resolver (e.g. from `PermissionPolicy.keysFor`). */
   resolveKeys?: (node: ResourceNode, stage: number, decoderId: string) => readonly unknown[];
   quota: ByteQuota;
@@ -115,8 +121,10 @@ export function staticState(node: ResourceNode, opts: Omit<DecodeOptions, 'quota
     if (!d.capability) continue;
     if (opts.grants.has(node, s)) continue;
     if (d.id === 'uri' && opts.uriPolicy) {
-      const uri = new TextDecoder().decode(node.resource.payload).trim();
-      if (opts.uriPolicy.allows(uri)) continue;
+      const raw = new TextDecoder().decode(node.resource.payload).trim();
+      const hashIdx = raw.indexOf('#');
+      const uri = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;
+      if (opts.uriPolicy.allows(uri, opts.baseUri)) continue;
     }
     if (d.capability === 'key' && opts.resolveKeys && opts.resolveKeys(node, s, d.id).length > 0) {
       continue;
@@ -133,6 +141,7 @@ export async function decodeResource(node: ResourceNode, opts: DecodeOptions): P
   const stack = resolveStack(opts.registry, node.resource.encoding);
   if (!stack) return { state: 'unsupported' }; // unreachable: staticState already checked
   let bytes = node.resource.payload;
+  const resolvedUriSlot: { value?: string } = {};
   try {
     for (const [s, d] of stack.entries()) {
       if (d.capability === 'key' && !opts.grants.has(node, s) && opts.resolveKeys) {
@@ -145,6 +154,9 @@ export async function decodeResource(node: ResourceNode, opts: DecodeOptions): P
               quota: opts.quota,
               ...(opts.signal ? { signal: opts.signal } : {}),
               ...(opts.uriPolicy ? { uriPolicy: opts.uriPolicy } : {}),
+              ...(opts.baseUri !== undefined ? { baseUri: opts.baseUri } : {}),
+              ...(opts.resolveCodec ? { resolveCodec: opts.resolveCodec } : {}),
+              resolvedUri: resolvedUriSlot,
               grant,
             });
             break;
@@ -168,6 +180,9 @@ export async function decodeResource(node: ResourceNode, opts: DecodeOptions): P
         quota: opts.quota,
         ...(opts.signal ? { signal: opts.signal } : {}),
         ...(opts.uriPolicy ? { uriPolicy: opts.uriPolicy } : {}),
+        ...(opts.baseUri !== undefined ? { baseUri: opts.baseUri } : {}),
+        ...(opts.resolveCodec ? { resolveCodec: opts.resolveCodec } : {}),
+        resolvedUri: resolvedUriSlot,
         ...(opts.grants.has(node, s) ? { grant: opts.grants.get(node, s) } : {}),
       };
       bytes = await d.decode(bytes, ctx);
@@ -179,5 +194,9 @@ export async function decodeResource(node: ResourceNode, opts: DecodeOptions): P
     if (e instanceof DecodeError) return { state: 'failed', error: e.code, detail };
     return { state: 'failed', error: 'decode-error', detail };
   }
-  return { state: 'decoded', bytes };
+  return {
+    state: 'decoded',
+    bytes,
+    ...(resolvedUriSlot.value !== undefined ? { resolvedUri: resolvedUriSlot.value } : {}),
+  };
 }

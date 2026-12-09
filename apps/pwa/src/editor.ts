@@ -2,7 +2,11 @@ import type { Diagnostic } from '@markdown2/core';
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
 import 'monaco-editor/esm/vs/editor/editor.all.js';
 import 'monaco-editor/esm/vs/basic-languages/monaco.contribution.js';
+import 'monaco-editor/esm/vs/language/css/monaco.contribution.js';
+import 'monaco-editor/esm/vs/language/typescript/monaco.contribution.js';
 import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
+import CssWorker from 'monaco-editor/esm/vs/language/css/css.worker?worker';
+import TsWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker?worker';
 import { LANGUAGE_ID, monacoThemeName, registerMarkdown2Language } from './language.js';
 import {
   decodeRawSelection,
@@ -18,10 +22,113 @@ import {
 import type { KeyGrant } from './decoders.js';
 
 window.MonacoEnvironment = {
-  getWorker() {
+  getWorker(_workerId: string, label: string) {
+    if (label === 'css' || label === 'scss' || label === 'less') return new CssWorker();
+    if (label === 'typescript' || label === 'javascript') return new TsWorker();
     return new EditorWorker();
   },
 };
+
+let userscriptTypesRegistered = false;
+function ensureUserscriptTypes(): void {
+  if (userscriptTypesRegistered) return;
+  userscriptTypesRegistered = true;
+  const jsDefaults = monaco.languages.typescript.javascriptDefaults;
+  jsDefaults.setDiagnosticsOptions({
+    noSemanticValidation: false,
+    noSyntaxValidation: false,
+  });
+  jsDefaults.setCompilerOptions({
+    target: monaco.languages.typescript.ScriptTarget.ESNext,
+    allowNonTsExtensions: true,
+    allowJs: true,
+    checkJs: false,
+  });
+  jsDefaults.addExtraLib(
+    `
+declare interface Markdown2DocMeta {
+  readonly title: string;
+  readonly url: string | null;
+}
+declare interface Markdown2ScriptStorage {
+  get<T = unknown>(key: string): Promise<T | undefined>;
+  set<T = unknown>(key: string, value: T): Promise<void>;
+}
+declare interface Markdown2ScriptApi {
+  readonly doc: Markdown2DocMeta;
+  /** Inject scoped user CSS into @layer m2-user (requires @grant M2.addStyle). */
+  addStyle(css: string): void;
+  /** Per-script IndexedDB KV store (requires @grant M2.storage, Tier-2 domLive). */
+  readonly storage?: Markdown2ScriptStorage;
+  /** Register a cleanup hook invoked before the next re-render (Tier-2 domLive). */
+  onCleanup?(fn: () => void): void;
+  /** Live #preview root element (Tier-2 @grant M2.domLive only). */
+  readonly root?: HTMLElement;
+}
+/** Entry point called by Markdown2 after rendering the document. */
+declare function run(doc: Document, M2: Markdown2ScriptApi): void;
+`,
+    'ts:markdown2-userscript.d.ts',
+  );
+}
+
+export interface EmbeddedCodeEditor {
+  getValue(): string;
+  setValue(text: string): void;
+  setTheme(themeId: string): void;
+  layout(): void;
+  focus(): void;
+  dispose(): void;
+}
+
+export function createCodeEditor(opts: {
+  container: HTMLElement;
+  language: 'css' | 'javascript';
+  themeId: string;
+  value?: string;
+  onChange?: (value: string) => void;
+}): EmbeddedCodeEditor {
+  registerMarkdown2Language(monaco);
+  if (opts.language === 'javascript') ensureUserscriptTypes();
+  const editor = monaco.editor.create(opts.container, {
+    value: opts.value ?? '',
+    language: opts.language,
+    theme: monacoThemeName(opts.themeId),
+    automaticLayout: true,
+    minimap: { enabled: false },
+    lineNumbers: 'on',
+    wordWrap: 'on',
+    fontSize: 13,
+    lineHeight: 20,
+    tabSize: 2,
+    insertSpaces: true,
+    scrollBeyondLastLine: false,
+    padding: { top: 8, bottom: 8 },
+    colorDecorators: true,
+    quickSuggestions: true,
+  });
+  let suppress = false;
+  if (opts.onChange) {
+    editor.onDidChangeModelContent(() => {
+      if (!suppress) opts.onChange?.(editor.getValue());
+    });
+  }
+  return {
+    getValue: () => editor.getValue(),
+    setValue: (text: string) => {
+      if (editor.getValue() === text) return;
+      suppress = true;
+      editor.setValue(text);
+      suppress = false;
+    },
+    setTheme: (themeId: string) => {
+      monaco.editor.setTheme(monacoThemeName(themeId));
+    },
+    layout: () => editor.layout(),
+    focus: () => editor.focus(),
+    dispose: () => editor.dispose(),
+  };
+}
 
 export interface CursorInfo {
   /** 0-based line number. */
@@ -64,6 +171,8 @@ export interface SourceEditorOptions {
   askEncrypt: (req: EncryptPromptRequest) => Promise<EncryptPromptResult | null>;
   askWrap: () => Promise<WrapPromptResult | null>;
   askDecryptKey: (description: string) => Promise<KeyGrant | null>;
+  ecdcCompress?: (bytes: Uint8Array) => Promise<Uint8Array>;
+  ecdcDecode?: (bytes: Uint8Array) => Promise<Uint8Array>;
 }
 
 export interface SourceEditor {
@@ -193,7 +302,7 @@ export function createSourceEditor(opts: SourceEditorOptions): SourceEditor {
   };
 
   // ---------------------------------------------------------------- context menu actions
-  const runEncode = async (kind: 'base64' | 'gzip' | 'age', compress = false): Promise<void> => {
+  const runEncode = async (kind: 'base64' | 'gzip' | 'ecdc' | 'age', compress = false): Promise<void> => {
     const model = getModel();
     const sel = editor.getSelection();
     const hasSel = sel !== null && !sel.isEmpty();
@@ -201,6 +310,53 @@ export function createSourceEditor(opts: SourceEditorOptions): SourceEditor {
 
     if (!hasSel && !span) {
       opts.onStatus('Select text or place the cursor inside a resource block first');
+      return;
+    }
+
+    if (kind === 'ecdc') {
+      if (!opts.ecdcCompress) {
+        opts.onStatus('ecdc compressor is not available', true);
+        return;
+      }
+      let key: EncryptKey | undefined;
+      let title: string | undefined;
+      let type: string | undefined;
+      let wrapped: boolean | undefined;
+      if (compress) {
+        const answer = await opts.askEncrypt({
+          compress: true,
+          inResource: span !== null,
+          defaultType: span?.node.resource.type ?? 'text/markdown',
+          defaultTitle: span?.node.resource.attributes.get('title') ?? '',
+          defaultWrapped: span ? span.wrapped : true,
+        });
+        if (!answer) return;
+        key = answer.key;
+        title = answer.title;
+        type = answer.type;
+        wrapped = answer.wrapped;
+      }
+      if (span) {
+        const out = await encodeResourceBlock(span.node, span.wrapped, {
+          kind: 'ecdc',
+          compress: opts.ecdcCompress,
+          key,
+          title,
+          wrapped,
+        });
+        replaceLines(span.outerStartLine, span.outerEndLine, out);
+      } else if (sel) {
+        const out = await encodeSelection(model.getValueInRange(sel), {
+          kind: 'ecdc',
+          compress: opts.ecdcCompress,
+          key,
+          type,
+          title,
+          wrapped,
+        });
+        replaceSelection(sel, out);
+      }
+      opts.onStatus(key ? 'Compressed with ecdc and encrypted with age' : 'Compressed with ecdc + base64');
       return;
     }
 
@@ -260,6 +416,7 @@ export function createSourceEditor(opts: SourceEditorOptions): SourceEditor {
       mode,
       getKey: (layer, total) =>
         opts.askDecryptKey(`${label}: layer ${layer} of ${total} (age)`),
+      ...(opts.ecdcDecode ? { ecdcDecode: opts.ecdcDecode } : {}),
     });
     if (result.cancelled) return;
     replaceLines(span.outerStartLine, span.outerEndLine, result.text);
@@ -291,6 +448,24 @@ export function createSourceEditor(opts: SourceEditorOptions): SourceEditor {
     contextMenuGroupId: 'm2_1_encode',
     contextMenuOrder: 3,
     run: () => runSafe(() => runEncode('gzip')),
+  });
+
+  editor.addAction({
+    id: 'm2.compressEcdc',
+    label: 'Markdown2: Compress (ecdc WASM)',
+    precondition: 'm2HasSelection || m2InResource',
+    contextMenuGroupId: 'm2_1_encode',
+    contextMenuOrder: 3.1,
+    run: () => runSafe(() => runEncode('ecdc', false)),
+  });
+
+  editor.addAction({
+    id: 'm2.compressEcdcEncrypt',
+    label: 'Markdown2: Compress & Encrypt (ecdc + age)…',
+    precondition: 'm2HasSelection || m2InResource',
+    contextMenuGroupId: 'm2_1_encode',
+    contextMenuOrder: 3.2,
+    run: () => runSafe(() => runEncode('ecdc', true)),
   });
 
   editor.addAction({

@@ -1,7 +1,5 @@
 <<<S type="text/markdown"
-
 ```js
-x;
+x
 ```
-
 S

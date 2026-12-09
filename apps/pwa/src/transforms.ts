@@ -1,10 +1,16 @@
 import {
+  anchorQuoteInText,
   base64Decoder,
   ByteQuota,
+  effectiveRel,
   encodeBase64,
   gzipDecoder,
   parse,
+  REVIEW_MEDIA_TYPE,
+  type ResolvedResource,
   type ResourceNode,
+  type ReviewAnchor,
+  type ReviewDocument,
 } from '@markdown2/core';
 import { ageDecoder, type KeyGrant } from './decoders.js';
 
@@ -69,6 +75,16 @@ export type EncodeOp =
       wrapped?: boolean | undefined;
     }
   | {
+      kind: 'ecdc';
+      compress: (bytes: Uint8Array) => Promise<Uint8Array>;
+      key?: EncryptKey | undefined;
+      workFactor?: number | undefined;
+      type?: string | undefined;
+      title?: string | undefined;
+      token?: string | undefined;
+      wrapped?: boolean | undefined;
+    }
+  | {
       kind: 'age';
       key: EncryptKey;
       compress?: boolean | undefined;
@@ -82,6 +98,7 @@ export type EncodeOp =
 export interface DecodeBlockOptions {
   mode: 'unwrap' | 'in-place';
   getKey?: (layer: number, total: number) => Promise<KeyGrant | null>;
+  ecdcDecode?: (bytes: Uint8Array) => Promise<Uint8Array>;
 }
 
 export type DecodeBlockResult =
@@ -263,6 +280,29 @@ export async function encodeSelection(text: string, op: EncodeOp): Promise<strin
     });
   }
 
+  if (op.kind === 'ecdc') {
+    const compressed = await op.compress(raw);
+    if (op.key !== undefined) {
+      const ct = await ageEncrypt(compressed, op.key, op.workFactor);
+      return formatResourceBlock({
+        type,
+        encoding: 'base64 age ecdc',
+        title,
+        token: op.token ?? 'SECRET',
+        payload: base64Encode(ct),
+        wrapped: op.wrapped ?? true,
+      });
+    }
+    return formatResourceBlock({
+      type,
+      encoding: 'base64 ecdc',
+      title,
+      token: op.token ?? 'ECDC',
+      payload: base64Encode(compressed),
+      wrapped: op.wrapped ?? true,
+    });
+  }
+
   // age (optionally compressed first)
   const payloadBytes = op.compress === true ? await gzipCompress(raw) : raw;
   const ct = await ageEncrypt(payloadBytes, op.key, op.workFactor);
@@ -306,6 +346,14 @@ export async function encodeResourceBlock(
   } else if (op.kind === 'gzip') {
     bytes = await gzipCompress(bytes);
     newStages = ['base64', 'gzip', ...remainingEnc];
+  } else if (op.kind === 'ecdc') {
+    bytes = await op.compress(bytes);
+    if (op.key !== undefined) {
+      bytes = await ageEncrypt(bytes, op.key, op.workFactor);
+      newStages = ['base64', 'age', 'ecdc', ...remainingEnc];
+    } else {
+      newStages = ['base64', 'ecdc', ...remainingEnc];
+    }
   } else {
     if (op.compress === true) {
       bytes = await gzipCompress(bytes);
@@ -365,6 +413,11 @@ export async function decodeResourceBlock(
       bytes = await gzipDecompress(bytes);
       continue;
     }
+    if (stage === 'ecdc') {
+      if (!opts.ecdcDecode) throw new Error('ecdc decoder is not configured');
+      bytes = await opts.ecdcDecode(bytes);
+      continue;
+    }
     if (stage === 'age') {
       ageIndex++;
       const key = opts.getKey ? await opts.getKey(ageIndex, ageTotal) : null;
@@ -417,4 +470,106 @@ export function toggleCompatWrapper(
     endLine: span.endLine,
     text: `<!--\n${inner}\n-->`,
   };
+}
+
+/**
+ * Append or replace an embedded `rel="review"` resource block for `review` in `src`.
+ * Matches existing blocks by `reviewId` inside their JSON payload, or appends a new
+ * `<!-- ... -->`-wrapped block at the end of the document.
+ */
+export function upsertReviewBlock(src: string, review: ReviewDocument, wrapped = true): string {
+  const doc = parse(src);
+  const lines = src.split(/\r?\n/);
+  const json = JSON.stringify(review, null, 2);
+  const block = formatResourceBlock({
+    type: REVIEW_MEDIA_TYPE,
+    rel: 'review',
+    title: `Review by ${review.reviewer}`,
+    token: `REVIEW_${review.reviewer.replace(/[^A-Za-z0-9_]/g, '_').toUpperCase() || 'NOTE'}`,
+    payload: json,
+    wrapped,
+  });
+
+  for (const child of doc.children) {
+    if (child.kind !== 'resource' || effectiveRel(child.rel) !== 'review') continue;
+    try {
+      const parsed = JSON.parse(new TextDecoder().decode(child.resource.payload)) as { reviewId?: string };
+      if (parsed.reviewId === review.reviewId) {
+        const isWrapped = child.syntax === 'wrapped';
+        const start = isWrapped && child.startLine > 0 ? child.startLine - 1 : child.startLine;
+        const end =
+          isWrapped && child.endLine + 1 < lines.length && lines[child.endLine + 1]?.trim() === '-->'
+            ? child.endLine + 1
+            : child.endLine;
+        const nextLines = [...lines.slice(0, start), block, ...lines.slice(end + 1)];
+        return nextLines.join('\n');
+      }
+    } catch {
+      // ignore unparseable review block
+    }
+  }
+  const sep = src.endsWith('\n\n') ? '' : src.endsWith('\n') ? '\n' : '\n\n';
+  return `${src}${sep}${block}\n`;
+}
+
+/** Apply a review thread's suggested replacement to `src`, returning the updated source or null if detached. */
+export function applySuggestionToSource(src: string, anchor: ReviewAnchor, replacement: string): string | null {
+  const match = anchorQuoteInText(src, anchor);
+  if (match === null) return null;
+  return src.slice(0, match.start) + replacement + src.slice(match.end);
+}
+
+/**
+ * Replace currently decoded top-level `encoding="uri"` resources with inline
+ * blocks so a multi-file document can be exported as a single portable file.
+ */
+export function bundleExternalInclusions(src: string, resources: ReadonlyMap<string, ResolvedResource>): {
+  text: string;
+  bundledCount: number;
+} {
+  const doc = parse(src);
+  const lines = src.split(/\r?\n/);
+  const replacements: Array<{ start: number; end: number; block: string }> = [];
+
+  for (const child of doc.children) {
+    if (child.kind !== 'resource' || child.resource.encoding[0] !== 'uri') continue;
+    const resolved = resources.get(child.id);
+    if (!resolved || resolved.result.state !== 'decoded' || resolved.result.bytes === undefined) continue;
+    const bytes = resolved.result.bytes;
+    let payload: string;
+    let encoding: string | undefined;
+    try {
+      payload = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      encoding = undefined;
+    } catch {
+      payload = base64Encode(bytes);
+      encoding = 'base64';
+    }
+    const block = formatResourceBlock({
+      type: child.resource.type ?? 'text/plain',
+      encoding,
+      rel: child.rel,
+      title: child.resource.attributes.get('title'),
+      filename: child.resource.attributes.get('filename'),
+      attributes: child.resource.attributes,
+      token: child.token ?? 'INCLUDED',
+      payload,
+      wrapped: child.syntax === 'wrapped',
+    });
+    const isWrapped = child.syntax === 'wrapped';
+    const start = isWrapped && child.startLine > 0 ? child.startLine - 1 : child.startLine;
+    const end =
+      isWrapped && child.endLine + 1 < lines.length && lines[child.endLine + 1]?.trim() === '-->'
+        ? child.endLine + 1
+        : child.endLine;
+    replacements.push({ start, end, block });
+  }
+
+  if (replacements.length === 0) return { text: src, bundledCount: 0 };
+  replacements.sort((a, b) => b.start - a.start);
+  const outLines = [...lines];
+  for (const r of replacements) {
+    outLines.splice(r.start, r.end - r.start + 1, r.block);
+  }
+  return { text: outLines.join('\n'), bundledCount: replacements.length };
 }

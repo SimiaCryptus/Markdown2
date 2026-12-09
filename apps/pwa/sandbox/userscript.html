@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'none'; connect-src 'none'; img-src 'none'"
+    />
+    <title>Markdown2 Userscript Sandbox</title>
+  </head>
+  <body>
+    <script>
+      // Tier-1 isolated userscript runner inside sandbox="allow-scripts" (opaque origin).
+      // Zero access to parent window, localStorage, IndexedDB, GrantSet keys, or network.
+      window.addEventListener('message', (ev) => {
+        const msg = ev.data;
+        if (!msg || msg.type !== 'm2-userscript-run') return;
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(msg.html, 'text/html');
+        const styles = [];
+        const errors = [];
+        const timings = [];
+
+        for (const s of msg.scripts || []) {
+          const t0 = performance.now();
+          const allowStyle = Array.isArray(s.grants) && s.grants.includes('M2.addStyle');
+          const M2 = Object.freeze({
+            doc: Object.freeze(msg.docMeta || {}),
+            addStyle(css) {
+              if (!allowStyle) throw new Error('Script requires @grant M2.addStyle');
+              if (typeof css === 'string' && css.length <= 200_000) styles.push(css);
+            },
+          });
+          try {
+            const wrapped = `"use strict";\n${s.source}\n;if (typeof run === 'function') run(doc, M2);`;
+            const fn = new Function('doc', 'M2', wrapped);
+            fn(doc, M2);
+            timings.push({ id: s.id, ms: Math.round((performance.now() - t0) * 10) / 10 });
+          } catch (err) {
+            errors.push({
+              id: s.id,
+              message: err instanceof Error ? err.message : String(err),
+            });
+          }
+        }
+
+        parent.postMessage(
+          {
+            type: 'm2-userscript-result',
+            reqId: msg.reqId,
+            html: doc.body.innerHTML,
+            styles,
+            errors,
+            timings,
+          },
+          '*',
+        );
+      });
+      parent.postMessage({ type: 'm2-userscript-ready' }, '*');
+    </script>
+  </body>
+</html>

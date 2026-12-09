@@ -1,6 +1,8 @@
 import {
   ByteQuota,
+  collectCodecs,
   collectResources,
+  collectReviews,
   collectStyles,
   DEFAULT_LIMITS,
   parse,
@@ -10,9 +12,11 @@ import {
   type Decoder,
   type DecoderRegistry,
   type Diagnostic,
+  type EmbeddedCodec,
   type GrantSet,
   type HandlerErrorInfo,
   type HandlerRegistry,
+  type LoadedReview,
   type ResolvedNode,
   type ResolvedResource,
   type ResourceNode,
@@ -32,6 +36,8 @@ export interface PipelineOptions {
   codeFence?: CodeFenceRenderer;
   /** Mark rendered blocks with their source line (`data-m2-line`), for editor/page sync. */
   sourceLines?: boolean;
+  /** Base URI of the open document for relative `uri` inclusions and cycle detection. */
+  baseUri?: string;
 }
 
 export interface PipelineResult {
@@ -42,6 +48,10 @@ export interface PipelineResult {
   resources: Map<string, ResolvedResource>;
   /** Document stylesheets and their groups (style.md §5). */
   styles: StyleModel;
+  /** Decoded `rel="codec"` resources in the document. */
+  codecs: EmbeddedCodec[];
+  /** Decoded `rel="review"` resources in the document. */
+  reviews: LoadedReview[];
   /** Decoded-size quota after resolution; stylesheet `data:` URLs draw on what is left. */
   quota: ByteQuota;
 }
@@ -58,6 +68,7 @@ export async function runPipeline(src: string, o: PipelineOptions): Promise<Pipe
     quota,
     handledTypes: o.handlers.types('view'),
     ...(o.uriPolicy ? { uriPolicy: o.uriPolicy } : {}),
+    ...(o.baseUri !== undefined ? { baseUri: o.baseUri } : {}),
     ...(o.resolveKeys ? { resolveKeys: o.resolveKeys } : {}),
     ...(o.signal ? { signal: o.signal } : {}),
   });
@@ -69,8 +80,10 @@ export async function runPipeline(src: string, o: PipelineOptions): Promise<Pipe
   });
   const resources = new Map(collectResources(resolved).map((e) => [e.node.id, e] as const));
   const styles = collectStyles(resolved);
+  const codecs = collectCodecs(resolved);
+  const reviews = collectReviews(resolved);
   diagnostics.push(...styles.diagnostics);
-  return { resolved, diagnostics, html, resources, styles, quota };
+  return { resolved, diagnostics, html, resources, styles, codecs, reviews, quota };
 }
 
 export interface Gate {

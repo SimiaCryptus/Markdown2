@@ -129,11 +129,11 @@ test("Episode 1: Workspace overview, diagnostics, and opaque resources", async (
   });
 
   await narrator.speakDuring(page, NARRATION.welcomeTour, async () => {
-    await demoClick(page, page.locator("#help-btn"), paced, 400);
-    await expect(page.locator("#help-menu")).toBeVisible();
+    await demoClick(page, page.locator("#about-btn"), paced, 400);
+    await expect(page.locator("#about-menu")).toBeVisible();
     await demoClick(
       page,
-      page.locator("#help-menu").getByRole("menuitem", { name: /Welcome/i }).first(),
+      page.locator("#about-menu").getByRole("menuitem", { name: /Welcome/i }).first(),
       paced,
       450,
     );
@@ -148,22 +148,31 @@ test("Episode 1: Workspace overview, diagnostics, and opaque resources", async (
   await demo.capture(
     page,
     "04-welcome-tour",
-    "Interactive Welcome tour document opened from the built-in Help menu.",
+    "Interactive Welcome tour document opened from the built-in About menu.",
   );
 
   await narrator.speakDuring(page, NARRATION.theme, async () => {
-    await demoClick(page, page.locator("#theme"), paced, 400);
-    await expect(page.locator("#theme-menu")).toBeVisible();
+    await demoClick(page, page.locator("#settings-btn"), paced, 400);
+    await expect(page.locator("#settings-menu")).toBeVisible();
+    await demoClick(
+      page,
+      page.locator("#settings-menu").getByRole("menuitem", { name: /Appearance/i }).first(),
+      paced,
+      450,
+    );
+    const dlg = page.locator("#user-css");
+    await expect(dlg).toBeVisible();
     const darkOption = page
-      .locator("#theme-menu")
-      .getByRole("menuitemradio")
+      .locator("#appearance-themes")
+      .getByRole("radio")
       .nth(2);
     await demoClick(page, darkOption, paced, 450);
+    await demoClick(page, dlg.getByRole("button", { name: "Cancel" }), paced, 350);
   });
   await demo.capture(
     page,
     "05-theme-switched",
-    "Reader color theme switched from the toolbar theme menu.",
+    "Reader color theme switched from Settings → Appearance & Styles.",
   );
 
   await showOutroSplash(page, narrator);

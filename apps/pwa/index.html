@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: ws:; frame-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: ws:; frame-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="theme-color" content="#1c1a24" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -105,42 +105,6 @@
           </button>
         </div>
 
-        <div class="group" role="group" aria-label="Trust and style">
-          <button
-            id="policy"
-            class="tool"
-            type="button"
-            data-tip="Origins allowed to serve remote resources"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-            </svg>
-            <span class="label">Remote…</span>
-          </button>
-          <button id="forget" class="tool" type="button" data-tip="Forget every key and grant">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="8" cy="15" r="4" />
-              <path d="M11 12l9-9M17 6l3 3M15 8l2 2" />
-            </svg>
-            <span class="label">Forget keys</span>
-          </button>
-          <button
-            id="unstyled"
-            class="tool"
-            type="button"
-            aria-pressed="false"
-            data-tip="Unstyled view"
-            data-shortcut="Mod+Shift+U"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 19 9.5 5 15 19M6.2 14h6.6" />
-              <path d="M3 3l18 18" />
-            </svg>
-            <span class="label">Unstyled</span>
-          </button>
-        </div>
-
         <div class="group" role="group" aria-label="Workspace">
           <button
             id="inspector-toggle"
@@ -159,61 +123,41 @@
           </button>
           <div class="menu-wrap">
             <button
-              id="theme"
+              id="settings-btn"
               class="tool"
               type="button"
               aria-haspopup="menu"
               aria-expanded="false"
-              aria-controls="theme-menu"
-              data-tip="Color theme"
+              aria-controls="settings-menu"
+              data-tip="Settings: appearance, styles, display scripts, remote origins, and keys"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="8" />
-                <path class="fill" d="M12 4a8 8 0 0 0 0 16z" />
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                />
               </svg>
-              <span id="theme-label" class="label">Auto</span>
+              <span class="label">Settings</span>
             </button>
-            <div
-              id="theme-menu"
-              class="menu theme-menu"
-              role="menu"
-              aria-label="Color theme"
-              hidden
-            ></div>
+            <div id="settings-menu" class="menu" role="menu" aria-label="Settings" hidden></div>
           </div>
-          <a
-            id="github"
-            class="tool"
-            href="https://github.com/SimiaCryptus/Markdown2"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-tip="Markdown2 on GitHub: star, discuss, contribute"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                class="fill"
-                d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
-              />
-            </svg>
-            <span class="label">GitHub</span>
-          </a>
           <div class="menu-wrap">
             <button
-              id="help-btn"
+              id="about-btn"
               class="tool"
               type="button"
               aria-haspopup="menu"
               aria-expanded="false"
-              aria-controls="help-menu"
-              data-tip="Help and documentation"
+              aria-controls="about-menu"
+              data-tip="About, help documentation, and GitHub"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
-                <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" />
+                <path d="M12 16v-4M12 8h.01" />
               </svg>
-              <span class="label">Help</span>
+              <span class="label">About</span>
             </button>
-            <div id="help-menu" class="menu" role="menu" aria-label="Help" hidden></div>
+            <div id="about-menu" class="menu" role="menu" aria-label="About" hidden></div>
           </div>
         </div>
       </nav>
@@ -274,11 +218,37 @@
           >
             Styles
           </button>
+          <button
+            id="tab-review"
+            class="tab"
+            type="button"
+            role="tab"
+            aria-controls="panel-review"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Review <span id="review-count" class="count">0</span>
+          </button>
+          <button
+            id="tab-scripts"
+            class="tab"
+            type="button"
+            role="tab"
+            aria-controls="panel-scripts"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Scripts <span id="scripts-count" class="count">0</span>
+          </button>
         </div>
         <section id="panel-diag" class="panel" role="tabpanel" aria-labelledby="tab-diag">
           <ul id="diag-list" class="list"></ul>
         </section>
         <section id="panel-res" class="panel" role="tabpanel" aria-labelledby="tab-res" hidden>
+          <div class="panel-actions">
+            <button id="reload-ext" class="btn" type="button">Reload external</button>
+            <button id="bundle-ext" class="btn" type="button">Bundle inclusions</button>
+          </div>
           <ul id="res-list" class="list"></ul>
         </section>
         <section id="panel-style" class="panel" role="tabpanel" aria-labelledby="tab-style" hidden>
@@ -287,6 +257,31 @@
             <button id="user-styles" class="btn" type="button">My styles…</button>
             <span class="panel-hint">Your own CSS, applied to every document.</span>
           </div>
+        </section>
+        <section id="panel-review" class="panel" role="tabpanel" aria-labelledby="tab-review" hidden>
+          <div class="panel-actions">
+            <button id="review-new" class="btn" type="button">+ Note</button>
+            <button id="review-import" class="btn" type="button">Import JSON…</button>
+            <button id="review-export" class="btn" type="button">Save JSON…</button>
+            <button id="review-embed" class="btn" type="button">Embed in doc</button>
+            <button id="review-summary" class="btn" type="button">Export MD</button>
+            <button id="review-clear" class="btn" type="button">Clear local</button>
+          </div>
+          <div id="review-list" class="list"></div>
+          <input id="review-file-input" type="file" accept=".json,.m2review.json,application/json" hidden />
+        </section>
+        <section id="panel-scripts" class="panel" role="tabpanel" aria-labelledby="tab-scripts" hidden>
+          <div class="panel-actions">
+            <button id="scripts-manage" class="btn" type="button">Manage scripts…</button>
+            <button id="scripts-toggle-all" class="btn" type="button" aria-pressed="false">Disable all</button>
+            <button id="scripts-new" class="btn" type="button">+ New</button>
+          </div>
+          <div id="scripts-list" class="list"></div>
+          <div class="panel-foot">
+            <span class="panel-hint">Starter templates:</span>
+            <div id="scripts-starters" class="panel-actions"></div>
+          </div>
+          <input id="script-file-input" type="file" accept=".js,.json,text/javascript,application/json" hidden />
         </section>
       </aside>
     </main>
@@ -306,6 +301,47 @@
         <span>A Markdown2 file, read locally. Nothing is uploaded.</span>
       </div>
     </div>
+
+    <dialog id="scripts-manager-dlg" class="dlg dlg-scripts" aria-labelledby="scripts-manager-title">
+      <div class="scripts-mgr">
+        <header class="scripts-mgr-head">
+          <div>
+            <h2 id="scripts-manager-title">Display Scripts Manager</h2>
+            <p class="dlg-note">
+              Local Greasemonkey-style display modification scripts stored only in your browser. Documents can never
+              install or enable scripts. Tier-1 scripts run in an isolated sandbox; <code>@grant M2.domLive</code>
+              requires explicit approval.
+            </p>
+          </div>
+          <div class="panel-actions">
+            <button id="mgr-toggle-all" class="btn" type="button" aria-pressed="false">Disable all</button>
+            <button id="mgr-new" class="btn" type="button">+ New script</button>
+            <button id="mgr-import" class="btn" type="button">Import…</button>
+            <button id="mgr-export" class="btn" type="button">Export bundle</button>
+            <button id="mgr-close" class="btn primary" type="button">Done</button>
+          </div>
+        </header>
+        <div class="scripts-mgr-body">
+          <div class="scripts-mgr-col">
+            <h3 class="scripts-mgr-sub">Installed collection</h3>
+            <div id="mgr-list" class="scripts-mgr-list"></div>
+            <h3 class="scripts-mgr-sub">Starter recipes</h3>
+            <div id="mgr-starters" class="scripts-mgr-starters"></div>
+          </div>
+          <div class="scripts-mgr-col scripts-mgr-editor" id="mgr-editor-pane">
+            <div class="scripts-mgr-editor-head">
+              <h3 class="scripts-mgr-sub" id="mgr-editor-title">Select a script to edit or create a new one</h3>
+              <div id="mgr-meta-preview" class="scripts-mgr-badges"></div>
+            </div>
+            <div id="mgr-editor-host" class="monaco-dlg-host" aria-label="Display script source editor"></div>
+            <div class="dlg-actions">
+              <button id="mgr-editor-cancel" class="btn" type="button">Cancel</button>
+              <button id="mgr-editor-save" class="btn primary" type="button">Save &amp; apply</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
 
     <dialog id="unlock" class="dlg" aria-labelledby="unlock-title">
       <form method="dialog">
@@ -352,16 +388,29 @@
       </form>
     </dialog>
 
-    <dialog id="user-css" class="dlg dlg-wide" aria-labelledby="user-css-title">
-      <form method="dialog">
-        <h2 id="user-css-title">My styles</h2>
-        <p class="dlg-sub">
-          Applied to every document, in the user origin. <code>:root</code> means the document.
-        </p>
-        <textarea id="user-css-text" spellcheck="false" aria-label="User stylesheet"></textarea>
+    <dialog id="user-css" class="dlg dlg-scripts" aria-labelledby="user-css-title">
+      <form method="dialog" class="appearance-dlg">
+        <h2 id="user-css-title">Appearance &amp; Styles</h2>
+        <div class="appearance-section">
+          <h3 class="scripts-mgr-sub">Color theme</h3>
+          <div id="appearance-themes" class="appearance-themes" role="radiogroup" aria-label="Color theme"></div>
+        </div>
+        <div class="appearance-section">
+          <label class="appearance-toggle">
+            <input id="appearance-doc-styles" type="checkbox" checked />
+            <span>Enable document-provided styles (<code>Mod+Shift+U</code> to toggle unstyled view)</span>
+          </label>
+        </div>
+        <div class="appearance-section appearance-css-section">
+          <h3 class="scripts-mgr-sub">My styles (CSS)</h3>
+          <p class="dlg-sub">
+            Applied to every document, in the user origin. <code>:root</code> means the document.
+          </p>
+          <div id="user-css-editor" class="monaco-dlg-host" aria-label="User stylesheet CSS editor"></div>
+        </div>
         <menu>
           <button class="btn" value="cancel">Cancel</button>
-          <button class="btn primary" value="ok">Save</button>
+          <button class="btn primary" value="ok">Save styles</button>
         </menu>
       </form>
     </dialog>

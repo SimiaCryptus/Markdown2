@@ -18,9 +18,9 @@ const NARRATION = {
   tabs:
     "Resources can also render as accessible tab groups, either from consecutive siblings or from top-level headings inside a single Markdown resource.",
   unstyled:
-    "Press Unstyled in the toolbar — or Control Shift U — to strip every document stylesheet at once. The words and structure stay intact.",
+    "Press Control Shift U — or toggle Document styles in Settings — to strip every document stylesheet at once. The words and structure stay intact.",
   userStyles:
-    "You can also open My styles to define your own user CSS that takes priority over every document.",
+    "You can also open Appearance and Styles to choose a reader theme and write your own user CSS in Monaco that takes priority over every document.",
 } as const;
 
 let ep: EpisodeContext | undefined;
@@ -140,11 +140,8 @@ test("Episode 4: Document stylesheets, style groups, tabs, and unstyled mode", a
   );
 
   await narrator.speakDuring(page, NARRATION.unstyled, async () => {
-    await demoClick(page, page.locator("#unstyled"), paced, 450);
-    await expect(page.locator("#unstyled")).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    await page.keyboard.press("Control+Shift+U");
+    await expect(page.locator("#style-state")).toHaveAttribute("data-off", "true");
     await narrator.pause(page, 600);
   });
   await demo.capture(
@@ -154,10 +151,12 @@ test("Episode 4: Document stylesheets, style groups, tabs, and unstyled mode", a
   );
 
   await narrator.speakDuring(page, NARRATION.userStyles, async () => {
-    await demoClick(page, page.locator("#unstyled"), paced, 400);
+    await page.keyboard.press("Control+Shift+U");
+    await expect(page.locator("#style-state")).toHaveAttribute("data-off", "false");
     await demoClick(page, page.locator("#user-styles"), paced, 450);
     const dlg = page.locator("#user-css");
     await expect(dlg).toBeVisible();
+    await expect(dlg.locator("#user-css-editor .monaco-editor")).toBeVisible();
     await narrator.pause(page, 700);
     await demoClick(
       page,

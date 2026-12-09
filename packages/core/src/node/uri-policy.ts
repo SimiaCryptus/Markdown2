@@ -153,11 +153,11 @@ export function createServerUriPolicy(opts: ServerUriPolicyOptions = {}): UriPol
   const timeoutMs = opts.timeoutMs ?? 10_000;
   const lookup = guardedLookup(opts.resolveHost ?? defaultResolver, forbidden);
 
-  const parseUrl = (uri: string): URL | null => {
+  const parseUrl = (uri: string, baseUri?: string): URL | null => {
     try {
-      return new URL(uri);
+      return baseUri !== undefined ? new URL(uri, baseUri) : new URL(uri);
     } catch {
-      return null; // relative references have no base on a server
+      return null; // relative references have no base unless provided
     }
   };
 
@@ -172,24 +172,35 @@ export function createServerUriPolicy(opts: ServerUriPolicyOptions = {}): UriPol
     return null;
   };
 
+  const resolveInternal = async (
+    uri: string,
+    signal?: AbortSignal,
+    baseUri?: string,
+  ): Promise<{ bytes: Uint8Array; finalUri: string }> => {
+    let url = parseUrl(uri, baseUri);
+    if (url === null) throw new DecodeError('invalid or relative URI');
+    for (let hop = 0; ; hop++) {
+      const reason = problem(url);
+      if (reason !== null) throw new ForbiddenAddressError(reason);
+      const res = await fetchOnce(url, { lookup, maxBytes, timeoutMs, ...(signal ? { signal } : {}) });
+      if ('body' in res) return { bytes: res.body, finalUri: url.href };
+      if (hop >= maxRedirects) throw new DecodeError(`too many redirects (more than ${maxRedirects})`);
+      const next = parseRedirect(res.location, url);
+      if (next === null) throw new DecodeError('invalid redirect location');
+      url = next;
+    }
+  };
+
   return {
-    allows(uri) {
-      const url = parseUrl(uri);
+    allows(uri, baseUri) {
+      const url = parseUrl(uri, baseUri);
       return url !== null && problem(url) === null;
     },
-    async resolve(uri, signal) {
-      let url = parseUrl(uri);
-      if (url === null) throw new DecodeError('invalid or relative URI');
-      for (let hop = 0; ; hop++) {
-        const reason = problem(url);
-        if (reason !== null) throw new ForbiddenAddressError(reason);
-        const res = await fetchOnce(url, { lookup, maxBytes, timeoutMs, ...(signal ? { signal } : {}) });
-        if ('body' in res) return res.body;
-        if (hop >= maxRedirects) throw new DecodeError(`too many redirects (more than ${maxRedirects})`);
-        const next = parseRedirect(res.location, url);
-        if (next === null) throw new DecodeError('invalid redirect location');
-        url = next;
-      }
+    async resolve(uri, signal, baseUri) {
+      return (await resolveInternal(uri, signal, baseUri)).bytes;
+    },
+    resolveWithUri(uri, signal, baseUri) {
+      return resolveInternal(uri, signal, baseUri);
     },
   };
 }

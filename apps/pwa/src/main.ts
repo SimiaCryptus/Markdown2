@@ -7,6 +7,7 @@ import {
   composeCascade,
   createPermissionPolicy,
   DID_YOU_MEAN,
+  formatReviewMarkdownSummary,
   GrantSet,
   hasHandler,
   logBlockedFetch,
@@ -24,15 +25,20 @@ import {
   type PermissionPolicy,
   type ResolvedResource,
   type ResourceNode,
+  type ReviewAnchor,
   type StyleModel,
   type StyleSelection,
   type StyleGroup,
 } from '@markdown2/core';
 import { createBrowserUriPolicy, createRegistry, diagnoseRemoteUri, resolveRemoteUri, type KeyGrant } from './decoders.js';
+import { ECDC_BUILTIN_MODELS, getSharedEcdcClient } from './ecdc-assets.js';
+import { createEcdcDecoder, ecdcCompressEnvelope, loadBuiltinModel } from './ecdc-client.js';
 import { DOCS, REPO } from './docs.js';
 import {
+  createCodeEditor,
   createSourceEditor,
   type CursorInfo,
+  type EmbeddedCodeEditor,
   type EncryptPromptRequest,
   type EncryptPromptResult,
   type SourceEditor,
@@ -44,11 +50,34 @@ import { enhanceTables, resetGridState } from './grid.js';
 import { codeFence, createHandlers, remoteNeed, type RemoteNeed } from './handlers.js';
 import { describeNode, gatedStages, nextGate, runPipeline, type PipelineResult } from './pipeline.js';
 import { docLinkTarget, docNameFor, fetchDocument, resolveDocUrl } from './remote-doc.js';
+import {
+  installReviewSelectionTrigger,
+  paintReviewHighlights,
+  scrollPreviewToThread,
+} from './review-overlay.js';
+import { ReviewManager } from './review-store.js';
 import { SAMPLE } from './sample.js';
 import { planSave } from './save-plan.js';
+import {
+  isLiveDomScript,
+  parseScriptMetadata,
+  STARTER_SCRIPTS,
+  type LocalDisplayScript,
+} from './scripts-meta.js';
+import {
+  deleteLocalScript,
+  exportScriptsBundleJson,
+  importScriptSource,
+  installStarterScript,
+  listLocalScripts,
+  saveLocalScript,
+  UserscriptRunner,
+  type ScriptRunOutcome,
+} from './scripts-runner.js';
 import { installTabs, revealTabPanel } from './tabs.js';
 import { tokenToHex } from './language.js';
 import { applyTheme as applyThemeManifest, defaultTheme, getTheme, themeIds, themes } from './themes.js';
+import { applySuggestionToSource, bundleExternalInclusions, upsertReviewBlock } from './transforms.js';
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
@@ -75,10 +104,10 @@ const saveStateEl = $('save-state');
 const docNameEl = $('doc-name');
 const diagSummary = $<HTMLButtonElement>('diag-summary');
 const dropEl = $('drop');
-const themeBtn = $<HTMLButtonElement>('theme');
-const themeMenu = $('theme-menu');
-const helpBtn = $<HTMLButtonElement>('help-btn');
-const helpMenu = $('help-menu');
+const settingsBtn = $<HTMLButtonElement>('settings-btn');
+const settingsMenu = $('settings-menu');
+const aboutBtn = $<HTMLButtonElement>('about-btn');
+const aboutMenu = $('about-menu');
 
 const DRAFT_KEY = 'm2.draft';
 const ORIGINS_KEY = 'm2.uri-origins';
@@ -88,13 +117,17 @@ const DOC_STYLES_KEY = 'm2.doc-styles';
 const VIEW_KEY = 'm2.view';
 const INSPECTOR_KEY = 'm2.inspector';
 const THEME_KEY = 'm2.theme';
+const USER_SCRIPTS_KEY = 'm2.user-scripts';
+const REVIEWER_KEY = 'm2.reviewer';
 
 const MOD = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent) ? '⌘' : 'Ctrl';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = window.matchMedia('(max-width: 900px)');
 
 // ---------------------------------------------------------------- state
-const registry = createRegistry();
+const ecdcClient = getSharedEcdcClient();
+const ecdcDecoder = createEcdcDecoder(ecdcClient, ECDC_BUILTIN_MODELS);
+const registry = createRegistry([ecdcDecoder]);
 const pagePerms = readPagePermissions();
 let origins = loadOrigins();
 let permissionPolicy: PermissionPolicy = buildPermissionPolicy();
@@ -102,8 +135,15 @@ const handlers = createHandlers({ remoteAllowed, policy: () => permissionPolicy,
 let grants = new GrantSet(); // in memory only; cleared on tab close
 /** Per-resource permission to load embedded pages and charts (§5.5). In memory only. */
 let embeds = new GrantSet();
+const uriCache = new Map<string, { bytes: Uint8Array; finalUri: string }>();
 // Relative `uri` references resolve against the address of a document opened by URL.
-const uriPolicy = createBrowserUriPolicy({ policy: () => permissionPolicy, base: () => docUrl });
+const uriPolicy = createBrowserUriPolicy({ policy: () => permissionPolicy, base: () => docUrl, cache: uriCache });
+const reviewManager = new ReviewManager();
+const userscriptRunner = new UserscriptRunner();
+let userScriptsEnabled = localStorage.getItem(USER_SCRIPTS_KEY) !== 'off';
+let userScriptStyles: string[] = [];
+let lastScriptOutcome: ScriptRunOutcome = { styles: [], errors: [], timings: [] };
+let lastDetachedReviewIds = new Set<string>();
 let current: PipelineResult | null = null;
 let controller: AbortController | null = null;
 let seq = 0;
@@ -204,6 +244,8 @@ let theme: string = storedTheme !== null && themeIds.includes(storedTheme) ? sto
 
 const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 let sourceEditor: SourceEditor | null = null;
+let cssCodeEditor: EmbeddedCodeEditor | null = null;
+let scriptCodeEditor: EmbeddedCodeEditor | null = null;
 
 function resolvedThemeId(): string {
   if (theme !== 'auto') return theme;
@@ -211,6 +253,10 @@ function resolvedThemeId(): string {
 }
 function isDark(): boolean {
   return getTheme(resolvedThemeId())?.colorScheme === 'dark';
+}
+function currentThemeLabel(): string {
+  const resolved = getTheme(resolvedThemeId());
+  return theme === 'auto' ? `Auto (${resolved?.label ?? defaultTheme})` : (resolved?.label ?? theme);
 }
 function applyTheme(): void {
   applyThemeManifest(theme === 'auto' ? null : theme);
@@ -221,10 +267,10 @@ function applyTheme(): void {
   if (metaTheme) {
     metaTheme.content = tokenToHex(resolved?.tokens['--color-header-bg'], '#1c1a24');
   }
-  const label = theme === 'auto' ? 'Auto' : (resolved?.label ?? theme);
-  $('theme-label').textContent = label;
-  themeBtn.title = `Color theme: ${label}`;
-  sourceEditor?.setTheme(resolvedThemeId());
+  const tid = resolvedThemeId();
+  sourceEditor?.setTheme(tid);
+  cssCodeEditor?.setTheme(tid);
+  scriptCodeEditor?.setTheme(tid);
 }
 function makeSwatches(colors: readonly string[]): HTMLSpanElement {
   const wrap = el('span', 'theme-swatches');
@@ -236,63 +282,38 @@ function makeSwatches(colors: readonly string[]): HTMLSpanElement {
   }
   return wrap;
 }
-function renderThemeMenu(): void {
-  themeMenu.replaceChildren();
-  themeMenu.append(el('div', 'menu-head', 'Color theme'));
+function renderAppearanceThemes(): void {
+  const host = $('appearance-themes');
+  host.replaceChildren();
   const selectTheme = (id: string): void => {
     theme = id;
     localStorage.setItem(THEME_KEY, theme);
     applyTheme();
-    closeThemeMenu(true);
-    void refresh(); // frames pick up the new theme
+    renderAppearanceThemes();
+    void refresh();
   };
-  const autoItem = el('button', 'menu-item theme-item');
-  autoItem.type = 'button';
-  autoItem.setAttribute('role', 'menuitemradio');
-  autoItem.setAttribute('aria-checked', String(theme === 'auto'));
   const lightSwatches = getTheme(defaultTheme)?.swatches;
   const darkSwatches = getTheme('dark')?.swatches;
-  const autoText = el('span', 'theme-item-text');
-  autoText.append(el('span', 'menu-title', 'Auto'), el('span', 'menu-sub', 'Follow system appearance'));
-  autoItem.append(
+  const autoBtn = el('button', 'appearance-theme-btn');
+  autoBtn.type = 'button';
+  autoBtn.setAttribute('role', 'radio');
+  autoBtn.setAttribute('aria-checked', String(theme === 'auto'));
+  autoBtn.append(
     makeSwatches([lightSwatches?.canvas ?? '#ebe4d6', darkSwatches?.canvas ?? '#121117', lightSwatches?.brand ?? '#b0802a']),
-    autoText,
+    el('span', undefined, 'Auto'),
   );
-  autoItem.addEventListener('click', () => {
-    selectTheme('auto');
-  });
-  themeMenu.append(autoItem, el('div', 'menu-sep'));
+  autoBtn.addEventListener('click', () => selectTheme('auto'));
+  host.append(autoBtn);
 
   for (const t of themes) {
-    const item = el('button', 'menu-item theme-item');
-    item.type = 'button';
-    item.setAttribute('role', 'menuitemradio');
-    item.setAttribute('aria-checked', String(theme === t.id));
-    const textWrap = el('span', 'theme-item-text');
-    textWrap.append(
-      el('span', 'menu-title', t.label),
-      el('span', 'menu-sub', t.colorScheme === 'dark' ? 'Dark' : 'Light'),
-    );
-    item.append(makeSwatches([t.swatches.canvas, t.swatches.brand, t.swatches.text]), textWrap);
-    item.addEventListener('click', () => {
-      selectTheme(t.id);
-    });
-    themeMenu.append(item);
+    const btn = el('button', 'appearance-theme-btn');
+    btn.type = 'button';
+    btn.setAttribute('role', 'radio');
+    btn.setAttribute('aria-checked', String(theme === t.id));
+    btn.append(makeSwatches([t.swatches.canvas, t.swatches.brand, t.swatches.text]), el('span', undefined, t.label));
+    btn.addEventListener('click', () => selectTheme(t.id));
+    host.append(btn);
   }
-}
-function openThemeMenu(): void {
-  closeHelpMenu();
-  renderThemeMenu();
-  themeMenu.hidden = false;
-  themeBtn.setAttribute('aria-expanded', 'true');
-  const active = themeMenu.querySelector<HTMLButtonElement>('[aria-checked="true"]');
-  (active ?? themeMenu.querySelector<HTMLButtonElement>('.menu-item'))?.focus();
-}
-function closeThemeMenu(restoreFocus = false): void {
-  if (themeMenu.hidden) return;
-  themeMenu.hidden = true;
-  themeBtn.setAttribute('aria-expanded', 'false');
-  if (restoreFocus) themeBtn.focus();
 }
 colorSchemeQuery.addEventListener('change', () => {
   if (theme === 'auto') {
@@ -323,8 +344,8 @@ function setInspector(open: boolean, remember = true): void {
   if (remember) localStorage.setItem(INSPECTOR_KEY, open ? 'open' : 'closed');
 }
 
-type Tab = 'diag' | 'res' | 'style';
-const TABS: Tab[] = ['diag', 'res', 'style'];
+type Tab = 'diag' | 'res' | 'style' | 'review' | 'scripts';
+const TABS: Tab[] = ['diag', 'res', 'style', 'review', 'scripts'];
 
 function selectTab(t: Tab, focus = false): void {
   for (const x of TABS) {
@@ -431,6 +452,7 @@ async function refresh(): Promise<void> {
       grants,
       handlers,
       uriPolicy,
+      ...(docUrl ? { baseUri: docUrl.href } : {}),
       resolveKeys: (node, _stage, decoderId) => permissionPolicy.keysFor(node, decoderId),
       onHandlerError: (info) => {
         logHandlerError(permissionPolicy, info);
@@ -444,11 +466,43 @@ async function refresh(): Promise<void> {
     logUnloadedResources(r);
     preview.innerHTML = r.html; // renderHtml escapes everything it emits
     enhanceTables(preview);
+    userScriptStyles = [];
+    if (userScriptsEnabled) {
+      const localScripts = await listLocalScripts();
+      const resourceTypes = new Set<string>();
+      for (const res of r.resources.values()) {
+        if (res.result.state === 'decoded') {
+          const ess = typeEssence(res.node.resource.type);
+          if (ess) resourceTypes.add(ess);
+        }
+      }
+      lastScriptOutcome = await userscriptRunner.runOnPreview(
+        preview,
+        localScripts,
+        { target: docUrl ? docUrl.href : `local:${fileName}`, resourceTypes },
+        { title: fileName, url: docUrl?.href ?? null },
+      );
+      if (mine !== seq) return;
+      userScriptStyles = lastScriptOutcome.styles;
+    } else {
+      userscriptRunner.runCleanups();
+      lastScriptOutcome = { styles: [], errors: [], timings: [] };
+    }
     applyStyles();
     renderStylePanel(r.styles);
     renderResourcePanel(r);
     decoratePreview(r);
-    showDiagnostics(r.diagnostics);
+    await reviewManager.syncDocument(getEditorText(), r.reviews);
+    if (mine !== seq) return;
+    lastDetachedReviewIds = paintReviewHighlights(preview, reviewManager.getAll());
+    renderReviewPanel();
+    await renderScriptsPanel();
+    const extraDiags: Diagnostic[] = lastScriptOutcome.errors.map((e) => ({
+      code: 'decode-error',
+      message: `Display script "${e.name}" failed: ${e.message}`,
+      line: 0,
+    }));
+    showDiagnostics([...r.diagnostics, ...extraDiags]);
   } catch (e) {
     if (mine === seq) {
       const msg = e instanceof Error ? e.message : String(e);
@@ -489,7 +543,7 @@ function currentSelection(model: StyleModel): StyleSelection {
 }
 
 function applyStyles(): void {
-  $('unstyled').setAttribute('aria-pressed', String(!docStyles));
+  document.getElementById('unstyled')?.setAttribute('aria-pressed', String(!docStyles));
   const tag = $('style-state');
   tag.textContent = docStyles ? 'Document styles' : 'Unstyled';
   tag.dataset.off = String(!docStyles);
@@ -497,7 +551,11 @@ function applyStyles(): void {
   const author = docStyles ? appliedSheets(current.styles, currentSelection(current.styles)) : [];
   const quota = new ByteQuota(Math.max(0, current.quota.limit - current.quota.used));
   try {
-    cascadeSheet.replaceSync(composeCascade({ author, user: userCss.trim() === '' ? [] : [userCss], quota }));
+    const userSheets = [
+      ...(userCss.trim() === '' ? [] : [userCss]),
+      ...userScriptStyles.filter((s) => s.trim() !== ''),
+    ];
+    cascadeSheet.replaceSync(composeCascade({ author, user: userSheets, quota }));
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     permissionPolicy.warn(`Styles not applied: ${msg}`);
@@ -680,16 +738,35 @@ function styleControl(model: StyleModel, g: StyleGroup): HTMLElement {
   return host;
 }
 
+function ensureCssEditor(): EmbeddedCodeEditor {
+  if (cssCodeEditor === null) {
+    cssCodeEditor = createCodeEditor({
+      container: $('user-css-editor'),
+      language: 'css',
+      themeId: resolvedThemeId(),
+      value: userCss,
+    });
+  }
+  return cssCodeEditor;
+}
+
 function editUserStyles(): void {
   const dialog = $<HTMLDialogElement>('user-css');
-  const text = $<HTMLTextAreaElement>('user-css-text');
-  text.value = userCss;
+  renderAppearanceThemes();
+  const docStylesChk = $<HTMLInputElement>('appearance-doc-styles');
+  docStylesChk.checked = docStyles;
+  docStylesChk.onchange = () => {
+    docStyles = docStylesChk.checked;
+    localStorage.setItem(DOC_STYLES_KEY, docStyles ? 'on' : 'off');
+    applyStyles();
+    setStatus(docStyles ? 'Document styles restored' : 'Document styles off (unstyled view)');
+  };
   dialog.returnValue = '';
   dialog.addEventListener(
     'close',
     () => {
-      if (dialog.returnValue !== 'ok') return;
-      userCss = text.value;
+      if (dialog.returnValue !== 'ok' || !cssCodeEditor) return;
+      userCss = cssCodeEditor.getValue();
       localStorage.setItem(USER_CSS_KEY, userCss);
       applyStyles();
       setStatus('Your styles were saved');
@@ -697,6 +774,12 @@ function editUserStyles(): void {
     { once: true },
   );
   dialog.showModal();
+  const ed = ensureCssEditor();
+  ed.setValue(userCss);
+  requestAnimationFrame(() => {
+    ed.layout();
+    ed.focus();
+  });
 }
 
 // ---------------------------------------------------------------- resource actions
@@ -1345,7 +1428,7 @@ function promptUrl(): void {
   const raw = prompt('Open a Markdown2 document from a URL.\nA path on this site (/docs/guide.md) or an https: address.', '');
   if (raw !== null && raw.trim() !== '') navigateTo(raw.trim());
 }
-function menuItem(title: string, sub: string | undefined, onClick: () => void): HTMLButtonElement {
+function menuItem(title: string, sub: string | undefined, onClick: () => void, closeFn: () => void = closeAboutMenu): HTMLButtonElement {
   const b = el('button', 'menu-item');
   b.type = 'button';
   b.tabIndex = -1;
@@ -1353,38 +1436,87 @@ function menuItem(title: string, sub: string | undefined, onClick: () => void): 
   b.append(el('span', 'menu-title', title));
   if (sub !== undefined) b.append(el('span', 'menu-sub', sub));
   b.addEventListener('click', () => {
-    closeHelpMenu();
+    closeFn();
     onClick();
   });
   return b;
 }
-function buildHelpMenu(): void {
+
+function forgetKeys(): void {
+  grants = new GrantSet();
+  embeds = new GrantSet();
+  setStatus('Keys forgotten');
+  void refresh();
+}
+
+function buildSettingsMenu(): void {
+  settingsMenu.replaceChildren(
+    el('div', 'menu-head', 'Appearance & Scripts'),
+    menuItem(
+      'Appearance & Styles…',
+      `Theme: ${currentThemeLabel()} · Doc styles ${docStyles ? 'On' : 'Off'} · My styles`,
+      editUserStyles,
+      closeSettingsMenu,
+    ),
+    menuItem(
+      'Display Scripts…',
+      userScriptsEnabled ? 'Manage local Greasemonkey-style scripts' : 'All display scripts currently disabled',
+      () => {
+        void openScriptsManager();
+      },
+      closeSettingsMenu,
+    ),
+  );
+  const sep = el('div', 'menu-sep');
+  sep.setAttribute('role', 'separator');
+  settingsMenu.append(
+    sep,
+    el('div', 'menu-head', 'Trust & Privacy'),
+    menuItem('Remote origins…', 'Origins allowed to serve remote resources', editPolicy, closeSettingsMenu),
+    menuItem('Forget keys', 'Clear every in-memory key and grant', forgetKeys, closeSettingsMenu),
+  );
+}
+function openSettingsMenu(): void {
+  closeAboutMenu();
+  buildSettingsMenu();
+  settingsMenu.hidden = false;
+  settingsBtn.setAttribute('aria-expanded', 'true');
+  settingsMenu.querySelector<HTMLButtonElement>('.menu-item')?.focus();
+}
+function closeSettingsMenu(focusButton = false): void {
+  if (settingsMenu.hidden) return;
+  settingsMenu.hidden = true;
+  settingsBtn.setAttribute('aria-expanded', 'false');
+  if (focusButton) settingsBtn.focus();
+}
+
+function buildAboutMenu(): void {
   const here = docUrl !== null && docUrl.origin === location.origin ? docUrl.pathname : null;
-  helpMenu.replaceChildren(el('div', 'menu-head', 'Documentation'));
+  aboutMenu.replaceChildren(el('div', 'menu-head', 'Help & Documentation'));
   for (const d of DOCS) {
     const item = menuItem(d.title, d.summary, () => {
       navigateTo(d.path);
     });
     if (d.path === here) item.setAttribute('aria-current', 'page');
-    helpMenu.append(item);
+    aboutMenu.append(item);
   }
   const sep = el('div', 'menu-sep');
   sep.setAttribute('role', 'separator');
-  helpMenu.append(sep);
+  aboutMenu.append(sep);
   if (docUrl !== null) {
-    helpMenu.append(
+    aboutMenu.append(
       menuItem('Back to my draft', 'Your autosaved local draft', () => {
         if (confirmDiscard()) openDraft('push');
       }),
     );
   }
-  helpMenu.append(menuItem('Open a URL…', 'A path on this site or an https: address', promptUrl));
-  helpMenu.append(menuItem('Keyboard shortcuts', 'Press ? at any time', openKeys));
+  aboutMenu.append(menuItem('Open a URL…', 'A path on this site or an https: address', promptUrl));
+  aboutMenu.append(menuItem('Keyboard shortcuts', 'Press ? at any time', openKeys));
   const sep2 = el('div', 'menu-sep');
   sep2.setAttribute('role', 'separator');
-  helpMenu.append(
+  aboutMenu.append(
     sep2,
-    el('div', 'menu-head', 'Community'),
+    el('div', 'menu-head', 'GitHub & Community'),
     menuItem('Markdown2 on GitHub', 'Star the project, read the code, join in', () => {
       openExternal(REPO);
     }),
@@ -1393,17 +1525,18 @@ function buildHelpMenu(): void {
     }),
   );
 }
-function openHelpMenu(): void {
-  buildHelpMenu();
-  helpMenu.hidden = false;
-  helpBtn.setAttribute('aria-expanded', 'true');
-  helpMenu.querySelector<HTMLButtonElement>('.menu-item')?.focus();
+function openAboutMenu(): void {
+  closeSettingsMenu();
+  buildAboutMenu();
+  aboutMenu.hidden = false;
+  aboutBtn.setAttribute('aria-expanded', 'true');
+  aboutMenu.querySelector<HTMLButtonElement>('.menu-item')?.focus();
 }
-function closeHelpMenu(focusButton = false): void {
-  if (helpMenu.hidden) return;
-  helpMenu.hidden = true;
-  helpBtn.setAttribute('aria-expanded', 'false');
-  if (focusButton) helpBtn.focus();
+function closeAboutMenu(focusButton = false): void {
+  if (aboutMenu.hidden) return;
+  aboutMenu.hidden = true;
+  aboutBtn.setAttribute('aria-expanded', 'false');
+  if (focusButton) aboutBtn.focus();
 }
 
 // ---------------------------------------------------------------- wiring
@@ -1426,78 +1559,648 @@ sourceEditor = createSourceEditor({
   askEncrypt,
   askWrap,
   askDecryptKey: askKey,
+  ecdcCompress: async (bytes) => {
+    const preset = ECDC_BUILTIN_MODELS[0];
+    if (!preset) throw new Error('No bundled ecdc model available');
+    const modelBytes = await loadBuiltinModel(ECDC_BUILTIN_MODELS, preset.ref);
+    if (!modelBytes) throw new Error(`Failed to load ${preset.ref}`);
+    return ecdcCompressEnvelope(ecdcClient, preset.ref, modelBytes, bytes);
+  },
+  ecdcDecode: (bytes) =>
+    ecdcDecoder.decode(bytes, {
+      quota: new ByteQuota(32 * 1024 * 1024),
+      resolveCodec: (ref) => {
+        const key = ref.startsWith('res:') ? ref.slice(4) : ref;
+        const found = current?.codecs.find((c) => c.token === key || c.nodeId === key);
+        return Promise.resolve(found?.bytes);
+      },
+    }),
+});
+
+// ---- External inclusions actions (Reload & Bundle) ----
+$('reload-ext').addEventListener('click', () => {
+  uriCache.clear();
+  setStatus('Reloading external inclusions…');
+  void refresh();
+});
+$('bundle-ext').addEventListener('click', () => {
+  if (!current) return;
+  const { text, bundledCount } = bundleExternalInclusions(getEditorText(), current.resources);
+  if (bundledCount === 0) {
+    setStatus('No decoded external inclusions to bundle');
+    return;
+  }
+  sourceEditor?.setValue(text);
+  schedule();
+  setStatus(`Bundled ${bundledCount} external inclusion${bundledCount === 1 ? '' : 's'} inline`);
+});
+
+// ---- Document Review Panel & External JSON Import/Export ----
+function getReviewerName(): string {
+  const saved = localStorage.getItem(REVIEWER_KEY);
+  if (saved && saved.trim() !== '') return saved.trim();
+  const entered = prompt('Reviewer name:', 'Reviewer')?.trim() || 'Reviewer';
+  localStorage.setItem(REVIEWER_KEY, entered);
+  return entered;
+}
+
+async function promptNewReviewThread(anchor: ReviewAnchor): Promise<void> {
+  const body = prompt('Review comment:')?.trim();
+  if (!body) return;
+  let suggestion: string | undefined;
+  if (anchor.quote?.exact) {
+    const sug = prompt('Optional suggested replacement (leave blank for comment only):', '');
+    if (sug !== null && sug !== '') suggestion = sug;
+  }
+  const reviewer = getReviewerName();
+  await reviewManager.addThread({
+    reviewer,
+    kind: suggestion !== undefined ? 'suggestion' : 'comment',
+    anchor,
+    body,
+    ...(suggestion !== undefined ? { suggestion } : {}),
+  });
+  lastDetachedReviewIds = paintReviewHighlights(preview, reviewManager.getAll());
+  renderReviewPanel();
+  selectTab('review');
+  setInspector(true);
+  setStatus('Added review note');
+}
+
+installReviewSelectionTrigger(preview, (anchor) => {
+  void promptNewReviewThread(anchor);
+});
+
+function renderReviewPanel(): void {
+  const list = $('review-list');
+  list.replaceChildren();
+  const reviews = reviewManager.getAll();
+  const totalThreads = reviews.reduce((acc, r) => acc + r.review.threads.length, 0);
+  $('review-count').textContent = String(totalThreads);
+  if (reviews.length === 0) {
+    list.append(el('p', 'panel-hint', 'No reviews yet. Select text in Page or import a .m2review.json file.'));
+    return;
+  }
+  for (const entry of reviews) {
+    const rev = entry.review;
+    const card = el('div', 'review-card');
+    const head = el('div');
+    head.append(el('strong', undefined, rev.reviewer));
+    head.append(el('span', 'm2-badge', entry.sourceLabel ? `${entry.source}: ${entry.sourceLabel}` : entry.source));
+    head.append(el('span', 'm2-badge', rev.verdict));
+    card.append(head);
+
+    for (const th of rev.threads) {
+      const thEl = el('div', 'review-card');
+      const detached = lastDetachedReviewIds.has(th.id);
+      const meta = el('div');
+      meta.append(el('span', 'm2-badge', th.status));
+      meta.append(el('span', 'm2-badge', th.kind));
+      if (detached) meta.append(el('span', 'm2-badge', 'detached'));
+      thEl.append(meta);
+      if (th.anchor.quote?.exact) {
+        const q = el('div', 'review-quote', `“${th.anchor.quote.exact}”`);
+        q.style.cursor = 'pointer';
+        q.addEventListener('click', () => {
+          scrollPreviewToThread(preview, th);
+          if (th.anchor.lineStart !== undefined) sourceEditor?.jumpToLine(th.anchor.lineStart, true);
+        });
+        thEl.append(q);
+      }
+      for (const c of th.comments) {
+        thEl.append(el('div', undefined, `${c.author}: ${c.body}`));
+      }
+      if (th.suggestion !== undefined) {
+        thEl.append(el('pre', undefined, `Suggestion:\n${th.suggestion}`));
+      }
+      const actions = el('div', 'panel-actions');
+      const replyBtn = el('button', 'btn', 'Reply');
+      replyBtn.type = 'button';
+      replyBtn.addEventListener('click', () => {
+        const txt = prompt('Reply:')?.trim();
+        if (!txt) return;
+        void reviewManager.addReply(rev.reviewId, th.id, getReviewerName(), txt).then(() => renderReviewPanel());
+      });
+      actions.append(replyBtn);
+
+      const toggleBtn = el('button', 'btn', th.status === 'resolved' ? 'Reopen' : 'Resolve');
+      toggleBtn.type = 'button';
+      toggleBtn.addEventListener('click', () => {
+        const nextStatus = th.status === 'resolved' ? 'open' : 'resolved';
+        void reviewManager.setThreadStatus(rev.reviewId, th.id, nextStatus).then(() => {
+          lastDetachedReviewIds = paintReviewHighlights(preview, reviewManager.getAll());
+          renderReviewPanel();
+        });
+      });
+      actions.append(toggleBtn);
+
+      if (th.suggestion !== undefined) {
+        const applyBtn = el('button', 'btn', 'Apply suggestion');
+        applyBtn.type = 'button';
+        applyBtn.addEventListener('click', () => {
+          const updated = applySuggestionToSource(getEditorText(), th.anchor, th.suggestion!);
+          if (updated === null) {
+            setStatus('Cannot apply suggestion: target quote no longer matches source', true);
+            return;
+          }
+          sourceEditor?.setValue(updated);
+          schedule();
+          void reviewManager.setThreadStatus(rev.reviewId, th.id, 'resolved').then(() => renderReviewPanel());
+          setStatus('Applied review suggestion');
+        });
+        actions.append(applyBtn);
+      }
+      thEl.append(actions);
+      card.append(thEl);
+    }
+    list.append(card);
+  }
+}
+
+async function importReviewFile(file: File): Promise<void> {
+  const text = await file.text();
+  const { reviews, hashMismatch } = reviewManager.inspectImportJson(text);
+  if (
+    hashMismatch &&
+    !confirm(
+      `This review file (${file.name}) was created against a different revision of this document. Import anyway and re-anchor via text quotes?`,
+    )
+  ) {
+    return;
+  }
+  const n = await reviewManager.commitImportedReviews(reviews, file.name);
+  lastDetachedReviewIds = paintReviewHighlights(preview, reviewManager.getAll());
+  renderReviewPanel();
+  selectTab('review');
+  setInspector(true);
+  setStatus(`Imported ${n} peer review${n === 1 ? '' : 's'} from ${file.name}`);
+}
+
+$('review-new').addEventListener('click', () => {
+  void promptNewReviewThread({ nodeId: null });
+});
+const reviewFileInput = $<HTMLInputElement>('review-file-input');
+$('review-import').addEventListener('click', () => {
+  reviewFileInput.value = '';
+  reviewFileInput.click();
+});
+reviewFileInput.addEventListener('change', () => {
+  const f = reviewFileInput.files?.[0];
+  if (f) {
+    void importReviewFile(f).catch((e: unknown) => {
+      setStatus(`Review import failed: ${e instanceof Error ? e.message : String(e)}`, true);
+    });
+  }
+});
+$('review-export').addEventListener('click', () => {
+  const all = reviewManager.getAll();
+  if (all.length === 0) {
+    setStatus('No reviews to save');
+    return;
+  }
+  const { filename, json } = reviewManager.exportJson();
+  downloadBytes(new TextEncoder().encode(json), filename);
+  setStatus(`Saved ${filename}`);
+});
+$('review-embed').addEventListener('click', () => {
+  const all = reviewManager.getAll();
+  if (all.length === 0) {
+    setStatus('No reviews to embed');
+    return;
+  }
+  let src = getEditorText();
+  for (const entry of all) src = upsertReviewBlock(src, entry.review, true);
+  sourceEditor?.setValue(src);
+  schedule();
+  setStatus(`Embedded ${all.length} review block${all.length === 1 ? '' : 's'} into document`);
+});
+$('review-summary').addEventListener('click', () => {
+  const all = reviewManager.getAll().map((e) => e.review);
+  if (all.length === 0) {
+    setStatus('No reviews to export');
+    return;
+  }
+  const md = formatReviewMarkdownSummary(all);
+  downloadBytes(new TextEncoder().encode(md), 'review-summary.md');
+  setStatus('Exported review-summary.md');
+});
+$('review-clear').addEventListener('click', () => {
+  void reviewManager.clearLocalDrafts().then(() => {
+    lastDetachedReviewIds = paintReviewHighlights(preview, reviewManager.getAll());
+    renderReviewPanel();
+    setStatus('Cleared local review drafts for this document');
+  });
+});
+
+// ---- Local Display Modification Scripts Panel & Full Manager Dialog ----
+const scriptsMgrDlg = $<HTMLDialogElement>('scripts-manager-dlg');
+const mgrEditorTitle = $('mgr-editor-title');
+const mgrMetaPreview = $('mgr-meta-preview');
+let editingScriptId: string | null = null;
+
+function ensureScriptEditor(): EmbeddedCodeEditor {
+  if (scriptCodeEditor === null) {
+    scriptCodeEditor = createCodeEditor({
+      container: $('mgr-editor-host'),
+      language: 'javascript',
+      themeId: resolvedThemeId(),
+      value: '',
+      onChange: () => updateManagerMetaPreview(),
+    });
+  }
+  return scriptCodeEditor;
+}
+
+const NEW_SCRIPT_TEMPLATE = `// ==Markdown2Script==
+// @name         My Display Script
+// @namespace    local.markdown2
+// @version      1.0.0
+// @description  Customizes rendered Markdown2 pages
+// @match        *
+// @grant        M2.addStyle
+// ==/Markdown2Script==
+
+function run(doc, M2) {
+  // Modify doc (isolated DOM) or call M2.addStyle(css)
+}
+`;
+
+function toggleUserScripts(): void {
+  userScriptsEnabled = !userScriptsEnabled;
+  localStorage.setItem(USER_SCRIPTS_KEY, userScriptsEnabled ? 'on' : 'off');
+  setStatus(userScriptsEnabled ? 'Local display scripts enabled' : 'All local display scripts disabled');
+  void refresh().then(() => {
+    if (scriptsMgrDlg.open) void renderScriptsManager();
+  });
+}
+
+function updateManagerMetaPreview(): void {
+  mgrMetaPreview.replaceChildren();
+  const src = scriptCodeEditor?.getValue() ?? '';
+  if (!src.trim()) return;
+  const meta = parseScriptMetadata(src);
+  mgrMetaPreview.append(
+    el('span', 'm2-badge', isLiveDomScript(meta) ? 'domLive (opt-in)' : 'sandbox'),
+    el('span', 'm2-badge', `v${meta.version}`),
+    el('span', 'm2-badge', `match: ${meta.matches.join(', ')}`),
+  );
+  for (const g of meta.grants) {
+    if (g !== 'none') mgrMetaPreview.append(el('span', 'm2-badge', g));
+  }
+  if (meta.unknownGrants.length > 0) {
+    mgrMetaPreview.append(el('span', 'm2-badge', `⚠ unknown grant: ${meta.unknownGrants.join(', ')}`));
+  }
+}
+
+function loadIntoManagerEditor(script: LocalDisplayScript | null): void {
+  const ed = ensureScriptEditor();
+  if (script) {
+    editingScriptId = script.id;
+    mgrEditorTitle.textContent = `Editing: ${script.meta.name}`;
+    ed.setValue(script.source);
+  } else {
+    editingScriptId = null;
+    mgrEditorTitle.textContent = 'New display script';
+    ed.setValue(NEW_SCRIPT_TEMPLATE);
+  }
+  updateManagerMetaPreview();
+  requestAnimationFrame(() => {
+    ed.layout();
+    ed.focus();
+  });
+}
+
+async function moveScriptOrder(id: string, delta: -1 | 1): Promise<void> {
+  const scripts = await listLocalScripts();
+  const idx = scripts.findIndex((s) => s.id === id);
+  const swapIdx = idx + delta;
+  if (idx < 0 || swapIdx < 0 || swapIdx >= scripts.length) return;
+  const a = scripts[idx]!;
+  const b = scripts[swapIdx]!;
+  const tmp = a.order;
+  a.order = b.order;
+  b.order = tmp;
+  if (a.order === b.order) {
+    a.order = swapIdx;
+    b.order = idx;
+  }
+  await saveLocalScript(a);
+  await saveLocalScript(b);
+  await refresh();
+  if (scriptsMgrDlg.open) await renderScriptsManager();
+}
+
+async function renderScriptsManager(): Promise<void> {
+  const mgrToggle = $('mgr-toggle-all');
+  mgrToggle.textContent = userScriptsEnabled ? 'Disable all' : 'Enable all';
+  mgrToggle.setAttribute('aria-pressed', String(!userScriptsEnabled));
+
+  const list = $('mgr-list');
+  list.replaceChildren();
+  const scripts = await listLocalScripts();
+  const timingById = new Map(lastScriptOutcome.timings.map((t) => [t.id, t.ms]));
+  const errById = new Map(lastScriptOutcome.errors.map((e) => [e.id, e.message]));
+
+  if (scripts.length === 0) {
+    list.append(el('p', 'panel-hint', 'No local scripts installed yet. Click "+ New script" or install a starter recipe below.'));
+  } else {
+    scripts.forEach((s, idx) => {
+      const card = el('div', 'script-card');
+      const head = el('div');
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = s.enabled;
+      chk.addEventListener('change', () => {
+        void (async () => {
+          if (chk.checked && isLiveDomScript(s.meta) && !s.trustedLiveDom) {
+            const ok = confirm(
+              `Script "${s.meta.name}" requests @grant M2.domLive (live DOM access inside Page). Only enable scripts you trust. Approve?`,
+            );
+            if (!ok) {
+              chk.checked = false;
+              return;
+            }
+            s.trustedLiveDom = true;
+          }
+          s.enabled = chk.checked;
+          await saveLocalScript(s);
+          await refresh();
+          if (scriptsMgrDlg.open) await renderScriptsManager();
+        })();
+      });
+      head.append(chk, ' ', el('strong', undefined, s.meta.name));
+      head.append(el('span', 'm2-badge', isLiveDomScript(s.meta) ? 'domLive' : 'sandbox'));
+      head.append(el('span', 'm2-badge', `v${s.meta.version}`));
+      const ms = timingById.get(s.id);
+      if (ms !== undefined) head.append(el('span', 'm2-badge', `${ms}ms`));
+      card.append(head);
+      if (s.meta.description) card.append(el('div', 'panel-hint', s.meta.description));
+      card.append(el('div', 'panel-hint', `Matches: ${s.meta.matches.join(', ')}`));
+      const err = errById.get(s.id);
+      if (err) card.append(el('div', 'panel-hint', `Error: ${err}`));
+
+      const actions = el('div', 'panel-actions');
+      const editBtn = el('button', 'btn', 'Edit');
+      editBtn.type = 'button';
+      editBtn.addEventListener('click', () => loadIntoManagerEditor(s));
+      const upBtn = el('button', 'btn', '↑');
+      upBtn.type = 'button';
+      upBtn.title = 'Move earlier';
+      upBtn.disabled = idx === 0;
+      upBtn.addEventListener('click', () => void moveScriptOrder(s.id, -1));
+      const downBtn = el('button', 'btn', '↓');
+      downBtn.type = 'button';
+      downBtn.title = 'Move later';
+      downBtn.disabled = idx === scripts.length - 1;
+      downBtn.addEventListener('click', () => void moveScriptOrder(s.id, 1));
+      const delBtn = el('button', 'btn', 'Delete');
+      delBtn.type = 'button';
+      delBtn.addEventListener('click', () => {
+        if (!confirm(`Delete local script "${s.meta.name}"?`)) return;
+        void deleteLocalScript(s.id).then(async () => {
+          if (editingScriptId === s.id) loadIntoManagerEditor(null);
+          await refresh();
+          if (scriptsMgrDlg.open) await renderScriptsManager();
+        });
+      });
+      actions.append(editBtn, upBtn, downBtn, delBtn);
+      card.append(actions);
+      list.append(card);
+    });
+  }
+
+  const starters = $('mgr-starters');
+  starters.replaceChildren();
+  const installedIds = new Set(scripts.map((s) => s.id));
+  for (const tpl of STARTER_SCRIPTS) {
+    const meta = parseScriptMetadata(tpl.source);
+    const card = el('div', 'script-card');
+    const row = el('div');
+    row.append(el('strong', undefined, meta.name));
+    if (installedIds.has(tpl.id)) row.append(el('span', 'm2-badge', 'installed'));
+    card.append(row);
+    if (meta.description) card.append(el('div', 'panel-hint', meta.description));
+    const btn = el('button', 'btn', installedIds.has(tpl.id) ? 'Reinstall' : '+ Install recipe');
+    btn.type = 'button';
+    btn.addEventListener('click', () => {
+      void installStarterScript(tpl.id).then(async (installed) => {
+        setStatus(`Installed starter script: ${meta.name}`);
+        await refresh();
+        if (scriptsMgrDlg.open) {
+          await renderScriptsManager();
+          if (installed) loadIntoManagerEditor(installed);
+        }
+      });
+    });
+    const btnRow = el('div', 'panel-actions');
+    btnRow.append(btn);
+    card.append(btnRow);
+    starters.append(card);
+  }
+}
+
+async function openScriptsManager(editScript?: LocalDisplayScript | null): Promise<void> {
+  await renderScriptsManager();
+  if (!scriptsMgrDlg.open) scriptsMgrDlg.showModal();
+  if (editScript !== undefined) {
+    loadIntoManagerEditor(editScript);
+  } else {
+    const scripts = await listLocalScripts();
+    loadIntoManagerEditor(scripts[0] ?? null);
+  }
+}
+
+async function renderScriptsPanel(): Promise<void> {
+  const list = $('scripts-list');
+  list.replaceChildren();
+  const toggleBtn = $('scripts-toggle-all');
+  toggleBtn.textContent = userScriptsEnabled ? 'Disable all' : 'Enable all';
+  toggleBtn.setAttribute('aria-pressed', String(!userScriptsEnabled));
+
+  const scripts = await listLocalScripts();
+  $('scripts-count').textContent = String(scripts.filter((s) => s.enabled).length);
+
+  if (scripts.length === 0) {
+    list.append(el('p', 'panel-hint', 'No local scripts installed. Open Manage scripts… or install a starter below.'));
+  } else {
+    const timingById = new Map(lastScriptOutcome.timings.map((t) => [t.id, t.ms]));
+    const errById = new Map(lastScriptOutcome.errors.map((e) => [e.id, e.message]));
+    for (const s of scripts) {
+      const card = el('div', 'script-card');
+      const head = el('div');
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = s.enabled;
+      chk.addEventListener('change', () => {
+        void (async () => {
+          if (chk.checked && isLiveDomScript(s.meta) && !s.trustedLiveDom) {
+            const ok = confirm(
+              `Script "${s.meta.name}" requests @grant M2.domLive (live DOM access inside Page). Only enable scripts you trust. Approve?`,
+            );
+            if (!ok) {
+              chk.checked = false;
+              return;
+            }
+            s.trustedLiveDom = true;
+          }
+          s.enabled = chk.checked;
+          await saveLocalScript(s);
+          void refresh();
+        })();
+      });
+      head.append(chk, ' ', el('strong', undefined, s.meta.name));
+      head.append(el('span', 'm2-badge', isLiveDomScript(s.meta) ? 'domLive' : 'sandbox'));
+      const ms = timingById.get(s.id);
+      if (ms !== undefined) head.append(el('span', 'm2-badge', `${ms}ms`));
+      card.append(head);
+      if (s.meta.description) card.append(el('div', 'panel-hint', s.meta.description));
+      const err = errById.get(s.id);
+      if (err) card.append(el('div', 'panel-hint', `Error: ${err}`));
+
+      const actions = el('div', 'panel-actions');
+      const editBtn = el('button', 'btn', 'Edit');
+      editBtn.type = 'button';
+      editBtn.addEventListener('click', () => {
+        void openScriptsManager(s);
+      });
+      const delBtn = el('button', 'btn', 'Delete');
+      delBtn.type = 'button';
+      delBtn.addEventListener('click', () => {
+        void deleteLocalScript(s.id).then(() => refresh());
+      });
+      actions.append(editBtn, delBtn);
+      card.append(actions);
+      list.append(card);
+    }
+  }
+
+  const startersEl = $('scripts-starters');
+  startersEl.replaceChildren();
+  for (const tpl of STARTER_SCRIPTS) {
+    const meta = parseScriptMetadata(tpl.source);
+    const b = el('button', 'btn', `+ ${meta.name}`);
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      void installStarterScript(tpl.id).then(() => {
+        setStatus(`Installed starter script: ${meta.name}`);
+        void refresh();
+      });
+    });
+    startersEl.append(b);
+  }
+}
+
+$('scripts-manage').addEventListener('click', () => void openScriptsManager());
+$('scripts-toggle-all').addEventListener('click', toggleUserScripts);
+$('scripts-new').addEventListener('click', () => void openScriptsManager(null));
+$('mgr-toggle-all').addEventListener('click', toggleUserScripts);
+$('mgr-new').addEventListener('click', () => loadIntoManagerEditor(null));
+$('mgr-close').addEventListener('click', () => scriptsMgrDlg.close());
+$('mgr-editor-cancel').addEventListener('click', () => {
+  void listLocalScripts().then((scripts) => {
+    const cur = editingScriptId ? scripts.find((s) => s.id === editingScriptId) ?? null : null;
+    loadIntoManagerEditor(cur);
+  });
+});
+$('mgr-editor-save').addEventListener('click', () => {
+  const src = scriptCodeEditor?.getValue() ?? '';
+  if (!src.trim()) return;
+  void (async () => {
+    const existing = await listLocalScripts();
+    const prev = editingScriptId ? existing.find((x) => x.id === editingScriptId) : undefined;
+    const script: LocalDisplayScript = prev
+      ? { ...prev, source: src }
+      : {
+          id: `us-${Math.random().toString(36).slice(2, 10)}`,
+          source: src,
+          meta: parseScriptMetadata(src),
+          enabled: true,
+          order: existing.length,
+          trustedLiveDom: false,
+          updatedAt: new Date().toISOString(),
+        };
+    await saveLocalScript(script);
+    editingScriptId = script.id;
+    setStatus(`Saved script "${script.meta.name}"`);
+    await refresh();
+    await renderScriptsManager();
+  })();
+});
+const scriptFileInput = $<HTMLInputElement>('script-file-input');
+$('mgr-import').addEventListener('click', () => {
+  scriptFileInput.value = '';
+  scriptFileInput.click();
+});
+scriptFileInput.addEventListener('change', () => {
+  const f = scriptFileInput.files?.[0];
+  if (!f) return;
+  void f
+    .text()
+    .then((t) => importScriptSource(t))
+    .then(async (list) => {
+      setStatus(`Imported ${list.length} script(s) (disabled by default — review and enable in Display Scripts)`);
+      await refresh();
+      if (scriptsMgrDlg.open) await renderScriptsManager();
+      else await openScriptsManager(list[0] ?? null);
+    })
+    .catch((e: unknown) => {
+      setStatus(`Script import failed: ${e instanceof Error ? e.message : String(e)}`, true);
+    });
+});
+$('mgr-export').addEventListener('click', () => {
+  void exportScriptsBundleJson().then((json) => {
+    downloadBytes(new TextEncoder().encode(json), 'markdown2-scripts.json');
+    setStatus('Exported local scripts bundle');
+  });
 });
 
 $('open').addEventListener('click', openDoc);
 $('save-doc').addEventListener('click', () => void saveDoc());
-$('policy').addEventListener('click', editPolicy);
-$('forget').addEventListener('click', () => {
-  grants = new GrantSet();
-  embeds = new GrantSet();
-  setStatus('Keys forgotten');
-  void refresh();
-});
-// One command to reach an unstyled view (style.md §6.2).
-$('unstyled').addEventListener('click', toggleUnstyled);
 $('user-styles').addEventListener('click', editUserStyles);
 $('inspector-toggle').addEventListener('click', () => {
   setInspector(document.body.dataset.inspector !== 'open');
 });
-themeBtn.addEventListener('click', () => {
-  if (themeMenu.hidden) openThemeMenu();
-  else closeThemeMenu();
-});
-themeMenu.addEventListener('keydown', (e) => {
-  const items = [...themeMenu.querySelectorAll<HTMLButtonElement>('.menu-item')];
-  if (items.length === 0) return;
-  const at = items.findIndex((b) => b === document.activeElement);
-  let next: number;
-  if (e.key === 'ArrowDown') next = (at + 1) % items.length;
-  else if (e.key === 'ArrowUp') next = at <= 0 ? items.length - 1 : at - 1;
-  else if (e.key === 'Home') next = 0;
-  else if (e.key === 'End') next = items.length - 1;
-  else if (e.key === 'Escape') {
+
+function wireMenuKeyboard(menu: HTMLElement, closeFn: (focusButton?: boolean) => void): void {
+  menu.addEventListener('keydown', (e) => {
+    const items = [...menu.querySelectorAll<HTMLButtonElement>('.menu-item')];
+    if (items.length === 0) return;
+    const at = items.findIndex((b) => b === document.activeElement);
+    let next: number;
+    if (e.key === 'ArrowDown') next = (at + 1) % items.length;
+    else if (e.key === 'ArrowUp') next = at <= 0 ? items.length - 1 : at - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = items.length - 1;
+    else if (e.key === 'Escape') {
+      e.preventDefault();
+      closeFn(true);
+      return;
+    } else if (e.key === 'Tab') {
+      closeFn();
+      return;
+    } else return;
     e.preventDefault();
-    closeThemeMenu(true);
-    return;
-  } else if (e.key === 'Tab') {
-    closeThemeMenu();
-    return;
-  } else return;
-  e.preventDefault();
-  items[next]?.focus();
+    items[next]?.focus();
+  });
+}
+
+settingsBtn.addEventListener('click', () => {
+  if (settingsMenu.hidden) openSettingsMenu();
+  else closeSettingsMenu();
 });
-helpBtn.addEventListener('click', () => {
-  if (helpMenu.hidden) {
-    closeThemeMenu();
-    openHelpMenu();
-  } else closeHelpMenu();
+wireMenuKeyboard(settingsMenu, closeSettingsMenu);
+
+aboutBtn.addEventListener('click', () => {
+  if (aboutMenu.hidden) openAboutMenu();
+  else closeAboutMenu();
 });
-helpMenu.addEventListener('keydown', (e) => {
-  const items = [...helpMenu.querySelectorAll<HTMLButtonElement>('.menu-item')];
-  if (items.length === 0) return;
-  const at = items.findIndex((b) => b === document.activeElement);
-  let next: number;
-  if (e.key === 'ArrowDown') next = (at + 1) % items.length;
-  else if (e.key === 'ArrowUp') next = at <= 0 ? items.length - 1 : at - 1;
-  else if (e.key === 'Home') next = 0;
-  else if (e.key === 'End') next = items.length - 1;
-  else if (e.key === 'Escape') {
-    e.preventDefault();
-    closeHelpMenu(true);
-    return;
-  } else if (e.key === 'Tab') {
-    closeHelpMenu();
-    return;
-  } else return;
-  e.preventDefault();
-  items[next]?.focus();
-});
+wireMenuKeyboard(aboutMenu, closeAboutMenu);
+
 document.addEventListener('pointerdown', (e) => {
   const t = e.target;
   if (!(t instanceof Node)) return;
-  if (!helpMenu.hidden && !helpMenu.contains(t) && !helpBtn.contains(t)) closeHelpMenu();
-  if (!themeMenu.hidden && !themeMenu.contains(t) && !themeBtn.contains(t)) closeThemeMenu();
+  if (!aboutMenu.hidden && !aboutMenu.contains(t) && !aboutBtn.contains(t)) closeAboutMenu();
+  if (!settingsMenu.hidden && !settingsMenu.contains(t) && !settingsBtn.contains(t)) closeSettingsMenu();
 });
 diagSummary.addEventListener('click', () => {
   openInspectorAt('diag');
@@ -1537,12 +2240,12 @@ const isTyping = (t: EventTarget | null): boolean =>
 
 document.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
-  if (e.key === 'Escape' && !themeMenu.hidden) {
-    closeThemeMenu(true);
+  if (e.key === 'Escape' && !settingsMenu.hidden) {
+    closeSettingsMenu(true);
     return;
   }
-  if (e.key === 'Escape' && !helpMenu.hidden) {
-    closeHelpMenu(true);
+  if (e.key === 'Escape' && !aboutMenu.hidden) {
+    closeAboutMenu(true);
     return;
   }
   const mod = e.ctrlKey || e.metaKey;
@@ -1550,6 +2253,11 @@ document.addEventListener('keydown', (e) => {
   if (mod && e.shiftKey && !e.altKey && key === 'u') {
     e.preventDefault();
     toggleUnstyled();
+    return;
+  }
+  if (mod && e.shiftKey && !e.altKey && key === 'y') {
+    e.preventDefault();
+    toggleUserScripts();
     return;
   }
   if (mod && !e.shiftKey && !e.altKey) {
@@ -1621,7 +2329,25 @@ document.addEventListener('drop', (e) => {
   dropEl.hidden = true;
   if (fromApp) return;
   const f = e.dataTransfer?.files[0];
-  if (f) void fromFile(f).then((d) => load(d));
+  if (f) {
+    if (f.name.endsWith('.m2review.json')) {
+      void importReviewFile(f).catch((err: unknown) => {
+        setStatus(`Review import failed: ${err instanceof Error ? err.message : String(err)}`, true);
+      });
+    } else if (f.name.endsWith('.m2script.js') || f.name.endsWith('.user.js')) {
+      void f
+        .text()
+        .then((t) => importScriptSource(t))
+        .then((list) => {
+          setStatus(`Imported ${list.length} script(s) (disabled by default — enable in Scripts tab)`);
+          selectTab('scripts');
+          setInspector(true);
+          void refresh();
+        });
+    } else {
+      void fromFile(f).then((d) => load(d));
+    }
+  }
 });
 
 let launched = false;

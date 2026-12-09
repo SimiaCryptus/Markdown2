@@ -10,7 +10,9 @@ export type ErrorCode =
   | 'limit-exceeded'
   | 'decode-error'
   | 'invalid-utf-8'
-  | 'key-rejected';
+  | 'key-rejected'
+  | 'include-cycle'
+  | 'fragment-not-found';
 
 export type DiagnosticCode =
   | ErrorCode

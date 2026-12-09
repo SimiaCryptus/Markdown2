@@ -1,107 +1,65 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-default-theme="system">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Episode 1 — Workspace &amp; Opaque Resources</title>
-    <meta name="demo-duration" content="66.6s" />
-    <meta name="demo-tts-provider" content="elevenlabs" />
-    <meta name="demo-cue-count" content="7" />
-    <link rel="stylesheet" href="../../themes.css" />
-    <link rel="stylesheet" href="../../demo.css" />
-    <script src="../../theme.js"></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="site-header-inner">
-        <div class="site-header-top">
-          <nav class="breadcrumbs">
-            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
-          </nav>
-          <label class="theme-picker"
-            >Theme
-            <select id="demo-theme-select" aria-label="Color theme"></select
-          ></label>
-        </div>
-        <h1>Episode 1 — Workspace &amp; Opaque Resources</h1>
-        <ul class="meta-list">
-          <li><strong>Generated:</strong> 2026-12-03T00:18:10.484Z</li>
-          <li><strong>Tests:</strong> 1/1 passed</li>
-          <li><strong>Screenshots:</strong> 5</li>
-          <li>
-            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (66.6s, 7 cues via
-            <code>elevenlabs</code>)
-          </li>
-          <li>
-            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
-          </li>
-        </ul>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Episode 1 — Workspace &amp; Opaque Resources</title>
+  <meta name="demo-duration" content="66.2s" />
+  <meta name="demo-tts-provider" content="elevenlabs" />
+  <meta name="demo-cue-count" content="7" />
+  <link rel="stylesheet" href="../../themes.css" />
+  <link rel="stylesheet" href="../../demo.css" />
+  <script src="../../theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-header-top">
+        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
+        <label class="theme-picker">Theme <select id="demo-theme-select" aria-label="Color theme"></select></label>
       </div>
-    </header>
-    <main>
-      <section class="video-section">
-        <h2>Narrated Video</h2>
-        <video class="video-player" controls preload="metadata" src="video.mp4">
-          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-        </video>
-        <p class="video-links">
-          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
-          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
-        </p>
-      </section>
-      <section class="report-section">
-        <h2>
-          1. Episode 1: Workspace overview, diagnostics, and opaque resources
-          <span class="status-badge passed">PASS (66.3s)</span>
-        </h2>
+      <h1>Episode 1 — Workspace &amp; Opaque Resources</h1>
+      <ul class="meta-list">
+        <li><strong>Generated:</strong> 2026-12-09T19:31:12.915Z</li>
+        <li><strong>Tests:</strong> 1/1 passed</li>
+        <li><strong>Screenshots:</strong> 5</li>
+        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (66.2s, 7 cues via <code>elevenlabs</code>)</li>
+        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <section class="video-section">
+      <h2>Narrated Video</h2>
+      <video class="video-player" controls preload="metadata" src="video.mp4">
+        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+      </video>
+      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
+    </section>
+    <section class="report-section">
+      <h2>1. Episode 1: Workspace overview, diagnostics, and opaque resources <span class="status-badge passed">PASS (65.9s)</span></h2>
         <figure class="screenshot-card">
-          <figcaption>
-            Initial Markdown2 workspace in Split view with sample opaque resources.
-          </figcaption>
-          <img
-            src="screenshots/01-01-split-workspace.png"
-            alt="Initial Markdown2 workspace in Split view with sample opaque resources."
-            loading="lazy"
-          />
+          <figcaption>Initial Markdown2 workspace in Split view with sample opaque resources.</figcaption>
+          <img src="screenshots/01-01-split-workspace.png" alt="Initial Markdown2 workspace in Split view with sample opaque resources." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>
-            Diagnostics tab showing the near-miss hint for image/jpg -&gt; image/jpeg.
-          </figcaption>
-          <img
-            src="screenshots/02-02-diagnostics-hint.png"
-            alt="Diagnostics tab showing the near-miss hint for image/jpg -&gt; image/jpeg."
-            loading="lazy"
-          />
+          <figcaption>Diagnostics tab showing the near-miss hint for image/jpg -&gt; image/jpeg.</figcaption>
+          <img src="screenshots/02-02-diagnostics-hint.png" alt="Diagnostics tab showing the near-miss hint for image/jpg -&gt; image/jpeg." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Resources tab listing each embedded resource and its state.</figcaption>
-          <img
-            src="screenshots/03-03-resources-inspector.png"
-            alt="Resources tab listing each embedded resource and its state."
-            loading="lazy"
-          />
+          <img src="screenshots/03-03-resources-inspector.png" alt="Resources tab listing each embedded resource and its state." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>
-            Interactive Welcome tour document opened from the built-in Help menu.
-          </figcaption>
-          <img
-            src="screenshots/04-04-welcome-tour.png"
-            alt="Interactive Welcome tour document opened from the built-in Help menu."
-            loading="lazy"
-          />
+          <figcaption>Interactive Welcome tour document opened from the built-in About menu.</figcaption>
+          <img src="screenshots/04-04-welcome-tour.png" alt="Interactive Welcome tour document opened from the built-in About menu." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Reader color theme switched from the toolbar theme menu.</figcaption>
-          <img
-            src="screenshots/05-05-theme-switched.png"
-            alt="Reader color theme switched from the toolbar theme menu."
-            loading="lazy"
-          />
+          <figcaption>Reader color theme switched from Settings → Appearance &amp; Styles.</figcaption>
+          <img src="screenshots/05-05-theme-switched.png" alt="Reader color theme switched from Settings → Appearance &amp; Styles." loading="lazy" />
         </figure>
-      </section>
-    </main>
-    <footer class="site-footer">Generated by <code>Markdown2</code> Playwright demo suite.</footer>
-  </body>
+    </section>
+  </main>
+  <footer class="site-footer">Generated by <code>Markdown2</code> Playwright demo suite.</footer>
+</body>
 </html>

@@ -4,8 +4,8 @@ import type { DocNode, ResourceNode } from './types.js';
 export const BASELINE_RELS = ['inline', 'metadata', 'attachment', 'alternate', 'describedby'] as const;
 export type BaselineRel = (typeof BASELINE_RELS)[number];
 
-/** Baseline tokens plus `stylesheet`, defined by Markdown2 Style Sheets (style.md §2). */
-export const KNOWN_RELS = [...BASELINE_RELS, 'stylesheet'] as const;
+/** Baseline tokens plus `stylesheet`, `codec`, and `review`. */
+export const KNOWN_RELS = [...BASELINE_RELS, 'stylesheet', 'codec', 'review'] as const;
 export type KnownRel = (typeof KNOWN_RELS)[number];
 
 /**
@@ -58,7 +58,7 @@ export function analyseRels(children: readonly DocNode[]): RelAnalysis {
       continue;
     }
     const rel = effectiveRel(c.rel);
-    if (rel === 'stylesheet') continue;
+    if (rel === 'stylesheet' || rel === 'codec' || rel === 'review') continue;
     if (rel === 'alternate' || rel === 'describedby') {
       if (previous) associations.push({ kind: rel, nodeId: c.id, targetId: previous.id });
       else orphans.push(c.id);

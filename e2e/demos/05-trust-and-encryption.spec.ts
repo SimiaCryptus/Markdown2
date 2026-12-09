@@ -22,7 +22,7 @@ const NARRATION = {
   remote:
     "Meanwhile, the linked icon still requires its own separate approval — unlocking one resource never grants permission to another.",
   forget:
-    "Click Forget keys in the toolbar to purge every key and grant from memory immediately. The confidential section seals right back into a locked card.",
+    "Open Settings and click Forget keys to purge every key and grant from memory immediately. The confidential section seals right back into a locked card.",
 } as const;
 
 let ep: EpisodeContext | undefined;
@@ -154,7 +154,14 @@ test("Episode 5: Age encryption, per-resource consent, and Forget keys", async (
 
   await narrator.speakDuring(page, NARRATION.forget, async () => {
     await vaultCard.scrollIntoViewIfNeeded();
-    await demoClick(page, page.locator("#forget"), paced, 450);
+    await demoClick(page, page.locator("#settings-btn"), paced, 400);
+    await expect(page.locator("#settings-menu")).toBeVisible();
+    await demoClick(
+      page,
+      page.locator("#settings-menu").getByRole("menuitem", { name: /Forget keys/i }),
+      paced,
+      450,
+    );
     await expect(vaultCard).not.toContainText("Draft 0.3 Freeze");
     await expect(
       page

@@ -1,1 +1,0 @@
-Permissions and security are important but the handling here is a huge pain point and integration challenege. Consuming pages and any integrating consumer should be able to whitelist the permissions upfront, and when things do not load, it should contain console logging sufficient to guide a human or agent towards fixing it.

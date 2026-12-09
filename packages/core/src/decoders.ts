@@ -19,9 +19,16 @@ export class ByteQuota {
   }
 }
 
+export interface UriResolveMeta {
+  bytes: Uint8Array;
+  finalUri?: string;
+}
+
 export interface UriPolicy {
-  allows(uri: string): boolean;
-  resolve(uri: string, signal?: AbortSignal): Promise<Uint8Array>;
+  allows(uri: string, baseUri?: string): boolean;
+  resolve(uri: string, signal?: AbortSignal, baseUri?: string): Promise<Uint8Array>;
+  /** Optional richer resolver returning final URI after redirects/relative resolution. */
+  resolveWithUri?(uri: string, signal?: AbortSignal, baseUri?: string): Promise<UriResolveMeta>;
 }
 
 export interface DecodeContext {
@@ -29,6 +36,12 @@ export interface DecodeContext {
   signal?: AbortSignal;
   grant?: unknown;
   uriPolicy?: UriPolicy;
+  /** Base URI of the enclosing document for resolving relative `uri` payloads. */
+  baseUri?: string;
+  /** Mutable out-slot populated by `uriDecoder` with the resolved canonical URI. */
+  resolvedUri?: { value?: string };
+  /** Optional resolver for embedded `rel="codec"` resources (used by `ecdc`). */
+  resolveCodec?: (ref: string) => Promise<Uint8Array | undefined>;
 }
 
 export type Capability = 'key' | 'network';
@@ -147,14 +160,30 @@ export const uriDecoder: Decoder = {
   position: 'first',
   capability: 'network',
   async decode(input, ctx) {
-    const uri = new TextDecoder().decode(input).trim();
+    const raw = new TextDecoder().decode(input).trim();
+    const hashIdx = raw.indexOf('#');
+    const uri = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;
     const policy = ctx.uriPolicy;
     // Either a per-node grant (§5.5) or the reader policy authorises resolution.
     // Resolution itself always goes through the policy, which keeps its own checks.
-    if (policy === undefined || (ctx.grant === undefined && !policy.allows(uri))) {
+    if (policy === undefined || (ctx.grant === undefined && !policy.allows(uri, ctx.baseUri))) {
       throw new DecodeError('uri not permitted');
     }
-    const bytes = await policy.resolve(uri, ctx.signal);
+    let bytes: Uint8Array;
+    let finalUri: string | undefined;
+    if (policy.resolveWithUri) {
+      const res = await policy.resolveWithUri(uri, ctx.signal, ctx.baseUri);
+      bytes = res.bytes;
+      finalUri = res.finalUri;
+    } else {
+      bytes = await policy.resolve(uri, ctx.signal, ctx.baseUri);
+      try {
+        finalUri = ctx.baseUri !== undefined ? new URL(uri, ctx.baseUri).href : new URL(uri).href;
+      } catch {
+        finalUri = uri;
+      }
+    }
+    if (ctx.resolvedUri && finalUri !== undefined) ctx.resolvedUri.value = finalUri;
     ctx.quota.charge(bytes.length);
     return bytes; // bytes only: the declared type stays authoritative
   },

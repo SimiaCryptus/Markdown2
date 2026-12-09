@@ -48,9 +48,10 @@ export const ageDecoder: Decoder = {
   },
 };
 
-export function createRegistry(): DecoderRegistry {
+export function createRegistry(extraDecoders: readonly Decoder[] = []): DecoderRegistry {
   const r = new DecoderRegistry();
   r.register(ageDecoder);
+  for (const d of extraDecoders) r.register(d);
   return r;
 }
 
@@ -69,6 +70,8 @@ export interface BrowserUriPolicyOptions {
   fetch?: FetchLike;
   /** Response body cap, enforced while streaming. Default 16 MiB. */
   maxBytes?: number;
+  /** Optional in-memory session cache keyed by resolved URL href. */
+  cache?: Map<string, { bytes: Uint8Array; finalUri: string }>;
 }
 
 export interface UriDiagnosis {
@@ -137,61 +140,93 @@ export function resolveRemoteUri(uri: string, base: URL | null, policy?: Permiss
 export function createBrowserUriPolicy(opts: BrowserUriPolicyOptions): UriPolicy {
   const doFetch: FetchLike = opts.fetch ?? ((url, init) => fetch(url, init));
   const maxBytes = opts.maxBytes ?? 16 * 1024 * 1024;
-  const target = (uri: string): UriDiagnosis => diagnoseRemoteUri(uri, opts.base?.() ?? null, opts.policy?.());
+  const resolveBase = (baseUri?: string): URL | null => {
+    if (baseUri !== undefined && baseUri !== '') {
+      try {
+        return new URL(baseUri);
+      } catch {
+        // fall through to document base
+      }
+    }
+    return opts.base?.() ?? null;
+  };
+  const target = (uri: string, baseUri?: string): UriDiagnosis =>
+    diagnoseRemoteUri(uri, resolveBase(baseUri), opts.policy?.());
+
+  const fetchWithUri = async (
+    uri: string,
+    signal?: AbortSignal,
+    baseUri?: string,
+  ): Promise<{ bytes: Uint8Array; finalUri: string }> => {
+    const diag = target(uri, baseUri);
+    const u = diag.url;
+    if (u === null) {
+      throw new DecodeError(diag.reason ?? 'only https: URIs, or references relative to this document, can be fetched');
+    }
+    const cached = opts.cache?.get(u.href);
+    if (cached !== undefined) return cached;
+    let res: Response;
+    try {
+      res = await doFetch(u, {
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        cache: 'no-store',
+        redirect: 'follow',
+        ...(signal ? { signal } : {}),
+      });
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      throw new DecodeError(
+        `Network error fetching "${u.href}": ${msg}. Check CORS (Access-Control-Allow-Origin) on "${u.origin}" and Content-Security-Policy (connect-src).`,
+      );
+    }
+    if (!res.ok) {
+      throw new DecodeError(`HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ''} fetching "${u.href}"`);
+    }
+    const finalUri = typeof res.url === 'string' && res.url !== '' ? res.url : u.href;
+    if (res.body === null) {
+      const entry = { bytes: new Uint8Array(0), finalUri };
+      opts.cache?.set(u.href, entry);
+      return entry;
+    }
+    const reader = res.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.length;
+        if (total > maxBytes) throw new LimitExceeded(`response from "${u.href}" exceeds ${maxBytes} bytes`);
+        chunks.push(value);
+      }
+    } catch (e) {
+      await reader.cancel().catch(() => undefined);
+      throw e;
+    }
+    const out = new Uint8Array(total);
+    let o = 0;
+    for (const c of chunks) {
+      out.set(c, o);
+      o += c.length;
+    }
+    const entry = { bytes: out, finalUri };
+    opts.cache?.set(u.href, entry);
+    return entry;
+  };
+
   return {
-    allows(uri) {
-      const { url } = target(uri);
+    allows(uri, baseUri) {
+      const { url } = target(uri, baseUri);
       if (url === null) return false;
       if (opts.policy?.().allowsFetch(url) === true) return true;
       return opts.origins?.().has(url.origin) === true;
     },
-    async resolve(uri, signal) {
-      const diag = target(uri);
-      const u = diag.url;
-      if (u === null) {
-        throw new DecodeError(diag.reason ?? 'only https: URIs, or references relative to this document, can be fetched');
-      }
-      let res: Response;
-      try {
-        res = await doFetch(u, {
-          credentials: 'omit',
-          referrerPolicy: 'no-referrer',
-          cache: 'no-store',
-          redirect: 'follow',
-          ...(signal ? { signal } : {}),
-        });
-      } catch (e) {
-        const msg = e instanceof Error ? e.message : String(e);
-        throw new DecodeError(
-          `Network error fetching "${u.href}": ${msg}. Check CORS (Access-Control-Allow-Origin) on "${u.origin}" and Content-Security-Policy (connect-src).`,
-        );
-      }
-      if (!res.ok) {
-        throw new DecodeError(`HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ''} fetching "${u.href}"`);
-      }
-      if (res.body === null) return new Uint8Array(0);
-      const reader = res.body.getReader();
-      const chunks: Uint8Array[] = [];
-      let total = 0;
-      try {
-        for (; ;) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          total += value.length;
-          if (total > maxBytes) throw new LimitExceeded(`response from "${u.href}" exceeds ${maxBytes} bytes`);
-          chunks.push(value);
-        }
-      } catch (e) {
-        await reader.cancel().catch(() => undefined);
-        throw e;
-      }
-      const out = new Uint8Array(total);
-      let o = 0;
-      for (const c of chunks) {
-        out.set(c, o);
-        o += c.length;
-      }
-      return out;
+    async resolve(uri, signal, baseUri) {
+      return (await fetchWithUri(uri, signal, baseUri)).bytes;
+    },
+    resolveWithUri(uri, signal, baseUri) {
+      return fetchWithUri(uri, signal, baseUri);
     },
   };
 }
