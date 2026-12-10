@@ -1,0 +1,73 @@
+{
+  "projectName": "Markdown2",
+  "tagline": "Markdown evolved: CommonMark plus opaque, typed resources that declare their encoding and nest cleanly.",
+  "repoUrl": "md2.cognotik.com",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#14121a",
+    "surface": "#1c1926",
+    "brand": "#e5b75e",
+    "accent": "#2dd4bf",
+    "text": "#ebe4d8",
+    "textMuted": "#a89f91"
+  },
+  "intro": {
+    "durationSec": 3.5,
+    "eyebrow": "Cognotik Tools",
+    "title": "Markdown2",
+    "subtitle": "CommonMark plus opaque, typed, nestable resources.",
+    "badges": ["Working Draft 0.2", "Offline PWA", "Zero Install"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Try Markdown2",
+    "subtitle": "Offline-capable reader, editor, and TypeScript reference runtime — free in your browser.",
+    "url": "md2.cognotik.com",
+    "cta": "Open Markdown2"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 11,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-overview",
+      "label": "Workspace & Opaque Resources",
+      "maxDurationSec": 9.5
+    },
+    {
+      "slug": "02-tables-and-data",
+      "label": "Interactive Data Tables & Linked CSV",
+      "maxDurationSec": 8.3
+    },
+    {
+      "slug": "03-diagrams-and-charts",
+      "label": "Diagrams, Math & Interactive Charts",
+      "maxDurationSec": 10.8
+    },
+    {
+      "slug": "04-document-styles",
+      "label": "Document Styles, Tabs & Reader Control",
+      "maxDurationSec": 10.2
+    },
+    {
+      "slug": "05-trust-and-encryption",
+      "label": "Trust Boundaries & Encrypted Sections",
+      "maxDurationSec": 10.9
+    },
+    {
+      "slug": "06-reviews-and-scripts",
+      "label": "Document Reviews & Local Display Scripts",
+      "maxDurationSec": 10.8
+    }
+  ]
+}

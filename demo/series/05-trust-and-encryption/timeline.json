@@ -3,40 +3,84 @@
   "slug": "05-trust-and-encryption",
   "title": "Episode 5 — Trust Boundaries & Encrypted Sections",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T09:08:41.030Z",
-  "clockOriginEpochMs": 1796893715634,
+  "generatedAt": "2026-12-10T11:44:52.751Z",
+  "clockOriginEpochMs": 1796903022368,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 5396
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 64880,
+    "rawVideoDurationMs": 64360
   },
   "segments": {
-    "introSplash": null,
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2490,
+      "durationMs": 2488,
+      "label": "Trust Boundaries & Encryption"
+    },
     "gameplay": {
-      "startMs": 0,
-      "endMs": 5396,
-      "durationMs": 5396,
+      "startMs": 2490,
+      "endMs": 60562,
+      "durationMs": 58072,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 60562,
+      "endMs": 64429,
+      "durationMs": 3867,
+      "label": "Explore Markdown2 · Reference Reader"
+    },
     "sections": [
       {
         "title": "Episode 5: Age encryption, per-resource consent, and Forget keys",
         "status": "passed",
         "startMs": 0,
-        "endMs": 5377,
-        "durationMs": 5410
+        "endMs": 64430,
+        "durationMs": 64496
       }
     ]
   },
   "events": [
     {
+      "kind": "splash_intro",
+      "label": "Trust Boundaries & Encryption",
+      "startMs": 2,
+      "endMs": 2490,
+      "box": {
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.8,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
+      },
+      "data": {
+        "badge": "Episode 5",
+        "title": "Trust Boundaries & Encryption",
+        "subtitle": "In-file age encryption, per-resource remote consent, fail-closed errors, and one-click key clearing.",
+        "commands": [
+          "encoding=\"base64 age\"",
+          "Unlock…",
+          "Forget keys",
+          "Fail Closed"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2488
+    },
+    {
       "kind": "click",
       "label": "Read",
-      "startMs": 561,
-      "endMs": 681,
+      "startMs": 3143,
+      "endMs": 3265,
       "point": {
         "x": 1090.3,
         "y": 27.2,
@@ -61,14 +105,14 @@
       "data": {
         "button": "left"
       },
-      "id": 1,
-      "durationMs": 120
+      "id": 2,
+      "durationMs": 122
     },
     {
       "kind": "click",
       "label": "tab-res",
-      "startMs": 681,
-      "endMs": 768,
+      "startMs": 3265,
+      "endMs": 3378,
       "point": {
         "x": 1239.2,
         "y": 78.2,
@@ -95,28 +139,70 @@
       "data": {
         "button": "left"
       },
-      "id": 2,
-      "durationMs": 87
+      "id": 3,
+      "durationMs": 113
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3378,
+      "endMs": 13778,
+      "durationMs": 10400,
+      "data": {
+        "cueIndex": 1,
+        "text": "Opening a Markdown2 document grants nothing automatically. Encrypted sections, remote links, and corrupted payloads all stay sealed and visible as labelled cards.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 4
     },
     {
       "kind": "screenshot",
       "label": "01-sealed-document",
-      "startMs": 774,
-      "endMs": 963,
+      "startMs": 14252,
+      "endMs": 14378,
       "data": {
         "slug": "01-sealed-document",
         "narrative": "Document opened with encrypted section locked, remote resource gated, and corrupted resource failed closed.",
         "imageRelPath": "screenshots/01-01-sealed-document.png",
         "index": 1
       },
-      "id": 3,
-      "durationMs": 189
+      "id": 5,
+      "durationMs": 126
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 14378,
+      "endMs": 24618,
+      "durationMs": 10240,
+      "data": {
+        "cueIndex": 2,
+        "text": "In the Resources tab, you can see the age-encrypted launch plan marked locked, the remote icon waiting for permission, and the corrupted attachment safely failed closed.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 25094,
+      "endMs": 33254,
+      "durationMs": 8160,
+      "data": {
+        "cueIndex": 3,
+        "text": "Click Unlock on the encrypted card and enter the passphrase. Keys stay strictly in memory for this browser tab and never touch disk.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
     },
     {
       "kind": "click",
       "label": "Unlock Confidential Q4 Launch Plan",
-      "startMs": 971,
-      "endMs": 1057,
+      "startMs": 25758,
+      "endMs": 26296,
       "point": {
         "x": 1134.7,
         "y": 347.2,
@@ -140,31 +226,63 @@
         "text": "Unlock…"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 25094
       },
-      "id": 4,
-      "durationMs": 86
+      "id": 8,
+      "durationMs": 538
+    },
+    {
+      "kind": "click",
+      "label": "click",
+      "startMs": 27444,
+      "endMs": 27757,
+      "point": {
+        "x": 720,
+        "y": 574.5,
+        "normX": 0.5,
+        "normY": 0.5745
+      },
+      "box": {
+        "x": 500.8,
+        "y": 554.1,
+        "width": 438.4,
+        "height": 40.8,
+        "normX": 0.3478,
+        "normY": 0.5541,
+        "normWidth": 0.3044,
+        "normHeight": 0.0408
+      },
+      "target": {
+        "tag": "input"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26325
+      },
+      "id": 9,
+      "durationMs": 313
     },
     {
       "kind": "type",
       "label": "type",
-      "startMs": 1065,
-      "endMs": 1096,
+      "startMs": 27757,
+      "endMs": 28579,
       "point": {
         "x": 720,
-        "y": 581.4,
+        "y": 574.5,
         "normX": 0.5,
-        "normY": 0.5814
+        "normY": 0.5745
       },
       "box": {
-        "x": 504.1,
-        "y": 561.3,
-        "width": 431.8,
-        "height": 40.2,
-        "normX": 0.3501,
-        "normY": 0.5613,
-        "normWidth": 0.2999,
-        "normHeight": 0.0402
+        "x": 500.8,
+        "y": 554.1,
+        "width": 438.4,
+        "height": 40.8,
+        "normX": 0.3478,
+        "normY": 0.5541,
+        "normWidth": 0.3044,
+        "normHeight": 0.0408
       },
       "target": {
         "tag": "input"
@@ -172,29 +290,29 @@
       "data": {
         "text": "demo-secret"
       },
-      "id": 5,
-      "durationMs": 31
+      "id": 10,
+      "durationMs": 822
     },
     {
       "kind": "click",
       "label": "Unlock",
-      "startMs": 1096,
-      "endMs": 1441,
+      "startMs": 29591,
+      "endMs": 30999,
       "point": {
-        "x": 903,
-        "y": 667,
-        "normX": 0.6271,
-        "normY": 0.667
+        "x": 905.1,
+        "y": 662.9,
+        "normX": 0.6285,
+        "normY": 0.6629
       },
       "box": {
-        "x": 869.3,
-        "y": 652.9,
-        "width": 67.4,
-        "height": 28.2,
-        "normX": 0.6037,
-        "normY": 0.6529,
-        "normWidth": 0.0468,
-        "normHeight": 0.0282
+        "x": 871,
+        "y": 648.6,
+        "width": 68.2,
+        "height": 28.5,
+        "normX": 0.6049,
+        "normY": 0.6486,
+        "normWidth": 0.0474,
+        "normHeight": 0.0285
       },
       "target": {
         "tag": "button",
@@ -202,30 +320,59 @@
         "text": "Unlock"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 28580
       },
-      "id": 6,
-      "durationMs": 345
+      "id": 11,
+      "durationMs": 1408
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 33715,
+      "endMs": 41235,
+      "durationMs": 7520,
+      "data": {
+        "cueIndex": 4,
+        "text": "The nested Markdown document decrypts live right inside the page, complete with its own headings and interactive milestone table.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 12
     },
     {
       "kind": "screenshot",
       "label": "02-decrypted-section",
-      "startMs": 2746,
-      "endMs": 2861,
+      "startMs": 41711,
+      "endMs": 41830,
       "data": {
         "slug": "02-decrypted-section",
         "narrative": "Nested Markdown2 document decrypted in memory, revealing its confidential milestone table.",
         "imageRelPath": "screenshots/02-02-decrypted-section.png",
         "index": 2
       },
-      "id": 7,
-      "durationMs": 115
+      "id": 13,
+      "durationMs": 119
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 41830,
+      "endMs": 49830,
+      "durationMs": 8000,
+      "data": {
+        "cueIndex": 5,
+        "text": "Meanwhile, the linked icon still requires its own separate approval — unlocking one resource never grants permission to another.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
     },
     {
       "kind": "click",
       "label": "Unlock Project icon (linked resource)",
-      "startMs": 2889,
-      "endMs": 2951,
+      "startMs": 42512,
+      "endMs": 43042,
       "point": {
         "x": 1134.7,
         "y": 462.6,
@@ -249,31 +396,32 @@
         "text": "Unlock…"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 41867
       },
-      "id": 8,
-      "durationMs": 62
+      "id": 15,
+      "durationMs": 530
     },
     {
       "kind": "click",
       "label": "Load this one",
-      "startMs": 2959,
-      "endMs": 3396,
+      "startMs": 44029,
+      "endMs": 45452,
       "point": {
-        "x": 883,
-        "y": 621.2,
-        "normX": 0.6132,
-        "normY": 0.6212
+        "x": 885.5,
+        "y": 614.9,
+        "normX": 0.6149,
+        "normY": 0.6149
       },
       "box": {
-        "x": 830.1,
-        "y": 607.1,
-        "width": 105.9,
-        "height": 28.1,
-        "normX": 0.5764,
-        "normY": 0.6071,
-        "normWidth": 0.0735,
-        "normHeight": 0.0281
+        "x": 831.7,
+        "y": 600.6,
+        "width": 107.5,
+        "height": 28.5,
+        "normX": 0.5776,
+        "normY": 0.6006,
+        "normWidth": 0.0746,
+        "normHeight": 0.0285
       },
       "target": {
         "tag": "button",
@@ -281,30 +429,45 @@
         "text": "Load this one"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 43052
       },
-      "id": 9,
-      "durationMs": 437
+      "id": 16,
+      "durationMs": 1423
     },
     {
       "kind": "screenshot",
       "label": "03-remote-approved",
-      "startMs": 4595,
-      "endMs": 4789,
+      "startMs": 50311,
+      "endMs": 50428,
       "data": {
         "slug": "03-remote-approved",
         "narrative": "Linked SVG icon loaded after explicit per-resource consent.",
         "imageRelPath": "screenshots/03-03-remote-approved.png",
         "index": 3
       },
-      "id": 10,
-      "durationMs": 194
+      "id": 17,
+      "durationMs": 117
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 50428,
+      "endMs": 59948,
+      "durationMs": 9520,
+      "data": {
+        "cueIndex": 6,
+        "text": "Open Settings and click Forget keys to purge every key and grant from memory immediately. The confidential section seals right back into a locked card.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
     },
     {
       "kind": "click",
       "label": "settings-btn",
-      "startMs": 4832,
-      "endMs": 4892,
+      "startMs": 51107,
+      "endMs": 51572,
       "point": {
         "x": 1292.1,
         "y": 27.2,
@@ -328,31 +491,32 @@
         "text": "Settings"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 50456
       },
-      "id": 11,
-      "durationMs": 60
+      "id": 19,
+      "durationMs": 465
     },
     {
       "kind": "click",
       "label": "Forget keys Clear every in-memory key and grant",
-      "startMs": 4900,
-      "endMs": 5199,
+      "startMs": 52266,
+      "endMs": 52796,
       "point": {
         "x": 1170.8,
-        "y": 311.7,
+        "y": 305.4,
         "normX": 0.813,
-        "normY": 0.3117
+        "normY": 0.3054
       },
       "box": {
-        "x": 1013.2,
-        "y": 285.4,
-        "width": 315.2,
-        "height": 52.7,
-        "normX": 0.7036,
-        "normY": 0.2854,
-        "normWidth": 0.2189,
-        "normHeight": 0.0527
+        "x": 1010.8,
+        "y": 278.6,
+        "width": 320,
+        "height": 53.5,
+        "normX": 0.7019,
+        "normY": 0.2786,
+        "normWidth": 0.2222,
+        "normHeight": 0.0535
       },
       "target": {
         "tag": "button",
@@ -361,24 +525,59 @@
         "text": "Forget keys Clear every in-memory key and grant"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 51582
       },
-      "id": 12,
-      "durationMs": 299
+      "id": 20,
+      "durationMs": 530
     },
     {
       "kind": "screenshot",
       "label": "04-keys-forgotten",
-      "startMs": 5219,
-      "endMs": 5377,
+      "startMs": 60419,
+      "endMs": 60555,
       "data": {
         "slug": "04-keys-forgotten",
         "narrative": "After clicking Forget keys, the confidential section immediately seals back into a locked card.",
         "imageRelPath": "screenshots/04-04-keys-forgotten.png",
         "index": 4
       },
-      "id": 13,
-      "durationMs": 158
+      "id": 21,
+      "durationMs": 136
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Markdown2 · Reference Reader",
+      "startMs": 60562,
+      "endMs": 64429,
+      "box": {
+        "x": 166.1,
+        "y": 239.9,
+        "width": 1107.8,
+        "height": 546.4,
+        "normX": 0.1154,
+        "normY": 0.2399,
+        "normWidth": 0.7693,
+        "normHeight": 0.5464
+      },
+      "data": {
+        "heading": "Explore Markdown2 · Reference Reader",
+        "repoUrl": "https://github.com/SimiaCryptus/Markdown2",
+        "installCmd": "cd apps/pwa && npm install && npm run dev",
+        "theme": "system",
+        "qrBox": {
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6594,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
+        }
+      },
+      "id": 22,
+      "durationMs": 3867
     }
   ]
 }

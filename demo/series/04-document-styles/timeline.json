@@ -3,40 +3,84 @@
   "slug": "04-document-styles",
   "title": "Episode 4 — Document Styles, Tabs & Reader Control",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T09:08:35.563Z",
-  "clockOriginEpochMs": 1796893712700,
+  "generatedAt": "2026-12-10T11:43:42.261Z",
+  "clockOriginEpochMs": 1796902949853,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 2863
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 66960,
+    "rawVideoDurationMs": 66440
   },
   "segments": {
-    "introSplash": null,
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2488,
+      "durationMs": 2486,
+      "label": "Document Styles & Reader Control"
+    },
     "gameplay": {
-      "startMs": 0,
-      "endMs": 2863,
-      "durationMs": 2863,
+      "startMs": 2488,
+      "endMs": 62627,
+      "durationMs": 60139,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 62627,
+      "endMs": 66486,
+      "durationMs": 3859,
+      "label": "Explore Markdown2 · Reference Reader"
+    },
     "sections": [
       {
         "title": "Episode 4: Document stylesheets, style groups, tabs, and unstyled mode",
         "status": "passed",
         "startMs": 0,
-        "endMs": 2843,
-        "durationMs": 2878
+        "endMs": 66488,
+        "durationMs": 66556
       }
     ]
   },
   "events": [
     {
+      "kind": "splash_intro",
+      "label": "Document Styles & Reader Control",
+      "startMs": 2,
+      "endMs": 2488,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Document Styles & Reader Control",
+        "subtitle": "Scoped CSS choices, summary switches, accessible tabs, and one-click Unstyled mode.",
+        "commands": [
+          "rel=\"stylesheet\"",
+          "md2-group",
+          "md2-tabs",
+          "Unstyled"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2486
+    },
+    {
       "kind": "click",
       "label": "Read",
-      "startMs": 559,
-      "endMs": 695,
+      "startMs": 3179,
+      "endMs": 3312,
       "point": {
         "x": 1090.3,
         "y": 27.2,
@@ -61,14 +105,14 @@
       "data": {
         "button": "left"
       },
-      "id": 1,
-      "durationMs": 136
+      "id": 2,
+      "durationMs": 133
     },
     {
       "kind": "click",
       "label": "tab-style",
-      "startMs": 695,
-      "endMs": 796,
+      "startMs": 3312,
+      "endMs": 3431,
       "point": {
         "x": 1316.2,
         "y": 78.2,
@@ -95,106 +139,150 @@
       "data": {
         "button": "left"
       },
-      "id": 2,
-      "durationMs": 101
+      "id": 3,
+      "durationMs": 119
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3445,
+      "endMs": 13205,
+      "durationMs": 9760,
+      "data": {
+        "cueIndex": 1,
+        "text": "Markdown2 documents can carry ordinary CSS in stylesheet resources, giving readers named choices and toggles while keeping the reader in complete control.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 4
     },
     {
       "kind": "screenshot",
       "label": "01-styles-paper",
-      "startMs": 816,
-      "endMs": 999,
+      "startMs": 13679,
+      "endMs": 13808,
       "data": {
         "slug": "01-styles-paper",
         "narrative": "Document styles page in default Paper tint with the Styles inspector tab open.",
         "imageRelPath": "screenshots/01-01-styles-paper.png",
         "index": 1
       },
-      "id": 3,
-      "durationMs": 183
-    },
-    {
-      "kind": "click",
-      "label": "Page tint Paper Sepia Night",
-      "startMs": 999,
-      "endMs": 1086,
-      "point": {
-        "x": 1252.8,
-        "y": 264.8,
-        "normX": 0.87,
-        "normY": 0.2648
-      },
-      "box": {
-        "x": 1079.2,
-        "y": 239.7,
-        "width": 347.2,
-        "height": 50.2,
-        "normX": 0.7494,
-        "normY": 0.2397,
-        "normWidth": 0.2411,
-        "normHeight": 0.0502
-      },
-      "target": {
-        "tag": "label",
-        "className": "opt",
-        "text": "Page tint Paper Sepia Night"
-      },
-      "data": {
-        "button": "left"
-      },
-      "id": 4,
-      "durationMs": 87
-    },
-    {
-      "kind": "click",
-      "label": "Page tint Paper Sepia Night",
-      "startMs": 1086,
-      "endMs": 1162,
-      "point": {
-        "x": 1252.8,
-        "y": 264.8,
-        "normX": 0.87,
-        "normY": 0.2648
-      },
-      "box": {
-        "x": 1079.2,
-        "y": 239.7,
-        "width": 347.2,
-        "height": 50.2,
-        "normX": 0.7494,
-        "normY": 0.2397,
-        "normWidth": 0.2411,
-        "normHeight": 0.0502
-      },
-      "target": {
-        "tag": "label",
-        "className": "opt",
-        "text": "Page tint Paper Sepia Night"
-      },
-      "data": {
-        "button": "left"
-      },
       "id": 5,
-      "durationMs": 76
+      "durationMs": 129
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13808,
+      "endMs": 24528,
+      "durationMs": 10720,
+      "data": {
+        "cueIndex": 2,
+        "text": "In the Styles tab, this document offers a Page tint choice. Switching between Paper, Sepia, and Night updates the page immediately and remembers your preference by name.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "click",
+      "label": "Page tint Paper Sepia Night",
+      "startMs": 14483,
+      "endMs": 14994,
+      "point": {
+        "x": 1252.8,
+        "y": 264.8,
+        "normX": 0.87,
+        "normY": 0.2648
+      },
+      "box": {
+        "x": 1079.2,
+        "y": 239.7,
+        "width": 347.2,
+        "height": 50.2,
+        "normX": 0.7494,
+        "normY": 0.2397,
+        "normWidth": 0.2411,
+        "normHeight": 0.0502
+      },
+      "target": {
+        "tag": "label",
+        "className": "opt",
+        "text": "Page tint Paper Sepia Night"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13808
+      },
+      "id": 7,
+      "durationMs": 511
+    },
+    {
+      "kind": "click",
+      "label": "Page tint Paper Sepia Night",
+      "startMs": 16229,
+      "endMs": 16743,
+      "point": {
+        "x": 1252.8,
+        "y": 264.8,
+        "normX": 0.87,
+        "normY": 0.2648
+      },
+      "box": {
+        "x": 1079.2,
+        "y": 239.7,
+        "width": 347.2,
+        "height": 50.2,
+        "normX": 0.7494,
+        "normY": 0.2397,
+        "normWidth": 0.2411,
+        "normHeight": 0.0502
+      },
+      "target": {
+        "tag": "label",
+        "className": "opt",
+        "text": "Page tint Paper Sepia Night"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15603
+      },
+      "id": 8,
+      "durationMs": 514
     },
     {
       "kind": "screenshot",
       "label": "02-styles-night",
-      "startMs": 1185,
-      "endMs": 1384,
+      "startMs": 25007,
+      "endMs": 25145,
       "data": {
         "slug": "02-styles-night",
         "narrative": "Page tint switched to Night via the document-offered style choice.",
         "imageRelPath": "screenshots/02-02-styles-night.png",
         "index": 2
       },
-      "id": 6,
-      "durationMs": 199
+      "id": 9,
+      "durationMs": 138
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 25145,
+      "endMs": 32985,
+      "durationMs": 7840,
+      "data": {
+        "cueIndex": 3,
+        "text": "A single-member style group acts as a switch. Turning on Summary mode hides every detailed nested document in one click.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
     },
     {
       "kind": "click",
       "label": "Summary mode",
-      "startMs": 1444,
-      "endMs": 1536,
+      "startMs": 25870,
+      "endMs": 26398,
       "point": {
         "x": 1252.8,
         "y": 307.8,
@@ -217,16 +305,17 @@
         "text": "Summary mode"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 25187
       },
-      "id": 7,
-      "durationMs": 92
+      "id": 11,
+      "durationMs": 528
     },
     {
       "kind": "click",
       "label": "Summary mode",
-      "startMs": 1549,
-      "endMs": 1620,
+      "startMs": 27550,
+      "endMs": 28073,
       "point": {
         "x": 1252.8,
         "y": 307.8,
@@ -249,30 +338,45 @@
         "text": "Summary mode"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 26921
       },
-      "id": 8,
-      "durationMs": 71
+      "id": 12,
+      "durationMs": 523
     },
     {
       "kind": "screenshot",
       "label": "03-summary-toggle",
-      "startMs": 1637,
-      "endMs": 1777,
+      "startMs": 33457,
+      "endMs": 33598,
       "data": {
         "slug": "03-summary-toggle",
         "narrative": "Summary mode switch controlling visibility of detailed nested sections.",
         "imageRelPath": "screenshots/03-03-summary-toggle.png",
         "index": 3
       },
-      "id": 9,
-      "durationMs": 140
+      "id": 13,
+      "durationMs": 141
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 33598,
+      "endMs": 42638,
+      "durationMs": 9040,
+      "data": {
+        "cueIndex": 4,
+        "text": "Resources can also render as accessible tab groups, either from consecutive siblings or from top-level headings inside a single Markdown resource.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
     },
     {
       "kind": "click",
       "label": "m2-tab-16-s1",
-      "startMs": 1825,
-      "endMs": 1876,
+      "startMs": 34325,
+      "endMs": 34841,
       "point": {
         "x": 452.5,
         "y": 383.9,
@@ -297,16 +401,17 @@
         "text": "Section headings"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 33638
       },
-      "id": 10,
-      "durationMs": 51
+      "id": 15,
+      "durationMs": 516
     },
     {
       "kind": "click",
       "label": "m2-tab-16-s2",
-      "startMs": 1876,
-      "endMs": 1945,
+      "startMs": 35907,
+      "endMs": 36432,
       "point": {
         "x": 636.3,
         "y": 383.9,
@@ -331,44 +436,73 @@
         "text": "Styling headings & typography"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 35253
       },
-      "id": 11,
-      "durationMs": 69
+      "id": 16,
+      "durationMs": 525
     },
     {
       "kind": "screenshot",
       "label": "04-tabbed-resources",
-      "startMs": 1954,
-      "endMs": 2112,
+      "startMs": 43113,
+      "endMs": 43236,
       "data": {
         "slug": "04-tabbed-resources",
         "narrative": "Interactive WAI-ARIA tab group generated from md2-tabs=\"true\".",
         "imageRelPath": "screenshots/04-04-tabbed-resources.png",
         "index": 4
       },
-      "id": 12,
-      "durationMs": 158
+      "id": 17,
+      "durationMs": 123
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 43237,
+      "endMs": 52917,
+      "durationMs": 9680,
+      "data": {
+        "cueIndex": 5,
+        "text": "Press Control Shift U — or toggle Document styles in Settings — to strip every document stylesheet at once. The words and structure stay intact.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
     },
     {
       "kind": "screenshot",
       "label": "05-unstyled-mode",
-      "startMs": 2161,
-      "endMs": 2319,
+      "startMs": 53394,
+      "endMs": 53514,
       "data": {
         "slug": "05-unstyled-mode",
         "narrative": "Unstyled mode strips all document CSS while preserving all prose and structure.",
         "imageRelPath": "screenshots/05-05-unstyled-mode.png",
         "index": 5
       },
-      "id": 13,
-      "durationMs": 158
+      "id": 19,
+      "durationMs": 120
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 53514,
+      "endMs": 62154,
+      "durationMs": 8640,
+      "data": {
+        "cueIndex": 6,
+        "text": "You can also open Appearance and Styles to choose a reader theme and write your own user CSS in Monaco that takes priority over every document.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 20
     },
     {
       "kind": "click",
       "label": "user-styles",
-      "startMs": 2352,
-      "endMs": 2443,
+      "startMs": 54240,
+      "endMs": 54815,
       "point": {
         "x": 1125.8,
         "y": 374.5,
@@ -392,31 +526,32 @@
         "text": "My styles…"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 53558
       },
-      "id": 14,
-      "durationMs": 91
+      "id": 21,
+      "durationMs": 575
     },
     {
       "kind": "click",
       "label": "Cancel",
-      "startMs": 2492,
-      "endMs": 2842,
+      "startMs": 56502,
+      "endMs": 57119,
       "point": {
-        "x": 1042.7,
-        "y": 801.4,
-        "normX": 0.7241,
-        "normY": 0.8014
+        "x": 1047.6,
+        "y": 797.9,
+        "normX": 0.7275,
+        "normY": 0.7979
       },
       "box": {
-        "x": 1010.1,
-        "y": 787.4,
-        "width": 65.2,
-        "height": 28.1,
-        "normX": 0.7014,
-        "normY": 0.7874,
-        "normWidth": 0.0453,
-        "normHeight": 0.0281
+        "x": 1014.5,
+        "y": 783.6,
+        "width": 66.2,
+        "height": 28.5,
+        "normX": 0.7045,
+        "normY": 0.7836,
+        "normWidth": 0.046,
+        "normHeight": 0.0285
       },
       "target": {
         "tag": "button",
@@ -424,10 +559,45 @@
         "text": "Cancel"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 55554
       },
-      "id": 15,
-      "durationMs": 350
+      "id": 22,
+      "durationMs": 617
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Markdown2 · Reference Reader",
+      "startMs": 62627,
+      "endMs": 66486,
+      "box": {
+        "x": 167.2,
+        "y": 242.8,
+        "width": 1105.6,
+        "height": 545.4,
+        "normX": 0.1161,
+        "normY": 0.2428,
+        "normWidth": 0.7678,
+        "normHeight": 0.5454
+      },
+      "data": {
+        "heading": "Explore Markdown2 · Reference Reader",
+        "repoUrl": "https://github.com/SimiaCryptus/Markdown2",
+        "installCmd": "cd apps/pwa && npm install && npm run dev",
+        "theme": "system",
+        "qrBox": {
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6593,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
+        }
+      },
+      "id": 23,
+      "durationMs": 3859
     }
   ]
 }

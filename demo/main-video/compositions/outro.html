@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 75% 25%, color-mix(in oklch, var(--brandColor, #e5b75e) 22%, transparent), transparent 48%),
+        radial-gradient(circle at 25% 75%, color-mix(in oklch, var(--accentColor, #2dd4bf) 18%, transparent), transparent 50%),
+        var(--bgCanvas, #14121a);
+      font-family: Inter, sans-serif;
+      color: var(--textColor, #ebe4d8);
+    }
+    .outro-card { text-align: center; max-width: 1200px; padding: 64px; }
+    .outro-heading { margin: 0 0 18px; font-size: 76px; font-weight: 900; letter-spacing: -0.025em; }
+    .outro-sub { margin: 0 0 32px; font-size: 30px; line-height: 1.4; color: var(--textMuted, #a89f91); }
+    .outro-url {
+      display: inline-block;
+      padding: 18px 40px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--bgCanvas, #14121a);
+      background: var(--brandColor, #e5b75e);
+    }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div class="outro-card">
+      <h1 class="outro-heading" id="outro-heading">Try Markdown2</h1>
+      <p class="outro-sub" id="outro-sub"></p>
+      <div class="outro-url" id="outro-url"></div>
+    </div>
+  </div>
+  <script>
+    const hostEl = document.currentScript.parentElement.closest("[data-variable-values]");
+    const hostVars = hostEl ? JSON.parse(hostEl.getAttribute("data-variable-values") || "{}") : {};
+    const vars = { ...(window.__hyperframes?.getVariables?.() || {}), ...hostVars };
+    if (vars.heading) document.getElementById("outro-heading").textContent = vars.heading;
+    if (vars.subtitle) document.getElementById("outro-sub").textContent = vars.subtitle;
+    if (vars.url) document.getElementById("outro-url").textContent = vars.url;
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".outro-card", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.05)
+      .fromTo("#outro-url", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.35);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

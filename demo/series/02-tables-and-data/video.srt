@@ -1,24 +1,24 @@
 1
-00:00:03,445 --> 00:00:11,205
+00:00:03,611 --> 00:00:11,371
 Markdown2 turns embedded CSV, TSV, and ordinary Markdown tables into live interactive data grids.
 
 2
-00:00:11,845 --> 00:00:19,845
+00:00:11,979 --> 00:00:19,979
 Click any column heading to sort. Numeric columns like Atomic mass sort numerically, and a second click reverses the order.
 
 3
-00:00:20,472 --> 00:00:27,352
+00:00:20,584 --> 00:00:27,464
 Type in the filter box above a table to narrow down matching rows instantly without modifying the underlying source.
 
 4
-00:00:27,964 --> 00:00:34,684
+00:00:28,075 --> 00:00:34,795
 Click Reset to restore all twenty rows at once, then sort alphabetically by Name with a single click.
 
 5
-00:00:35,193 --> 00:00:44,153
+00:00:35,298 --> 00:00:44,258
 Large datasets can live in a separate file with encoding set to URI. The resource stays locked until you grant explicit permission to load it.
 
 6
-00:00:44,775 --> 00:00:52,055
+00:00:44,862 --> 00:00:52,142
 Once approved, the reader fetches the linked CSV file and renders it with the same interactive sorting and filtering controls.
 

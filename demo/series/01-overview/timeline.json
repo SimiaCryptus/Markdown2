@@ -3,54 +3,140 @@
   "slug": "01-overview",
   "title": "Episode 1 — Workspace & Opaque Resources",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T09:08:26.467Z",
-  "clockOriginEpochMs": 1796893702320,
+  "generatedAt": "2026-12-10T11:40:14.844Z",
+  "clockOriginEpochMs": 1796902743036,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 4147
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 66200,
+    "rawVideoDurationMs": 65680
   },
   "segments": {
-    "introSplash": null,
+    "introSplash": {
+      "startMs": 10,
+      "endMs": 2539,
+      "durationMs": 2529,
+      "label": "Workspace & Opaque Resources"
+    },
     "gameplay": {
-      "startMs": 0,
-      "endMs": 4147,
-      "durationMs": 4147,
+      "startMs": 2539,
+      "endMs": 61940,
+      "durationMs": 59401,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 61940,
+      "endMs": 65806,
+      "durationMs": 3866,
+      "label": "Explore Markdown2 · Reference Reader"
+    },
     "sections": [
       {
         "title": "Episode 1: Workspace overview, diagnostics, and opaque resources",
         "status": "passed",
         "startMs": 0,
-        "endMs": 4122,
-        "durationMs": 4165
+        "endMs": 65808,
+        "durationMs": 65923
       }
     ]
   },
   "events": [
     {
+      "kind": "splash_intro",
+      "label": "Workspace & Opaque Resources",
+      "startMs": 10,
+      "endMs": 2539,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Workspace & Opaque Resources",
+        "subtitle": "Ordinary Markdown plus one primitive: typed, nestable, fail-closed resources.",
+        "commands": [
+          "Split View",
+          "Diagnostics",
+          "Resources",
+          "Live Docs"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2529
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3312,
+      "endMs": 12272,
+      "durationMs": 8960,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Markdown2: ordinary Markdown plus one primitive — opaque, typed resources that declare their encoding and nest cleanly.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
       "kind": "screenshot",
       "label": "01-split-workspace",
-      "startMs": 789,
-      "endMs": 933,
+      "startMs": 12751,
+      "endMs": 12866,
       "data": {
         "slug": "01-split-workspace",
         "narrative": "Initial Markdown2 workspace in Split view with sample opaque resources.",
         "imageRelPath": "screenshots/01-01-split-workspace.png",
         "index": 1
       },
-      "id": 1,
-      "durationMs": 144
+      "id": 3,
+      "durationMs": 115
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12866,
+      "endMs": 19666,
+      "durationMs": 6800,
+      "data": {
+        "cueIndex": 2,
+        "text": "In Split view, the Monaco source editor sits beside the live rendered page, with the inspector panel open on the right.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 20128,
+      "endMs": 29968,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 3,
+        "text": "Markdown2 never guesses content types. A near miss like image slash jpg triggers a clear diagnostic hint instead of a silent correction.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
     },
     {
       "kind": "click",
       "label": "tab-diag",
-      "startMs": 933,
-      "endMs": 1050,
+      "startMs": 20791,
+      "endMs": 21264,
       "point": {
         "x": 1128.5,
         "y": 78.2,
@@ -75,30 +161,45 @@
         "text": "Diagnostics 0"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 20129
       },
-      "id": 2,
-      "durationMs": 117
+      "id": 6,
+      "durationMs": 473
     },
     {
       "kind": "screenshot",
       "label": "02-diagnostics-hint",
-      "startMs": 1075,
-      "endMs": 1183,
+      "startMs": 30440,
+      "endMs": 30558,
       "data": {
         "slug": "02-diagnostics-hint",
         "narrative": "Diagnostics tab showing the near-miss hint for image/jpg -> image/jpeg.",
         "imageRelPath": "screenshots/02-02-diagnostics-hint.png",
         "index": 2
       },
-      "id": 3,
-      "durationMs": 108
+      "id": 7,
+      "durationMs": 118
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 30558,
+      "endMs": 38478,
+      "durationMs": 7920,
+      "data": {
+        "cueIndex": 4,
+        "text": "Switch to the Resources tab to inspect every resource in the document along with its declared type, encoding, and current trust state.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
     },
     {
       "kind": "click",
       "label": "tab-res",
-      "startMs": 1183,
-      "endMs": 1251,
+      "startMs": 31225,
+      "endMs": 31698,
       "point": {
         "x": 1239.1,
         "y": 78.2,
@@ -123,30 +224,45 @@
         "text": "Resources 5"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 30558
       },
-      "id": 4,
-      "durationMs": 68
+      "id": 9,
+      "durationMs": 473
     },
     {
       "kind": "screenshot",
       "label": "03-resources-inspector",
-      "startMs": 1266,
-      "endMs": 1394,
+      "startMs": 38954,
+      "endMs": 39078,
       "data": {
         "slug": "03-resources-inspector",
         "narrative": "Resources tab listing each embedded resource and its state.",
         "imageRelPath": "screenshots/03-03-resources-inspector.png",
         "index": 3
       },
-      "id": 5,
-      "durationMs": 128
+      "id": 10,
+      "durationMs": 124
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 39078,
+      "endMs": 46758,
+      "durationMs": 7680,
+      "data": {
+        "cueIndex": 5,
+        "text": "Switch layouts in one click between Write, Split, and Read views, or press Control plus 1, 2, or 3.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
     },
     {
       "kind": "click",
       "label": "Read",
-      "startMs": 1394,
-      "endMs": 1460,
+      "startMs": 39742,
+      "endMs": 40315,
       "point": {
         "x": 1090.3,
         "y": 27.2,
@@ -169,16 +285,17 @@
         "text": "Read"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 39078
       },
-      "id": 6,
-      "durationMs": 66
+      "id": 12,
+      "durationMs": 573
     },
     {
       "kind": "click",
       "label": "Split",
-      "startMs": 1482,
-      "endMs": 1554,
+      "startMs": 41571,
+      "endMs": 42158,
       "point": {
         "x": 1016.7,
         "y": 27.2,
@@ -201,16 +318,31 @@
         "text": "Split"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 40934
       },
-      "id": 7,
-      "durationMs": 72
+      "id": 13,
+      "durationMs": 587
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 47219,
+      "endMs": 54579,
+      "durationMs": 7360,
+      "data": {
+        "cueIndex": 6,
+        "text": "Built-in interactive help pages open directly inside the reader as live Markdown2 documents you can explore and edit.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
     },
     {
       "kind": "click",
       "label": "about-btn",
-      "startMs": 1566,
-      "endMs": 1629,
+      "startMs": 47870,
+      "endMs": 48351,
       "point": {
         "x": 1380.1,
         "y": 27.2,
@@ -234,31 +366,32 @@
         "text": "About"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 47219
       },
-      "id": 8,
-      "durationMs": 63
+      "id": 15,
+      "durationMs": 481
     },
     {
       "kind": "click",
       "label": "Welcome What Markdown2 is, on one page",
-      "startMs": 1639,
-      "endMs": 1924,
+      "startMs": 49060,
+      "endMs": 49612,
       "point": {
         "x": 1252.6,
-        "y": 123.6,
+        "y": 107.4,
         "normX": 0.8699,
-        "normY": 0.1236
+        "normY": 0.1074
       },
       "box": {
-        "x": 1095,
-        "y": 97.3,
-        "width": 315.2,
-        "height": 52.7,
-        "normX": 0.7604,
-        "normY": 0.0973,
-        "normWidth": 0.2189,
-        "normHeight": 0.0527
+        "x": 1092.6,
+        "y": 80.7,
+        "width": 320,
+        "height": 53.5,
+        "normX": 0.7588,
+        "normY": 0.0807,
+        "normWidth": 0.2222,
+        "normHeight": 0.0535
       },
       "target": {
         "tag": "button",
@@ -267,16 +400,17 @@
         "text": "Welcome What Markdown2 is, on one page"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 48368
       },
-      "id": 9,
-      "durationMs": 285
+      "id": 16,
+      "durationMs": 552
     },
     {
       "kind": "click",
       "label": "Read",
-      "startMs": 2293,
-      "endMs": 2445,
+      "startMs": 50378,
+      "endMs": 50960,
       "point": {
         "x": 1090.3,
         "y": 27.2,
@@ -299,30 +433,45 @@
         "text": "Read"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 49637
       },
-      "id": 10,
-      "durationMs": 152
+      "id": 17,
+      "durationMs": 582
     },
     {
       "kind": "screenshot",
       "label": "04-welcome-tour",
-      "startMs": 2458,
-      "endMs": 2670,
+      "startMs": 55066,
+      "endMs": 55260,
       "data": {
         "slug": "04-welcome-tour",
         "narrative": "Interactive Welcome tour document opened from the built-in About menu.",
         "imageRelPath": "screenshots/04-04-welcome-tour.png",
         "index": 4
       },
-      "id": 11,
-      "durationMs": 212
+      "id": 18,
+      "durationMs": 194
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 55260,
+      "endMs": 61260,
+      "durationMs": 6000,
+      "data": {
+        "cueIndex": 7,
+        "text": "You can also switch the reader's color theme at any time from the toolbar without altering the document itself.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 19
     },
     {
       "kind": "click",
       "label": "settings-btn",
-      "startMs": 2671,
-      "endMs": 2761,
+      "startMs": 55952,
+      "endMs": 56433,
       "point": {
         "x": 1292.1,
         "y": 27.2,
@@ -346,31 +495,32 @@
         "text": "Settings"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 55260
       },
-      "id": 12,
-      "durationMs": 90
+      "id": 20,
+      "durationMs": 481
     },
     {
       "kind": "click",
       "label": "Appearance & Styles… Theme: Auto (Light) · Doc styles On · My styles",
-      "startMs": 2774,
-      "endMs": 3132,
+      "startMs": 57131,
+      "endMs": 57755,
       "point": {
         "x": 1170.8,
-        "y": 116.7,
+        "y": 107.4,
         "normX": 0.813,
-        "normY": 0.1167
+        "normY": 0.1074
       },
       "box": {
-        "x": 1013.2,
-        "y": 90.4,
-        "width": 315.2,
-        "height": 52.7,
-        "normX": 0.7036,
-        "normY": 0.0904,
-        "normWidth": 0.2189,
-        "normHeight": 0.0527
+        "x": 1010.8,
+        "y": 80.7,
+        "width": 320,
+        "height": 53.5,
+        "normX": 0.7019,
+        "normY": 0.0807,
+        "normWidth": 0.2222,
+        "normHeight": 0.0535
       },
       "target": {
         "tag": "button",
@@ -379,31 +529,32 @@
         "text": "Appearance & Styles… Theme: Auto (Light) · Doc styles On · My styles"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 56453
       },
-      "id": 13,
-      "durationMs": 358
+      "id": 21,
+      "durationMs": 624
     },
     {
       "kind": "click",
       "label": "Warm",
-      "startMs": 3150,
-      "endMs": 3571,
+      "startMs": 58957,
+      "endMs": 59672,
       "point": {
-        "x": 517.9,
-        "y": 282.2,
-        "normX": 0.3596,
-        "normY": 0.2822
+        "x": 514.8,
+        "y": 270.8,
+        "normX": 0.3575,
+        "normY": 0.2708
       },
       "box": {
-        "x": 467.4,
-        "y": 267.9,
-        "width": 101,
-        "height": 28.6,
-        "normX": 0.3246,
-        "normY": 0.2679,
-        "normWidth": 0.0701,
-        "normHeight": 0.0286
+        "x": 463.5,
+        "y": 256.3,
+        "width": 102.5,
+        "height": 29,
+        "normX": 0.3219,
+        "normY": 0.2563,
+        "normWidth": 0.0712,
+        "normHeight": 0.029
       },
       "target": {
         "tag": "button",
@@ -412,16 +563,17 @@
         "text": "Warm"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 57776
       },
-      "id": 14,
-      "durationMs": 421
+      "id": 22,
+      "durationMs": 715
     },
     {
       "kind": "click",
       "label": "Cancel",
-      "startMs": 3571,
-      "endMs": 3825,
+      "startMs": 60689,
+      "endMs": 61363,
       "point": {
         "x": 1047.6,
         "y": 797.9,
@@ -444,24 +596,59 @@
         "text": "Cancel"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 59672
       },
-      "id": 15,
-      "durationMs": 254
+      "id": 23,
+      "durationMs": 674
     },
     {
       "kind": "screenshot",
       "label": "05-theme-switched",
-      "startMs": 3836,
-      "endMs": 4121,
+      "startMs": 61737,
+      "endMs": 61920,
       "data": {
         "slug": "05-theme-switched",
         "narrative": "Reader color theme switched from Settings → Appearance & Styles.",
         "imageRelPath": "screenshots/05-05-theme-switched.png",
         "index": 5
       },
-      "id": 16,
-      "durationMs": 285
+      "id": 24,
+      "durationMs": 183
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Markdown2 · Reference Reader",
+      "startMs": 61940,
+      "endMs": 65806,
+      "box": {
+        "x": 167.2,
+        "y": 242.8,
+        "width": 1105.6,
+        "height": 545.4,
+        "normX": 0.1161,
+        "normY": 0.2428,
+        "normWidth": 0.7678,
+        "normHeight": 0.5454
+      },
+      "data": {
+        "heading": "Explore Markdown2 · Reference Reader",
+        "repoUrl": "https://github.com/SimiaCryptus/Markdown2",
+        "installCmd": "cd apps/pwa && npm install && npm run dev",
+        "theme": "warm",
+        "qrBox": {
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6593,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
+        }
+      },
+      "id": 25,
+      "durationMs": 3866
     }
   ]
 }

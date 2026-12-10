@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    .banner-pill {
+      position: absolute;
+      left: 204px;
+      bottom: 112px;
+      padding: 18px 28px;
+      border-radius: 16px;
+      background: color-mix(in oklch, var(--bgSurface, #1c1926) 92%, transparent);
+      border: 1px solid color-mix(in oklch, var(--brandColor, #e5b75e) 28%, transparent);
+      border-left: 5px solid var(--brandColor, #e5b75e);
+      color: var(--textColor, #ebe4d8);
+    }
+    .banner-eyebrow {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brandColor, #e5b75e);
+      margin-bottom: 4px;
+    }
+    .banner-title { font-size: 30px; font-weight: 700; margin: 0; }
+  </style>
+  <div id="root" data-composition-id="banner-3" data-width="1920" data-height="1080">
+    <div class="banner-pill">
+      <div class="banner-eyebrow" data-layout-ignore>03 · Markdown2</div>
+      <div class="banner-title">Diagrams, Math &amp; Interactive Charts</div>
+    </div>
+  </div>
+  <script>
+    const sceneRoot = document.querySelector('[data-composition-id="banner-3"]');
+    const pill = sceneRoot ? sceneRoot.querySelector(".banner-pill") : document.querySelector(".banner-pill");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(pill, { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 0.05)
+      .to(pill, { opacity: 0, x: -24, duration: 0.28, ease: "power2.in" }, 2.55);
+    window.__timelines["banner-3"] = tl;
+  </script>
+</template>

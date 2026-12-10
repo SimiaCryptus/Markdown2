@@ -3,14 +3,23 @@
   "slug": "06-reviews-and-scripts",
   "title": "Episode 6 — Document Reviews & Local Display Scripts",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T09:08:44.294Z",
+  "generatedAt": "2026-12-10T11:45:46.753Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
     "sectionsFailed": 0,
     "screenshots": 3
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 49.76,
+    "cueCount": 4
+  },
   "timelineRelPath": "timeline.json",
   "sections": [
     {
@@ -36,7 +45,7 @@
           "alt": "Sandboxed Reading Time Badge script applied to the rendered document."
         }
       ],
-      "durationMs": 3209
+      "durationMs": 49357
     }
   ]
 }
