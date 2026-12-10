@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-diagrams-and-charts",
+  "title": "Episode 3 — Diagrams, Math & Interactive Charts",
+  "projectName": "Markdown2",
+  "generatedAt": "2026-12-10T09:08:32.624Z",
+  "clockOriginEpochMs": 1796893709567,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 3057
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 3057,
+      "durationMs": 3057,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 3: Offline diagrams, math, Plotly, and Vega-Lite charts",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 3036,
+        "durationMs": 3066
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "click",
+      "label": "Read",
+      "startMs": 753,
+      "endMs": 1003,
+      "point": {
+        "x": 1090.3,
+        "y": 27.2,
+        "normX": 0.7572,
+        "normY": 0.0272
+      },
+      "box": {
+        "x": 1053.5,
+        "y": 12,
+        "width": 73.7,
+        "height": 30.4,
+        "normX": 0.7316,
+        "normY": 0.012,
+        "normWidth": 0.0512,
+        "normHeight": 0.0304
+      },
+      "target": {
+        "tag": "button",
+        "className": "tool",
+        "text": "Read"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 1,
+      "durationMs": 250
+    },
+    {
+      "kind": "click",
+      "label": "inspector-toggle",
+      "startMs": 1003,
+      "endMs": 1081,
+      "point": {
+        "x": 1193.6,
+        "y": 27.2,
+        "normX": 0.8289,
+        "normY": 0.0272
+      },
+      "box": {
+        "x": 1143.2,
+        "y": 12,
+        "width": 100.8,
+        "height": 30.4,
+        "normX": 0.7939,
+        "normY": 0.012,
+        "normWidth": 0.07,
+        "normHeight": 0.0304
+      },
+      "target": {
+        "tag": "button",
+        "id": "inspector-toggle",
+        "className": "tool",
+        "text": "Inspector"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 2,
+      "durationMs": 78
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-developer-overview",
+      "startMs": 1095,
+      "endMs": 1296,
+      "data": {
+        "slug": "01-developer-overview",
+        "narrative": "Developer features overview with handler table and syntax-highlighted code.",
+        "imageRelPath": "screenshots/01-01-developer-overview.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 201
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-mermaid-diagram",
+      "startMs": 1350,
+      "endMs": 1531,
+      "data": {
+        "slug": "02-mermaid-diagram",
+        "narrative": "Mermaid sequence diagram rendered in an isolated sandboxed frame.",
+        "imageRelPath": "screenshots/02-02-mermaid-diagram.png",
+        "index": 2
+      },
+      "id": 4,
+      "durationMs": 181
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-graphviz-wasm",
+      "startMs": 1582,
+      "endMs": 1771,
+      "data": {
+        "slug": "03-graphviz-wasm",
+        "narrative": "Graphviz diagram compiled locally in WebAssembly.",
+        "imageRelPath": "screenshots/03-03-graphviz-wasm.png",
+        "index": 3
+      },
+      "id": 5,
+      "durationMs": 189
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-mathjax-equations",
+      "startMs": 1831,
+      "endMs": 1968,
+      "data": {
+        "slug": "04-mathjax-equations",
+        "narrative": "TeX and MathML equations typeset with MathJax.",
+        "imageRelPath": "screenshots/04-04-mathjax-equations.png",
+        "index": 4
+      },
+      "id": 6,
+      "durationMs": 137
+    },
+    {
+      "kind": "screenshot",
+      "label": "05-plotly-bar-chart",
+      "startMs": 2594,
+      "endMs": 2802,
+      "data": {
+        "slug": "05-plotly-bar-chart",
+        "narrative": "Interactive Plotly bar chart rendered from inline JSON resource.",
+        "imageRelPath": "screenshots/05-05-plotly-bar-chart.png",
+        "index": 5
+      },
+      "id": 7,
+      "durationMs": 208
+    },
+    {
+      "kind": "screenshot",
+      "label": "06-vegalite-chart",
+      "startMs": 2856,
+      "endMs": 3036,
+      "data": {
+        "slug": "06-vegalite-chart",
+        "narrative": "Vega-Lite chart built from an embedded JSON specification.",
+        "imageRelPath": "screenshots/06-06-vegalite-chart.png",
+        "index": 6
+      },
+      "id": 8,
+      "durationMs": 180
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "slug": "06-reviews-and-scripts",
+  "title": "Episode 6 — Document Reviews & Local Display Scripts",
+  "projectName": "Markdown2",
+  "generatedAt": "2026-12-10T09:08:44.293Z",
+  "clockOriginEpochMs": 1796893721098,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 3195
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 3195,
+      "durationMs": 3195,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 6: Peer JSON reviews, Display Scripts Manager, and clean inspector layout",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 3177,
+        "durationMs": 3209
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "click",
+      "label": "tab-review",
+      "startMs": 595,
+      "endMs": 682,
+      "point": {
+        "x": 1384.2,
+        "y": 78.2,
+        "normX": 0.9613,
+        "normY": 0.0782
+      },
+      "box": {
+        "x": 1341.1,
+        "y": 60,
+        "width": 86.3,
+        "height": 36.5,
+        "normX": 0.9313,
+        "normY": 0.06,
+        "normWidth": 0.0599,
+        "normHeight": 0.0365
+      },
+      "target": {
+        "tag": "button",
+        "id": "tab-review",
+        "className": "tab",
+        "role": "tab",
+        "text": "Review 0"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 1,
+      "durationMs": 87
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-peer-review-imported",
+      "startMs": 763,
+      "endMs": 917,
+      "data": {
+        "slug": "01-peer-review-imported",
+        "narrative": "Peer review imported from alice.m2review.json and displayed in the Review inspector tab.",
+        "imageRelPath": "screenshots/01-01-peer-review-imported.png",
+        "index": 1
+      },
+      "id": 2,
+      "durationMs": 154
+    },
+    {
+      "kind": "click",
+      "label": "settings-btn",
+      "startMs": 917,
+      "endMs": 979,
+      "point": {
+        "x": 1292.1,
+        "y": 27.2,
+        "normX": 0.8973,
+        "normY": 0.0272
+      },
+      "box": {
+        "x": 1246,
+        "y": 12,
+        "width": 92.2,
+        "height": 30.4,
+        "normX": 0.8653,
+        "normY": 0.012,
+        "normWidth": 0.064,
+        "normHeight": 0.0304
+      },
+      "target": {
+        "tag": "button",
+        "id": "settings-btn",
+        "className": "tool",
+        "text": "Settings"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 3,
+      "durationMs": 62
+    },
+    {
+      "kind": "click",
+      "label": "Display Scripts… Manage local Greasemonkey-style scripts",
+      "startMs": 992,
+      "endMs": 1284,
+      "point": {
+        "x": 1170.8,
+        "y": 170.4,
+        "normX": 0.813,
+        "normY": 0.1704
+      },
+      "box": {
+        "x": 1013.2,
+        "y": 144.1,
+        "width": 315.2,
+        "height": 52.7,
+        "normX": 0.7036,
+        "normY": 0.1441,
+        "normWidth": 0.2189,
+        "normHeight": 0.0527
+      },
+      "target": {
+        "tag": "button",
+        "className": "menu-item",
+        "role": "menuitem",
+        "text": "Display Scripts… Manage local Greasemonkey-style scripts"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 292
+    },
+    {
+      "kind": "click",
+      "label": "+ Install recipe",
+      "startMs": 1368,
+      "endMs": 1855,
+      "point": {
+        "x": 315.8,
+        "y": 662.8,
+        "normX": 0.2193,
+        "normY": 0.6628
+      },
+      "box": {
+        "x": 258.6,
+        "y": 648.7,
+        "width": 114.5,
+        "height": 28.3,
+        "normX": 0.1796,
+        "normY": 0.6487,
+        "normWidth": 0.0795,
+        "normHeight": 0.0283
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn",
+        "text": "+ Install recipe"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 5,
+      "durationMs": 487
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-scripts-manager",
+      "startMs": 2145,
+      "endMs": 2732,
+      "data": {
+        "slug": "02-scripts-manager",
+        "narrative": "Display Scripts Manager modal with Monaco JavaScript editor and starter recipes.",
+        "imageRelPath": "screenshots/02-02-scripts-manager.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 587
+    },
+    {
+      "kind": "click",
+      "label": "mgr-close",
+      "startMs": 2732,
+      "endMs": 2903,
+      "point": {
+        "x": 670.8,
+        "y": 233,
+        "normX": 0.4658,
+        "normY": 0.233
+      },
+      "box": {
+        "x": 641.9,
+        "y": 218.7,
+        "width": 57.7,
+        "height": 28.5,
+        "normX": 0.4458,
+        "normY": 0.2187,
+        "normWidth": 0.0401,
+        "normHeight": 0.0285
+      },
+      "target": {
+        "tag": "button",
+        "id": "mgr-close",
+        "className": "btn primary",
+        "text": "Done"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 7,
+      "durationMs": 171
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-script-applied",
+      "startMs": 2922,
+      "endMs": 3177,
+      "data": {
+        "slug": "03-script-applied",
+        "narrative": "Sandboxed Reading Time Badge script applied to the rendered document.",
+        "imageRelPath": "screenshots/03-03-script-applied.png",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 255
+    }
+  ]
+}

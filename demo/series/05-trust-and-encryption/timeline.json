@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-trust-and-encryption",
+  "title": "Episode 5 — Trust Boundaries & Encrypted Sections",
+  "projectName": "Markdown2",
+  "generatedAt": "2026-12-10T09:08:41.030Z",
+  "clockOriginEpochMs": 1796893715634,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 5396
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 5396,
+      "durationMs": 5396,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 5: Age encryption, per-resource consent, and Forget keys",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 5377,
+        "durationMs": 5410
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "click",
+      "label": "Read",
+      "startMs": 561,
+      "endMs": 681,
+      "point": {
+        "x": 1090.3,
+        "y": 27.2,
+        "normX": 0.7572,
+        "normY": 0.0272
+      },
+      "box": {
+        "x": 1053.5,
+        "y": 12,
+        "width": 73.7,
+        "height": 30.4,
+        "normX": 0.7316,
+        "normY": 0.012,
+        "normWidth": 0.0512,
+        "normHeight": 0.0304
+      },
+      "target": {
+        "tag": "button",
+        "className": "tool",
+        "text": "Read"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 1,
+      "durationMs": 120
+    },
+    {
+      "kind": "click",
+      "label": "tab-res",
+      "startMs": 681,
+      "endMs": 768,
+      "point": {
+        "x": 1239.2,
+        "y": 78.2,
+        "normX": 0.8605,
+        "normY": 0.0782
+      },
+      "box": {
+        "x": 1187,
+        "y": 60,
+        "width": 104.2,
+        "height": 36.5,
+        "normX": 0.8243,
+        "normY": 0.06,
+        "normWidth": 0.0724,
+        "normHeight": 0.0365
+      },
+      "target": {
+        "tag": "button",
+        "id": "tab-res",
+        "className": "tab",
+        "role": "tab",
+        "text": "Resources 4"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 2,
+      "durationMs": 87
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-sealed-document",
+      "startMs": 774,
+      "endMs": 963,
+      "data": {
+        "slug": "01-sealed-document",
+        "narrative": "Document opened with encrypted section locked, remote resource gated, and corrupted resource failed closed.",
+        "imageRelPath": "screenshots/01-01-sealed-document.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 189
+    },
+    {
+      "kind": "click",
+      "label": "Unlock Confidential Q4 Launch Plan",
+      "startMs": 971,
+      "endMs": 1057,
+      "point": {
+        "x": 1134.7,
+        "y": 347.2,
+        "normX": 0.788,
+        "normY": 0.3472
+      },
+      "box": {
+        "x": 1095.4,
+        "y": 332.9,
+        "width": 78.6,
+        "height": 28.5,
+        "normX": 0.7607,
+        "normY": 0.3329,
+        "normWidth": 0.0546,
+        "normHeight": 0.0285
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn primary",
+        "ariaLabel": "Unlock Confidential Q4 Launch Plan",
+        "text": "Unlock…"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 86
+    },
+    {
+      "kind": "type",
+      "label": "type",
+      "startMs": 1065,
+      "endMs": 1096,
+      "point": {
+        "x": 720,
+        "y": 581.4,
+        "normX": 0.5,
+        "normY": 0.5814
+      },
+      "box": {
+        "x": 504.1,
+        "y": 561.3,
+        "width": 431.8,
+        "height": 40.2,
+        "normX": 0.3501,
+        "normY": 0.5613,
+        "normWidth": 0.2999,
+        "normHeight": 0.0402
+      },
+      "target": {
+        "tag": "input"
+      },
+      "data": {
+        "text": "demo-secret"
+      },
+      "id": 5,
+      "durationMs": 31
+    },
+    {
+      "kind": "click",
+      "label": "Unlock",
+      "startMs": 1096,
+      "endMs": 1441,
+      "point": {
+        "x": 903,
+        "y": 667,
+        "normX": 0.6271,
+        "normY": 0.667
+      },
+      "box": {
+        "x": 869.3,
+        "y": 652.9,
+        "width": 67.4,
+        "height": 28.2,
+        "normX": 0.6037,
+        "normY": 0.6529,
+        "normWidth": 0.0468,
+        "normHeight": 0.0282
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn primary",
+        "text": "Unlock"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 6,
+      "durationMs": 345
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-decrypted-section",
+      "startMs": 2746,
+      "endMs": 2861,
+      "data": {
+        "slug": "02-decrypted-section",
+        "narrative": "Nested Markdown2 document decrypted in memory, revealing its confidential milestone table.",
+        "imageRelPath": "screenshots/02-02-decrypted-section.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 115
+    },
+    {
+      "kind": "click",
+      "label": "Unlock Project icon (linked resource)",
+      "startMs": 2889,
+      "endMs": 2951,
+      "point": {
+        "x": 1134.7,
+        "y": 462.6,
+        "normX": 0.788,
+        "normY": 0.4626
+      },
+      "box": {
+        "x": 1095.4,
+        "y": 448.3,
+        "width": 78.6,
+        "height": 28.5,
+        "normX": 0.7607,
+        "normY": 0.4483,
+        "normWidth": 0.0546,
+        "normHeight": 0.0285
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn primary",
+        "ariaLabel": "Unlock Project icon (linked resource)",
+        "text": "Unlock…"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 8,
+      "durationMs": 62
+    },
+    {
+      "kind": "click",
+      "label": "Load this one",
+      "startMs": 2959,
+      "endMs": 3396,
+      "point": {
+        "x": 883,
+        "y": 621.2,
+        "normX": 0.6132,
+        "normY": 0.6212
+      },
+      "box": {
+        "x": 830.1,
+        "y": 607.1,
+        "width": 105.9,
+        "height": 28.1,
+        "normX": 0.5764,
+        "normY": 0.6071,
+        "normWidth": 0.0735,
+        "normHeight": 0.0281
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn primary",
+        "text": "Load this one"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 9,
+      "durationMs": 437
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-remote-approved",
+      "startMs": 4595,
+      "endMs": 4789,
+      "data": {
+        "slug": "03-remote-approved",
+        "narrative": "Linked SVG icon loaded after explicit per-resource consent.",
+        "imageRelPath": "screenshots/03-03-remote-approved.png",
+        "index": 3
+      },
+      "id": 10,
+      "durationMs": 194
+    },
+    {
+      "kind": "click",
+      "label": "settings-btn",
+      "startMs": 4832,
+      "endMs": 4892,
+      "point": {
+        "x": 1292.1,
+        "y": 27.2,
+        "normX": 0.8973,
+        "normY": 0.0272
+      },
+      "box": {
+        "x": 1246,
+        "y": 12,
+        "width": 92.2,
+        "height": 30.4,
+        "normX": 0.8653,
+        "normY": 0.012,
+        "normWidth": 0.064,
+        "normHeight": 0.0304
+      },
+      "target": {
+        "tag": "button",
+        "id": "settings-btn",
+        "className": "tool",
+        "text": "Settings"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 11,
+      "durationMs": 60
+    },
+    {
+      "kind": "click",
+      "label": "Forget keys Clear every in-memory key and grant",
+      "startMs": 4900,
+      "endMs": 5199,
+      "point": {
+        "x": 1170.8,
+        "y": 311.7,
+        "normX": 0.813,
+        "normY": 0.3117
+      },
+      "box": {
+        "x": 1013.2,
+        "y": 285.4,
+        "width": 315.2,
+        "height": 52.7,
+        "normX": 0.7036,
+        "normY": 0.2854,
+        "normWidth": 0.2189,
+        "normHeight": 0.0527
+      },
+      "target": {
+        "tag": "button",
+        "className": "menu-item",
+        "role": "menuitem",
+        "text": "Forget keys Clear every in-memory key and grant"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 12,
+      "durationMs": 299
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-keys-forgotten",
+      "startMs": 5219,
+      "endMs": 5377,
+      "data": {
+        "slug": "04-keys-forgotten",
+        "narrative": "After clicking Forget keys, the confidential section immediately seals back into a locked card.",
+        "imageRelPath": "screenshots/04-04-keys-forgotten.png",
+        "index": 4
+      },
+      "id": 13,
+      "durationMs": 158
+    }
+  ]
+}

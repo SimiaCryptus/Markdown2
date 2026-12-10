@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-overview",
+  "title": "Episode 1 — Workspace & Opaque Resources",
+  "projectName": "Markdown2",
+  "generatedAt": "2026-12-10T09:08:26.468Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 1: Workspace overview, diagnostics, and opaque resources",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Initial Markdown2 workspace in Split view with sample opaque resources.",
+          "imageRelPath": "screenshots/01-01-split-workspace.png",
+          "alt": "Initial Markdown2 workspace in Split view with sample opaque resources."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Diagnostics tab showing the near-miss hint for image/jpg -> image/jpeg.",
+          "imageRelPath": "screenshots/02-02-diagnostics-hint.png",
+          "alt": "Diagnostics tab showing the near-miss hint for image/jpg -> image/jpeg."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Resources tab listing each embedded resource and its state.",
+          "imageRelPath": "screenshots/03-03-resources-inspector.png",
+          "alt": "Resources tab listing each embedded resource and its state."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Interactive Welcome tour document opened from the built-in About menu.",
+          "imageRelPath": "screenshots/04-04-welcome-tour.png",
+          "alt": "Interactive Welcome tour document opened from the built-in About menu."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Reader color theme switched from Settings → Appearance & Styles.",
+          "imageRelPath": "screenshots/05-05-theme-switched.png",
+          "alt": "Reader color theme switched from Settings → Appearance & Styles."
+        }
+      ],
+      "durationMs": 4165
+    }
+  ]
+}

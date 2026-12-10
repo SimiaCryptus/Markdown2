@@ -1,18 +1,25 @@
-import { createServer, type Server } from "node:http";
-import { existsSync, readFileSync, statSync } from "node:fs";
-import type { AddressInfo } from "node:net";
+import { existsSync } from "node:fs";
 import path from "node:path";
-import { DemoReport } from "../demoReport";
-import { DemoNarrator } from "../narrator";
-import { createSplashHelpers } from "./splash";
-import { demoClick, demoSelect, demoType, installDemoCursor } from "./uiMotion";
+import {
+  createDemoHarness,
+  demoClick,
+  demoSelect,
+  demoType,
+  installDemoCursor,
+  startStaticServer,
+  type EpisodeContext,
+} from "@cognotik/e2e-demo-kit";
 
-export { demoClick, demoSelect, demoType, installDemoCursor };
+export {
+  demoClick,
+  demoSelect,
+  demoType,
+  installDemoCursor,
+  type EpisodeContext,
+};
 
-const PROJECT_NAME = "Markdown2";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
-export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
-export const SERIES_DIR = path.join(DEMO_ROOT, "series");
+const DIST_DIR = path.join(REPO_ROOT, "apps", "pwa", "dist");
 const TOKENS_CSS_PATH = path.join(
   REPO_ROOT,
   "apps",
@@ -20,15 +27,6 @@ const TOKENS_CSS_PATH = path.join(
   "src",
   "tokens.css",
 );
-
-const splash = createSplashHelpers({
-  brandLabel: "Markdown2 · Reference Reader",
-  repoUrl: "https://github.com/SimiaCryptus/Markdown2",
-  installCmd: "cd apps/pwa && npm install && npm run dev",
-  tokensCssPath: TOKENS_CSS_PATH,
-});
-
-export const { showIntroSplash, showOutroSplash } = splash;
 
 export const DEMO_VAULT_PASSPHRASE = "demo-secret";
 
@@ -78,182 +76,44 @@ A resource with an invalid encoding or missing type never spills its raw bytes i
 BROKEN
 `;
 
-const VIRTUAL_FILES: Record<string, { contentType: string; body: string }> = {
-  "/demo-vault.md": {
-    contentType: "text/markdown; charset=utf-8",
-    body: DEMO_VAULT_DOC,
-  },
-};
-
-const MIME_TYPES: Record<string, string> = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".mjs": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".webmanifest": "application/manifest+json; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".webp": "image/webp",
-  ".ico": "image/x-icon",
-  ".wav": "audio/wav",
-  ".mp3": "audio/mpeg",
-  ".ogg": "audio/ogg",
-  ".wasm": "application/wasm",
-  ".woff": "font/woff",
-  ".woff2": "font/woff2",
-  ".ttf": "font/ttf",
-  ".md": "text/markdown; charset=utf-8",
-  ".csv": "text/csv; charset=utf-8",
-  ".tsv": "text/tab-separated-values; charset=utf-8",
-  ".txt": "text/plain; charset=utf-8",
-};
-
-interface StaticServerHandle {
-  url: string;
-  stop: () => Promise<void>;
-}
-
-async function startPwaStaticServer(): Promise<StaticServerHandle> {
-  const distDir = path.join(REPO_ROOT, "apps", "pwa", "dist");
-  const indexHtml = path.join(distDir, "index.html");
-  if (!existsSync(indexHtml)) {
-    throw new Error(
-      `Built PWA bundle not found at ${indexHtml}. Run "npm run build" in tools/Markdown2/apps/pwa first.`,
-    );
-  }
-
-  const server: Server = createServer((req, res) => {
-    const rawUrl = (req.url ?? "/").split("?")[0] ?? "/";
-    let decodedPath: string;
-    try {
-      decodedPath = decodeURIComponent(rawUrl);
-    } catch {
-      res.writeHead(400);
-      res.end("Bad Request");
-      return;
+export const harness = createDemoHarness({
+  projectName: "Markdown2",
+  brandLabel: "Markdown2 · Reference Reader",
+  repoRoot: REPO_ROOT,
+  repoUrl: "https://github.com/SimiaCryptus/Markdown2",
+  installCmd: "cd apps/pwa && npm install && npm run dev",
+  tokensCssPath: TOKENS_CSS_PATH,
+  startServer: async () => {
+    const indexHtml = path.join(DIST_DIR, "index.html");
+    if (!existsSync(indexHtml)) {
+      throw new Error(
+        `Built PWA bundle not found at ${indexHtml}. Run "npm run build" in tools/Markdown2/apps/pwa first.`,
+      );
     }
-
-    const virtual = VIRTUAL_FILES[decodedPath];
-    if (virtual) {
-      res.writeHead(200, {
-        "Content-Type": virtual.contentType,
-        "Cache-Control": "no-cache",
-      });
-      res.end(virtual.body);
-      return;
-    }
-
-    const relPath = decodedPath.replace(/^\/+/, "");
-    let filePath = path.resolve(distDir, relPath || "index.html");
-
-    if (!filePath.startsWith(distDir)) {
-      res.writeHead(403);
-      res.end("Forbidden");
-      return;
-    }
-
-    if (existsSync(filePath) && statSync(filePath).isDirectory()) {
-      filePath = path.join(filePath, "index.html");
-    }
-
-    if (!existsSync(filePath) || !statSync(filePath).isFile()) {
-      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end(`Not found: ${decodedPath}`);
-      return;
-    }
-
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] ?? "application/octet-stream";
-    res.writeHead(200, {
-      "Content-Type": contentType,
-      "Cache-Control": "no-cache",
+    return startStaticServer({
+      rootDir: DIST_DIR,
+      mimeTypes: {
+        ".webmanifest": "application/manifest+json; charset=utf-8",
+        ".csv": "text/csv; charset=utf-8",
+        ".tsv": "text/tab-separated-values; charset=utf-8",
+        ".txt": "text/plain; charset=utf-8",
+      },
+      virtualFiles: {
+        "/demo-vault.md": {
+          contentType: "text/markdown; charset=utf-8",
+          body: DEMO_VAULT_DOC,
+        },
+      },
     });
-    res.end(readFileSync(filePath));
-  });
+  },
+});
 
-  await new Promise<void>((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => resolve());
-  });
-
-  const addr = server.address() as AddressInfo;
-  const url = `http://127.0.0.1:${addr.port}/`;
-
-  return {
-    url,
-    stop: async () => {
-      await new Promise<void>((resolve) => {
-        server.close(() => resolve());
-      });
-    },
-  };
-}
-
-export interface EpisodeContext {
-  slug: string;
-  title: string;
-  appUrl: string;
-  demo: DemoReport;
-  narrator: DemoNarrator;
-  stopAll: (passed: boolean, rawVideoPath?: string) => Promise<void>;
-}
-
-export async function setupEpisode(options: {
-  slug: string;
-  title: string;
-  narrationLines: readonly string[];
-}): Promise<EpisodeContext> {
-  const episodeDir = path.join(SERIES_DIR, options.slug);
-  const demo = new DemoReport({
-    demoDir: episodeDir,
-    demoRoot: DEMO_ROOT,
-    title: options.title,
-    projectName: PROJECT_NAME,
-    tokensCssPath: TOKENS_CSS_PATH,
-  });
-  const narrator = new DemoNarrator();
-
-  demo.init();
-  // Prerender all TTS clips BEFORE Playwright starts recording video
-  await narrator.prerender(options.narrationLines);
-
-  if (process.env.DEMO_THEME?.trim()) {
-    demo.setTheme(process.env.DEMO_THEME.trim());
-  }
-
-  const server = await startPwaStaticServer();
-
-  return {
-    slug: options.slug,
-    title: options.title,
-    appUrl: server.url,
-    demo,
-    narrator,
-    stopAll: async (passed: boolean, rawVideoPath?: string) => {
-      try {
-        if (passed && narrator.enabled && rawVideoPath) {
-          const composed = narrator.composeVideo(
-            rawVideoPath,
-            demo.demoDir,
-            "video",
-          );
-          demo.setVideo({
-            videoRelPath: path.basename(composed.videoPath),
-            srtRelPath: path.basename(composed.srtPath),
-            vttRelPath: path.basename(composed.vttPath),
-            ttsProvider: composed.provider,
-            durationSec: composed.durationSec,
-            cueCount: composed.cueCount,
-          });
-        }
-      } finally {
-        narrator.cleanup();
-        demo.write();
-        await server.stop();
-      }
-    },
-  };
-}
+export const {
+  DEMO_ROOT,
+  SERIES_DIR,
+  setupEpisode,
+  defineEpisode,
+  showIntroSplash,
+  showOutroSplash,
+  buildSeriesIndex,
+} = harness;

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "slug": "06-reviews-and-scripts",
+  "title": "Episode 6 — Document Reviews & Local Display Scripts",
+  "projectName": "Markdown2",
+  "generatedAt": "2026-12-10T09:08:44.294Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 6: Peer JSON reviews, Display Scripts Manager, and clean inspector layout",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Peer review imported from alice.m2review.json and displayed in the Review inspector tab.",
+          "imageRelPath": "screenshots/01-01-peer-review-imported.png",
+          "alt": "Peer review imported from alice.m2review.json and displayed in the Review inspector tab."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Display Scripts Manager modal with Monaco JavaScript editor and starter recipes.",
+          "imageRelPath": "screenshots/02-02-scripts-manager.png",
+          "alt": "Display Scripts Manager modal with Monaco JavaScript editor and starter recipes."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Sandboxed Reading Time Badge script applied to the rendered document.",
+          "imageRelPath": "screenshots/03-03-script-applied.png",
+          "alt": "Sandboxed Reading Time Badge script applied to the rendered document."
+        }
+      ],
+      "durationMs": 3209
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-trust-and-encryption",
+  "title": "Episode 5 — Trust Boundaries & Encrypted Sections",
+  "projectName": "Markdown2",
+  "generatedAt": "2026-12-10T09:08:41.031Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 5: Age encryption, per-resource consent, and Forget keys",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Document opened with encrypted section locked, remote resource gated, and corrupted resource failed closed.",
+          "imageRelPath": "screenshots/01-01-sealed-document.png",
+          "alt": "Document opened with encrypted section locked, remote resource gated, and corrupted resource failed closed."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Nested Markdown2 document decrypted in memory, revealing its confidential milestone table.",
+          "imageRelPath": "screenshots/02-02-decrypted-section.png",
+          "alt": "Nested Markdown2 document decrypted in memory, revealing its confidential milestone table."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Linked SVG icon loaded after explicit per-resource consent.",
+          "imageRelPath": "screenshots/03-03-remote-approved.png",
+          "alt": "Linked SVG icon loaded after explicit per-resource consent."
+        },
+        {
+          "kind": "screenshot",
+          "text": "After clicking Forget keys, the confidential section immediately seals back into a locked card.",
+          "imageRelPath": "screenshots/04-04-keys-forgotten.png",
+          "alt": "After clicking Forget keys, the confidential section immediately seals back into a locked card."
+        }
+      ],
+      "durationMs": 5410
+    }
+  ]
+}

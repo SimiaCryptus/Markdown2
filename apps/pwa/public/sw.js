@@ -5,6 +5,8 @@ const SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
+  '/favicon.svg',
+  '/favicon-32.png',
   '/icon.svg',
   '/docs/index.md',
   '/docs/guide.md',

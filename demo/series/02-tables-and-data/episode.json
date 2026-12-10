@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-tables-and-data",
+  "title": "Episode 2 — Interactive Data Tables & Linked CSV",
+  "projectName": "Markdown2",
+  "generatedAt": "2026-12-10T09:08:29.494Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Interactive CSV grids, filtering, and linked data",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Embedded CSV resource rendered as a live interactive data grid.",
+          "imageRelPath": "screenshots/01-01-elements-grid.png",
+          "alt": "Embedded CSV resource rendered as a live interactive data grid."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Elements table sorted by Atomic mass in descending numeric order.",
+          "imageRelPath": "screenshots/02-02-sorted-descending.png",
+          "alt": "Elements table sorted by Atomic mass in descending numeric order."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Table filtered live to show only the 3 Noble gas rows.",
+          "imageRelPath": "screenshots/03-03-filtered-noble.png",
+          "alt": "Table filtered live to show only the 3 Noble gas rows."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Linked CSV resource (encoding=\"uri\") waiting for explicit user approval.",
+          "imageRelPath": "screenshots/04-04-linked-csv-locked.png",
+          "alt": "Linked CSV resource (encoding=\"uri\") waiting for explicit user approval."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Linked planets.csv fetched on demand and rendered as an interactive grid.",
+          "imageRelPath": "screenshots/05-05-linked-csv-loaded.png",
+          "alt": "Linked planets.csv fetched on demand and rendered as an interactive grid."
+        }
+      ],
+      "durationMs": 2961
+    }
+  ]
+}

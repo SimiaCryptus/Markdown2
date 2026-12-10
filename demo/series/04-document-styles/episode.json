@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-document-styles",
+  "title": "Episode 4 — Document Styles, Tabs & Reader Control",
+  "projectName": "Markdown2",
+  "generatedAt": "2026-12-10T09:08:35.564Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 4: Document stylesheets, style groups, tabs, and unstyled mode",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Document styles page in default Paper tint with the Styles inspector tab open.",
+          "imageRelPath": "screenshots/01-01-styles-paper.png",
+          "alt": "Document styles page in default Paper tint with the Styles inspector tab open."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Page tint switched to Night via the document-offered style choice.",
+          "imageRelPath": "screenshots/02-02-styles-night.png",
+          "alt": "Page tint switched to Night via the document-offered style choice."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Summary mode switch controlling visibility of detailed nested sections.",
+          "imageRelPath": "screenshots/03-03-summary-toggle.png",
+          "alt": "Summary mode switch controlling visibility of detailed nested sections."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Interactive WAI-ARIA tab group generated from md2-tabs=\"true\".",
+          "imageRelPath": "screenshots/04-04-tabbed-resources.png",
+          "alt": "Interactive WAI-ARIA tab group generated from md2-tabs=\"true\"."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Unstyled mode strips all document CSS while preserving all prose and structure.",
+          "imageRelPath": "screenshots/05-05-unstyled-mode.png",
+          "alt": "Unstyled mode strips all document CSS while preserving all prose and structure."
+        }
+      ],
+      "durationMs": 2878
+    }
+  ]
+}

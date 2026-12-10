@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Markdown2",
+  "generatedAt": "2026-12-10T09:08:44.533Z",
+  "episodes": [
+    {
+      "slug": "01-overview",
+      "title": "Episode 1 — Workspace & Opaque Resources",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-tables-and-data",
+      "title": "Episode 2 — Interactive Data Tables & Linked CSV",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-diagrams-and-charts",
+      "title": "Episode 3 — Diagrams, Math & Interactive Charts",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-document-styles",
+      "title": "Episode 4 — Document Styles, Tabs & Reader Control",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "05-trust-and-encryption",
+      "title": "Episode 5 — Trust Boundaries & Encrypted Sections",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "06-reviews-and-scripts",
+      "title": "Episode 6 — Document Reviews & Local Display Scripts",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

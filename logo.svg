@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c2839"/>
+      <stop offset="55%" stop-color="#1c1926"/>
+      <stop offset="100%" stop-color="#12101a"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0c674" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#b8862f" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#eae2d2"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0c674"/>
+      <stop offset="100%" stop-color="#b0802a"/>
+    </linearGradient>
+    <linearGradient id="resOuter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#173a3a"/>
+      <stop offset="100%" stop-color="#0d2125"/>
+    </linearGradient>
+    <linearGradient id="resInner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#272336"/>
+      <stop offset="100%" stop-color="#161421"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6d58c"/>
+      <stop offset="100%" stop-color="#c48f32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded badge backdrop -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="106" fill="none" stroke="url(#rim)" stroke-width="3.5"/>
+
+  <!-- Subtle architectural glow behind the page -->
+  <circle cx="256" cy="260" r="186" fill="#2dd4bf" opacity="0.06"/>
+
+  <!-- Soft offset drop shadow behind main vellum page -->
+  <path d="M138 86 H330 L408 164 V416 A26 26 0 0 1 382 442 H138 A26 26 0 0 1 112 416 V112 A26 26 0 0 1 138 86 Z"
+        fill="#09070f" opacity="0.55"/>
+
+  <!-- Main Vellum Markdown Document (centered horizontally: 104..408, width 304) -->
+  <path d="M130 74 H330 L408 152 V412 A26 26 0 0 1 382 438 H130 A26 26 0 0 1 104 412 V100 A26 26 0 0 1 130 74 Z"
+        fill="url(#paper)"/>
+  <!-- Folded dog-ear corner in antique gold -->
+  <path d="M330 74 V134 A18 18 0 0 0 348 152 H408 Z" fill="url(#fold)"/>
+  <!-- Subtle fold crease shadow -->
+  <path d="M344 152 H408 V165 L344 152 Z" fill="#2a2733" opacity="0.14"/>
+
+  <!-- Markdown Heading Cue: crisp geometric '#' + heading bar + prose line -->
+  <g stroke="#0f6b5f" stroke-width="5" stroke-linecap="round">
+    <line x1="143" y1="103" x2="139" y2="127"/>
+    <line x1="155" y1="103" x2="151" y2="127"/>
+    <line x1="134" y1="110" x2="160" y2="110"/>
+    <line x1="132" y1="120" x2="158" y2="120"/>
+  </g>
+  <rect x="172" y="107" width="128" height="16" rx="5" fill="#2a2733"/>
+  <rect x="134" y="139" width="176" height="10" rx="5" fill="#7c7585" opacity="0.55"/>
+
+  <!-- Outer Opaque Typed Resource Container (centered: 124..388, width 264) -->
+  <rect x="124" y="170" width="264" height="222" rx="22" fill="url(#resOuter)" stroke="#26b8a6" stroke-width="4.5"/>
+
+  <!-- Resource Header: signature <<< triple-chevron delimiter + type pill + seal -->
+  <g fill="none" stroke="url(#gold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M162 195 L148 207 L162 219"/>
+    <path d="M181 195 L167 207 L181 219"/>
+    <path d="M200 195 L186 207 L200 219"/>
+  </g>
+  <!-- Typed MIME pill -->
+  <rect x="218" y="196" width="84" height="22" rx="11" fill="#2dd4bf" opacity="0.24"/>
+  <rect x="231" y="204" width="58" height="6" rx="3" fill="#5eead4"/>
+  <!-- Seal / lock indicator -->
+  <circle cx="356" cy="207" r="9" fill="url(#gold)"/>
+
+  <!-- Header divider -->
+  <line x1="142" y1="236" x2="370" y2="236" stroke="#2dd4bf" stroke-opacity="0.3" stroke-width="2.5"/>
+
+  <!-- Nested Inner Resource Frame (recursive nesting with its own <<< header) -->
+  <rect x="144" y="252" width="224" height="122" rx="16" fill="url(#resInner)" stroke="#e5b75e" stroke-width="4" stroke-opacity="0.9"/>
+
+  <!-- Nested inner header: mini <<< chevrons + inner type bar -->
+  <g fill="none" stroke="#5eead4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 269 L161 276 L170 283"/>
+    <path d="M183 269 L174 276 L183 283"/>
+    <path d="M196 269 L187 276 L196 283"/>
+  </g>
+  <rect x="210" y="272" width="70" height="8" rx="4" fill="#e5b75e" opacity="0.9"/>
+
+  <!-- Rich typed payload inside nested resource: crisp 3-bar chart + 3-node diagram -->
+  <g>
+    <!-- 3-bar chart on left -->
+    <rect x="166" y="328" width="16" height="28" rx="4" fill="#2dd4bf" opacity="0.65"/>
+    <rect x="190" y="312" width="16" height="44" rx="4" fill="#2dd4bf"/>
+    <rect x="214" y="298" width="16" height="58" rx="4" fill="url(#gold)"/>
+    <!-- 3-node connected topology on right -->
+    <line x1="266" y1="316" x2="332" y2="308" stroke="#5eead4" stroke-width="5" stroke-linecap="round"/>
+    <line x1="266" y1="316" x2="306" y2="348" stroke="#e5b75e" stroke-width="5" stroke-linecap="round"/>
+    <line x1="332" y1="308" x2="306" y2="348" stroke="#5eead4" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="266" cy="316" r="11" fill="#fffdf8" stroke="#2dd4bf" stroke-width="4"/>
+    <circle cx="332" cy="308" r="11" fill="#fffdf8" stroke="#2dd4bf" stroke-width="4"/>
+    <circle cx="306" cy="348" r="11" fill="url(#gold)"/>
+  </g>
+
+  <!-- Bottom prose continuation line on vellum page (showing resource lives cleanly inside text) -->
+  <rect x="134" y="410" width="164" height="10" rx="5" fill="#7c7585" opacity="0.48"/>
+</svg>

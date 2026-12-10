@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-diagrams-and-charts",
+  "title": "Episode 3 — Diagrams, Math & Interactive Charts",
+  "projectName": "Markdown2",
+  "generatedAt": "2026-12-10T09:08:32.625Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 3: Offline diagrams, math, Plotly, and Vega-Lite charts",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Developer features overview with handler table and syntax-highlighted code.",
+          "imageRelPath": "screenshots/01-01-developer-overview.png",
+          "alt": "Developer features overview with handler table and syntax-highlighted code."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Mermaid sequence diagram rendered in an isolated sandboxed frame.",
+          "imageRelPath": "screenshots/02-02-mermaid-diagram.png",
+          "alt": "Mermaid sequence diagram rendered in an isolated sandboxed frame."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Graphviz diagram compiled locally in WebAssembly.",
+          "imageRelPath": "screenshots/03-03-graphviz-wasm.png",
+          "alt": "Graphviz diagram compiled locally in WebAssembly."
+        },
+        {
+          "kind": "screenshot",
+          "text": "TeX and MathML equations typeset with MathJax.",
+          "imageRelPath": "screenshots/04-04-mathjax-equations.png",
+          "alt": "TeX and MathML equations typeset with MathJax."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Interactive Plotly bar chart rendered from inline JSON resource.",
+          "imageRelPath": "screenshots/05-05-plotly-bar-chart.png",
+          "alt": "Interactive Plotly bar chart rendered from inline JSON resource."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Vega-Lite chart built from an embedded JSON specification.",
+          "imageRelPath": "screenshots/06-06-vegalite-chart.png",
+          "alt": "Vega-Lite chart built from an embedded JSON specification."
+        }
+      ],
+      "durationMs": 3066
+    }
+  ]
+}
