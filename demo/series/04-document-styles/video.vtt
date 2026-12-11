@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:03.445 --> 00:00:13.205
+00:00:03.449 --> 00:00:13.209
 Markdown2 documents can carry ordinary CSS in stylesheet resources, giving readers named choices and toggles while keeping the reader in complete control.
 
 2
-00:00:13.808 --> 00:00:24.528
+00:00:13.819 --> 00:00:24.539
 In the Styles tab, this document offers a Page tint choice. Switching between Paper, Sepia, and Night updates the page immediately and remembers your preference by name.
 
 3
-00:00:25.145 --> 00:00:32.985
+00:00:25.149 --> 00:00:32.989
 A single-member style group acts as a switch. Turning on Summary mode hides every detailed nested document in one click.
 
 4
-00:00:33.598 --> 00:00:42.638
+00:00:33.582 --> 00:00:42.622
 Resources can also render as accessible tab groups, either from consecutive siblings or from top-level headings inside a single Markdown resource.
 
 5
-00:00:43.237 --> 00:00:52.917
+00:00:43.208 --> 00:00:52.888
 Press Control Shift U — or toggle Document styles in Settings — to strip every document stylesheet at once. The words and structure stay intact.
 
 6
-00:00:53.514 --> 00:01:02.154
+00:00:53.468 --> 00:01:02.108
 You can also open Appearance and Styles to choose a reader theme and write your own user CSS in Monaco that takes priority over every document.
 

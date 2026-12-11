@@ -15,24 +15,24 @@ import type { CanonicalJson, Value } from '@datacalc/core';
 import { basemapFor, parseGeoJson, type GeoSummary } from './geo.js';
 import { parsePlotly, parseVegaLite } from './charts.js';
 
- /* Developer handlers for the PWA:
- *
- * - code: read-only Monaco editor in a sandboxed, opaque-origin frame;
- * - text/vnd.mermaid: Mermaid in a sandboxed frame;
- * - application/x-tex, application/mathml+xml: MathJax to SVG, shown through <img>;
-  * - model/x3d+xml, model/x3d-vrml, model/vrml: X3D scenes drawn by X_ITE in a sandboxed frame;
- * - text/uri-list: an embedded web page in a sandboxed frame;
+/* Developer handlers for the PWA:
+*
+* - code: read-only Monaco editor in a sandboxed, opaque-origin frame;
+* - text/vnd.mermaid: Mermaid in a sandboxed frame;
+* - application/x-tex, application/mathml+xml: MathJax to SVG, shown through <img>;
+ * - model/x3d+xml, model/x3d-vrml, model/vrml: X3D scenes drawn by X_ITE in a sandboxed frame;
+* - text/uri-list: an embedded web page in a sandboxed frame;
 * - application/vnd.google.charts+json: Google Charts in a sandboxed frame;
 * - application/geo+json: an interactive map (MapLibre GL JS, OpenFreeMap tiles) in a sandboxed frame;
 * - text/vnd.tartlet: a Tartlet music sketch with a player in a sandboxed frame;
 * - text/vnd.datacalc, application/vnd.datacalc+json: a live DataCalculator workbook in a sandboxed frame.
- *
- * Frames always carry the escaped source as a fallback, which stays visible
- * until the frame reports that it has drawn (offline, blocked or failed).
- *
- * Embedded pages and charts reach the network, so they are drawn only when
- * `remoteAllowed` says so (§5.5: rendering never grants network access).
- */
+*
+* Frames always carry the escaped source as a fallback, which stays visible
+* until the frame reports that it has drawn (offline, blocked or failed).
+*
+* Embedded pages and charts reach the network, so they are drawn only when
+* `remoteAllowed` says so (§5.5: rendering never grants network access).
+*/
 
 const MAX_CODE = 200_000;
 const MAX_DIAGRAM = 50_000;
@@ -177,24 +177,24 @@ export const mermaidHandler: Handler = {
 
 
 export const X3D_TYPES: readonly string[] = ['model/x3d+xml', 'model/x3d-vrml', 'model/vrml'];
-  /* X3D scenes, drawn by X_ITE in an opaque-origin frame (/sandbox/x3d.html).
-  * The frame fetches nothing from the web; external references only work as
-  * data: URLs. The escaped source stays visible until the scene has drawn.
-  */
+/* X3D scenes, drawn by X_ITE in an opaque-origin frame (/sandbox/x3d.html).
+* The frame fetches nothing from the web; external references only work as
+* data: URLs. The escaped source stays visible until the scene has drawn.
+*/
 export const x3dHandler: Handler = {
-   types: X3D_TYPES,
-   capabilities: ['view'],
-   render: (bytes, ctx) =>
-     new Promise<string>((resolve) => {
-       // A throw inside the executor rejects: handler-error fallback.
-       const src = strictUtf8(bytes);
-       if (src.length > MAX_SCENE) throw new Error('scene too large');
-       const lang = ctx.type === 'model/x3d+xml' ? 'xml' : 'vrml';
-       const title = ctx.node?.resource.attributes.get('title') ?? 'X3D scene';
-       resolve(
-         `<div class="m2-frame-host m2-x3d"><pre class="m2-frame-fallback"><code class="language-${lang}">${escapeHtml(src)}</code></pre>${frameHtml('x3d', src, title, lang)}</div>`,
-       );
-     }),
+  types: X3D_TYPES,
+  capabilities: ['view'],
+  render: (bytes, ctx) =>
+    new Promise<string>((resolve) => {
+      // A throw inside the executor rejects: handler-error fallback.
+      const src = strictUtf8(bytes);
+      if (src.length > MAX_SCENE) throw new Error('scene too large');
+      const lang = ctx.type === 'model/x3d+xml' ? 'xml' : 'vrml';
+      const title = ctx.node?.resource.attributes.get('title') ?? 'X3D scene';
+      resolve(
+        `<div class="m2-frame-host m2-x3d"><pre class="m2-frame-fallback"><code class="language-${lang}">${escapeHtml(src)}</code></pre>${frameHtml('x3d', src, title, lang)}</div>`,
+      );
+    }),
 };
 
 // ------------------------------------------------------------------ music (Tartlet)
@@ -297,9 +297,9 @@ export const datacalcHandler: Handler = {
     const note = `Live calculator${sheets > 0 ? ` with ${sheets} sheet${sheets === 1 ? '' : 's'}` : ''}. Its values are listed below until it loads.`;
     const errList = errors.length
       ? `<ul class="m2-calc-errors">${errors
-          .slice(0, 20)
-          .map((m) => `<li>${escapeHtml(m)}</li>`)
-          .join('')}</ul>`
+        .slice(0, 20)
+        .map((m) => `<li>${escapeHtml(m)}</li>`)
+        .join('')}</ul>`
       : '';
     const table = rows === '' ? '' : `<table class="m2-calc-values"><thead><tr><th>Name</th><th>Value</th></tr></thead><tbody>${rows}</tbody></table>`;
     return `<div class="m2-frame-host m2-calc"><div class="m2-frame-fallback"><p class="m2-chart-note">${escapeHtml(note)}</p>${errList}${table}</div>${frameHtml('datacalc', src, title, json ? 'json' : 'text')}</div>`;
@@ -602,7 +602,7 @@ export const mathHandler: Handler = {
   async render(bytes, ctx) {
     const src = strictUtf8(bytes);
     if (src.length > MAX_MATH) throw new Error('formula too large');
-    const { mathToSvg } = await import('./math.js');
+    const { mathToSvg } = await import('./tools.js');
     const svg = mathToSvg(src, ctx.type === 'application/mathml+xml' ? 'mathml' : 'tex');
     const data = encodeBase64(new TextEncoder().encode(svg));
     return `<div class="m2-math-block"><img class="m2-math" alt="${escapeHtml(src)}" src="data:image/svg+xml;base64,${data}"></div>`;

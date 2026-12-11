@@ -168,7 +168,7 @@ BIG
 - CommonMark 0.31.2 plus GFM tables (alignment `:---`, `:---:`, `---:`; inline content only) and `~~strike~~`.
 - Raw HTML is never passed through. Embed HTML as a resource instead.
 - Images in prose (`![alt](url)`) are never fetched. They render as links.
-- There is no inline `$…$` math. Math is block-level only.
+- There is no inline `$…$` tools. Math is block-level only.
 - Tables, including Markdown ones, get sort, filter, column hide and resize controls.
 
 **Handlers by type**

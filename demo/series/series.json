@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T11:45:46.982Z",
+  "generatedAt": "2026-12-10T14:21:43.852Z",
   "episodes": [
     {
       "slug": "01-overview",
       "title": "Episode 1 — Workspace & Opaque Resources",
-      "duration": "66.2s",
-      "durationSec": 66.2,
+      "duration": "66.3s",
+      "durationSec": 66.32,
       "provider": "elevenlabs",
       "cueCount": 7,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-tables-and-data",
       "title": "Episode 2 — Interactive Data Tables & Linked CSV",
-      "duration": "57.1s",
-      "durationSec": 57.08,
+      "duration": "57.2s",
+      "durationSec": 57.16,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-diagrams-and-charts",
       "title": "Episode 3 — Diagrams, Math & Interactive Charts",
-      "duration": "67.4s",
-      "durationSec": 67.36,
+      "duration": "67.3s",
+      "durationSec": 67.32,
       "provider": "elevenlabs",
       "cueCount": 7,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-document-styles",
       "title": "Episode 4 — Document Styles, Tabs & Reader Control",
-      "duration": "67.0s",
-      "durationSec": 66.96,
+      "duration": "66.9s",
+      "durationSec": 66.92,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -62,8 +62,8 @@
     {
       "slug": "05-trust-and-encryption",
       "title": "Episode 5 — Trust Boundaries & Encrypted Sections",
-      "duration": "64.9s",
-      "durationSec": 64.88,
+      "duration": "64.8s",
+      "durationSec": 64.84,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -76,8 +76,8 @@
     {
       "slug": "06-reviews-and-scripts",
       "title": "Episode 6 — Document Reviews & Local Display Scripts",
-      "duration": "49.8s",
-      "durationSec": 49.76,
+      "duration": "49.7s",
+      "durationSec": 49.72,
       "provider": "elevenlabs",
       "cueCount": 4,
       "hasVideo": true,

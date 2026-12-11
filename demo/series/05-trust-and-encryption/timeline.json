@@ -3,8 +3,8 @@
   "slug": "05-trust-and-encryption",
   "title": "Episode 5 — Trust Boundaries & Encrypted Sections",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T11:44:52.751Z",
-  "clockOriginEpochMs": 1796903022368,
+  "generatedAt": "2026-12-10T14:20:49.546Z",
+  "clockOriginEpochMs": 1796912379220,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 64880,
-    "rawVideoDurationMs": 64360
+    "durationMs": 64840,
+    "rawVideoDurationMs": 64320
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2490,
-      "durationMs": 2488,
+      "startMs": 3,
+      "endMs": 2483,
+      "durationMs": 2480,
       "label": "Trust Boundaries & Encryption"
     },
     "gameplay": {
-      "startMs": 2490,
-      "endMs": 60562,
-      "durationMs": 58072,
+      "startMs": 2483,
+      "endMs": 60525,
+      "durationMs": 58042,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 60562,
-      "endMs": 64429,
-      "durationMs": 3867,
+      "startMs": 60525,
+      "endMs": 64386,
+      "durationMs": 3861,
       "label": "Explore Markdown2 · Reference Reader"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 5: Age encryption, per-resource consent, and Forget keys",
         "status": "passed",
         "startMs": 0,
-        "endMs": 64430,
-        "durationMs": 64496
+        "endMs": 64388,
+        "durationMs": 64457
       }
     ]
   },
@@ -49,12 +49,12 @@
     {
       "kind": "splash_intro",
       "label": "Trust Boundaries & Encryption",
-      "startMs": 2,
-      "endMs": 2490,
+      "startMs": 3,
+      "endMs": 2483,
       "box": {
         "x": 166.1,
         "y": 311,
-        "width": 1107.8,
+        "width": 1107.7,
         "height": 404.3,
         "normX": 0.1154,
         "normY": 0.311,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2488
+      "durationMs": 2480
     },
     {
       "kind": "click",
       "label": "Read",
-      "startMs": 3143,
-      "endMs": 3265,
+      "startMs": 3125,
+      "endMs": 3262,
       "point": {
         "x": 1090.3,
         "y": 27.2,
@@ -106,13 +106,13 @@
         "button": "left"
       },
       "id": 2,
-      "durationMs": 122
+      "durationMs": 137
     },
     {
       "kind": "click",
       "label": "tab-res",
-      "startMs": 3265,
-      "endMs": 3378,
+      "startMs": 3262,
+      "endMs": 3369,
       "point": {
         "x": 1239.2,
         "y": 78.2,
@@ -140,13 +140,13 @@
         "button": "left"
       },
       "id": 3,
-      "durationMs": 113
+      "durationMs": 107
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3378,
-      "endMs": 13778,
+      "startMs": 3369,
+      "endMs": 13769,
       "durationMs": 10400,
       "data": {
         "cueIndex": 1,
@@ -159,8 +159,8 @@
     {
       "kind": "screenshot",
       "label": "01-sealed-document",
-      "startMs": 14252,
-      "endMs": 14378,
+      "startMs": 14235,
+      "endMs": 14368,
       "data": {
         "slug": "01-sealed-document",
         "narrative": "Document opened with encrypted section locked, remote resource gated, and corrupted resource failed closed.",
@@ -168,13 +168,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 126
+      "durationMs": 133
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14378,
-      "endMs": 24618,
+      "startMs": 14368,
+      "endMs": 24608,
       "durationMs": 10240,
       "data": {
         "cueIndex": 2,
@@ -187,8 +187,8 @@
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 25094,
-      "endMs": 33254,
+      "startMs": 25086,
+      "endMs": 33246,
       "durationMs": 8160,
       "data": {
         "cueIndex": 3,
@@ -201,8 +201,8 @@
     {
       "kind": "click",
       "label": "Unlock Confidential Q4 Launch Plan",
-      "startMs": 25758,
-      "endMs": 26296,
+      "startMs": 25754,
+      "endMs": 26292,
       "point": {
         "x": 1134.7,
         "y": 347.2,
@@ -227,7 +227,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25094
+        "glideStartMs": 25086
       },
       "id": 8,
       "durationMs": 538
@@ -235,8 +235,8 @@
     {
       "kind": "click",
       "label": "click",
-      "startMs": 27444,
-      "endMs": 27757,
+      "startMs": 27422,
+      "endMs": 27746,
       "point": {
         "x": 720,
         "y": 574.5,
@@ -258,16 +258,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26325
+        "glideStartMs": 26330
       },
       "id": 9,
-      "durationMs": 313
+      "durationMs": 324
     },
     {
       "kind": "type",
       "label": "type",
-      "startMs": 27757,
-      "endMs": 28579,
+      "startMs": 27746,
+      "endMs": 28571,
       "point": {
         "x": 720,
         "y": 574.5,
@@ -291,13 +291,13 @@
         "text": "demo-secret"
       },
       "id": 10,
-      "durationMs": 822
+      "durationMs": 825
     },
     {
       "kind": "click",
       "label": "Unlock",
-      "startMs": 29591,
-      "endMs": 30999,
+      "startMs": 29557,
+      "endMs": 31047,
       "point": {
         "x": 905.1,
         "y": 662.9,
@@ -321,16 +321,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28580
+        "glideStartMs": 28571
       },
       "id": 11,
-      "durationMs": 1408
+      "durationMs": 1490
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33715,
-      "endMs": 41235,
+      "startMs": 33707,
+      "endMs": 41227,
       "durationMs": 7520,
       "data": {
         "cueIndex": 4,
@@ -343,8 +343,8 @@
     {
       "kind": "screenshot",
       "label": "02-decrypted-section",
-      "startMs": 41711,
-      "endMs": 41830,
+      "startMs": 41699,
+      "endMs": 41827,
       "data": {
         "slug": "02-decrypted-section",
         "narrative": "Nested Markdown2 document decrypted in memory, revealing its confidential milestone table.",
@@ -352,13 +352,13 @@
         "index": 2
       },
       "id": 13,
-      "durationMs": 119
+      "durationMs": 128
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 41830,
-      "endMs": 49830,
+      "startMs": 41827,
+      "endMs": 49827,
       "durationMs": 8000,
       "data": {
         "cueIndex": 5,
@@ -371,8 +371,8 @@
     {
       "kind": "click",
       "label": "Unlock Project icon (linked resource)",
-      "startMs": 42512,
-      "endMs": 43042,
+      "startMs": 42555,
+      "endMs": 43086,
       "point": {
         "x": 1134.7,
         "y": 462.6,
@@ -397,16 +397,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41867
+        "glideStartMs": 41878
       },
       "id": 15,
-      "durationMs": 530
+      "durationMs": 531
     },
     {
       "kind": "click",
       "label": "Load this one",
-      "startMs": 44029,
-      "endMs": 45452,
+      "startMs": 44109,
+      "endMs": 45577,
       "point": {
         "x": 885.5,
         "y": 614.9,
@@ -430,16 +430,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43052
+        "glideStartMs": 43095
       },
       "id": 16,
-      "durationMs": 1423
+      "durationMs": 1468
     },
     {
       "kind": "screenshot",
       "label": "03-remote-approved",
-      "startMs": 50311,
-      "endMs": 50428,
+      "startMs": 50305,
+      "endMs": 50420,
       "data": {
         "slug": "03-remote-approved",
         "narrative": "Linked SVG icon loaded after explicit per-resource consent.",
@@ -447,13 +447,13 @@
         "index": 3
       },
       "id": 17,
-      "durationMs": 117
+      "durationMs": 115
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 50428,
-      "endMs": 59948,
+      "startMs": 50420,
+      "endMs": 59940,
       "durationMs": 9520,
       "data": {
         "cueIndex": 6,
@@ -466,8 +466,8 @@
     {
       "kind": "click",
       "label": "settings-btn",
-      "startMs": 51107,
-      "endMs": 51572,
+      "startMs": 51104,
+      "endMs": 51571,
       "point": {
         "x": 1292.1,
         "y": 27.2,
@@ -492,16 +492,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 50456
+        "glideStartMs": 50447
       },
       "id": 19,
-      "durationMs": 465
+      "durationMs": 467
     },
     {
       "kind": "click",
       "label": "Forget keys Clear every in-memory key and grant",
-      "startMs": 52266,
-      "endMs": 52796,
+      "startMs": 52268,
+      "endMs": 52804,
       "point": {
         "x": 1170.8,
         "y": 305.4,
@@ -529,13 +529,13 @@
         "glideStartMs": 51582
       },
       "id": 20,
-      "durationMs": 530
+      "durationMs": 536
     },
     {
       "kind": "screenshot",
       "label": "04-keys-forgotten",
-      "startMs": 60419,
-      "endMs": 60555,
+      "startMs": 60411,
+      "endMs": 60519,
       "data": {
         "slug": "04-keys-forgotten",
         "narrative": "After clicking Forget keys, the confidential section immediately seals back into a locked card.",
@@ -543,22 +543,22 @@
         "index": 4
       },
       "id": 21,
-      "durationMs": 136
+      "durationMs": 108
     },
     {
       "kind": "splash_outro",
       "label": "Explore Markdown2 · Reference Reader",
-      "startMs": 60562,
-      "endMs": 64429,
+      "startMs": 60525,
+      "endMs": 64386,
       "box": {
-        "x": 166.1,
-        "y": 239.9,
-        "width": 1107.8,
-        "height": 546.4,
-        "normX": 0.1154,
-        "normY": 0.2399,
-        "normWidth": 0.7693,
-        "normHeight": 0.5464
+        "x": 167.2,
+        "y": 242.8,
+        "width": 1105.6,
+        "height": 545.4,
+        "normX": 0.1161,
+        "normY": 0.2428,
+        "normWidth": 0.7678,
+        "normHeight": 0.5454
       },
       "data": {
         "heading": "Explore Markdown2 · Reference Reader",
@@ -566,18 +566,18 @@
         "installCmd": "cd apps/pwa && npm install && npm run dev",
         "theme": "system",
         "qrBox": {
-          "x": 949.5,
-          "y": 373.2,
-          "width": 253.2,
-          "height": 279.9,
-          "normX": 0.6594,
-          "normY": 0.3732,
-          "normWidth": 0.1758,
-          "normHeight": 0.2799
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
         }
       },
       "id": 22,
-      "durationMs": 3867
+      "durationMs": 3861
     }
   ]
 }

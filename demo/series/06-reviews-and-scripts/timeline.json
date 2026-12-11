@@ -3,8 +3,8 @@
   "slug": "06-reviews-and-scripts",
   "title": "Episode 6 — Document Reviews & Local Display Scripts",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T11:45:46.751Z",
-  "clockOriginEpochMs": 1796903092861,
+  "generatedAt": "2026-12-10T14:21:43.620Z",
+  "clockOriginEpochMs": 1796912449655,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 49760,
-    "rawVideoDurationMs": 49240
+    "durationMs": 49720,
+    "rawVideoDurationMs": 49200
   },
   "segments": {
     "introSplash": {
-      "startMs": 5,
-      "endMs": 2498,
-      "durationMs": 2493,
+      "startMs": 2,
+      "endMs": 2485,
+      "durationMs": 2483,
       "label": "Reviews & Display Scripts"
     },
     "gameplay": {
-      "startMs": 2498,
-      "endMs": 45416,
-      "durationMs": 42918,
+      "startMs": 2485,
+      "endMs": 45399,
+      "durationMs": 42914,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 45416,
-      "endMs": 49290,
-      "durationMs": 3874,
+      "startMs": 45399,
+      "endMs": 49271,
+      "durationMs": 3872,
       "label": "Explore Markdown2 · Reference Reader"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 6: Peer JSON reviews, Display Scripts Manager, and clean inspector layout",
         "status": "passed",
         "startMs": 0,
-        "endMs": 49292,
-        "durationMs": 49357
+        "endMs": 49273,
+        "durationMs": 49337
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Reviews & Display Scripts",
-      "startMs": 5,
-      "endMs": 2498,
+      "startMs": 2,
+      "endMs": 2485,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2493
+      "durationMs": 2483
     },
     {
       "kind": "click",
       "label": "tab-review",
-      "startMs": 3956,
-      "endMs": 4433,
+      "startMs": 3904,
+      "endMs": 4389,
       "point": {
         "x": 1384.2,
         "y": 78.2,
@@ -106,16 +106,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3207
+        "glideStartMs": 3169
       },
       "id": 2,
-      "durationMs": 477
+      "durationMs": 485
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4433,
-      "endMs": 14833,
+      "startMs": 4389,
+      "endMs": 14789,
       "durationMs": 10400,
       "data": {
         "cueIndex": 1,
@@ -128,8 +128,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15300,
-      "endMs": 24660,
+      "startMs": 15257,
+      "endMs": 24617,
       "durationMs": 9360,
       "data": {
         "cueIndex": 2,
@@ -142,8 +142,8 @@
     {
       "kind": "screenshot",
       "label": "01-peer-review-imported",
-      "startMs": 25136,
-      "endMs": 25268,
+      "startMs": 25094,
+      "endMs": 25249,
       "data": {
         "slug": "01-peer-review-imported",
         "narrative": "Peer review imported from alice.m2review.json and displayed in the Review inspector tab.",
@@ -151,13 +151,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 132
+      "durationMs": 155
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 25268,
-      "endMs": 36068,
+      "startMs": 25249,
+      "endMs": 36049,
       "durationMs": 10800,
       "data": {
         "cueIndex": 3,
@@ -170,8 +170,8 @@
     {
       "kind": "click",
       "label": "settings-btn",
-      "startMs": 25953,
-      "endMs": 26431,
+      "startMs": 25928,
+      "endMs": 26401,
       "point": {
         "x": 1292.1,
         "y": 27.2,
@@ -196,16 +196,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25268
+        "glideStartMs": 25249
       },
       "id": 7,
-      "durationMs": 478
+      "durationMs": 473
     },
     {
       "kind": "click",
       "label": "Display Scripts… Manage local Greasemonkey-style scripts",
-      "startMs": 27128,
-      "endMs": 27662,
+      "startMs": 27103,
+      "endMs": 27627,
       "point": {
         "x": 1170.8,
         "y": 161.9,
@@ -230,16 +230,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26443
+        "glideStartMs": 26416
       },
       "id": 8,
-      "durationMs": 534
+      "durationMs": 524
     },
     {
       "kind": "click",
       "label": "+ Install recipe",
-      "startMs": 29211,
-      "endMs": 29907,
+      "startMs": 29367,
+      "endMs": 30052,
       "point": {
         "x": 312.7,
         "y": 659.9,
@@ -263,16 +263,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27690
+        "glideStartMs": 27659
       },
       "id": 9,
-      "durationMs": 696
+      "durationMs": 685
     },
     {
       "kind": "screenshot",
       "label": "02-scripts-manager",
-      "startMs": 29934,
-      "endMs": 30305,
+      "startMs": 30075,
+      "endMs": 30445,
       "data": {
         "slug": "02-scripts-manager",
         "narrative": "Display Scripts Manager modal with Monaco JavaScript editor and starter recipes.",
@@ -280,13 +280,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 371
+      "durationMs": 370
     },
     {
       "kind": "click",
       "label": "mgr-close",
-      "startMs": 31825,
-      "endMs": 32451,
+      "startMs": 31906,
+      "endMs": 32490,
       "point": {
         "x": 670.8,
         "y": 233,
@@ -311,16 +311,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30305
+        "glideStartMs": 30445
       },
       "id": 11,
-      "durationMs": 626
+      "durationMs": 584
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 36531,
-      "endMs": 44771,
+      "startMs": 36515,
+      "endMs": 44755,
       "durationMs": 8240,
       "data": {
         "cueIndex": 4,
@@ -333,8 +333,8 @@
     {
       "kind": "screenshot",
       "label": "03-script-applied",
-      "startMs": 45249,
-      "endMs": 45405,
+      "startMs": 45234,
+      "endMs": 45388,
       "data": {
         "slug": "03-script-applied",
         "narrative": "Sandboxed Reading Time Badge script applied to the rendered document.",
@@ -342,13 +342,13 @@
         "index": 3
       },
       "id": 13,
-      "durationMs": 156
+      "durationMs": 154
     },
     {
       "kind": "splash_outro",
       "label": "Explore Markdown2 · Reference Reader",
-      "startMs": 45416,
-      "endMs": 49290,
+      "startMs": 45399,
+      "endMs": 49271,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -376,7 +376,7 @@
         }
       },
       "id": 14,
-      "durationMs": 3874
+      "durationMs": 3872
     }
   ]
 }

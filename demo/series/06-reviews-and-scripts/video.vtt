@@ -1,18 +1,18 @@
 WEBVTT
 
 1
-00:00:04.433 --> 00:00:14.833
+00:00:04.389 --> 00:00:14.789
 Markdown2 now supports peer document reviews with portable JSON exchange, plus a local collection of sandboxed Greasemonkey-style display scripts managed from Settings.
 
 2
-00:00:15.300 --> 00:00:24.660
+00:00:15.257 --> 00:00:24.617
 In the Review tab, you can import a peer's review JSON file, jump straight to anchored quotes, and optionally embed the review directly into the document.
 
 3
-00:00:25.268 --> 00:00:36.068
+00:00:25.249 --> 00:00:36.049
 Open Settings and choose Display Scripts to manage your local collection in a dedicated Monaco JavaScript editor, install starter recipes, and reorder or toggle scripts safely.
 
 4
-00:00:36.531 --> 00:00:44.771
+00:00:36.515 --> 00:00:44.755
 Once enabled, sandboxed display scripts enhance the rendered page automatically while staying strictly isolated from your keys and settings.
 

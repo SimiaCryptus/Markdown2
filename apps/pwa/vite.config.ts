@@ -12,10 +12,10 @@ const here = (p: string): string => fileURLToPath(new URL(p, import.meta.url));
 const tartletPkgs = here('../../../tartlet/packages/');
 const tartletAlias: Record<string, string> = existsSync(tartletPkgs)
   ? Object.fromEntries(
-      readdirSync(tartletPkgs)
-        .filter((name) => existsSync(`${tartletPkgs}${name}/src/index.ts`))
-        .map((name) => [`@tartlet/${name}`, `${tartletPkgs}${name}/src/index.ts`]),
-    )
+    readdirSync(tartletPkgs)
+      .filter((name) => existsSync(`${tartletPkgs}${name}/src/index.ts`))
+      .map((name) => [`@tartlet/${name}`, `${tartletPkgs}${name}/src/index.ts`]),
+  )
   : {};
 
 /**
@@ -34,15 +34,15 @@ const datacalcAlias: Record<string, string> = existsSync(datacalcEntry) ? { '@da
 const rtsPkgs = here('../../../RTS/packages/');
 const rtsAlias: Record<string, string> = existsSync(rtsPkgs)
   ? {
-      ...(existsSync(`${rtsPkgs}gcx-adapter/src/demo-source.ts`)
-        ? { '@observatory/gcx-adapter/demo': `${rtsPkgs}gcx-adapter/src/demo-source.ts` }
-        : {}),
-      ...Object.fromEntries(
-        readdirSync(rtsPkgs)
-          .filter((name) => existsSync(`${rtsPkgs}${name}/src/index.ts`))
-          .map((name) => [`@observatory/${name}`, `${rtsPkgs}${name}/src/index.ts`]),
-      ),
-    }
+    ...(existsSync(`${rtsPkgs}gcx-adapter/src/demo-source.ts`)
+      ? { '@observatory/gcx-adapter/demo': `${rtsPkgs}gcx-adapter/src/demo-source.ts` }
+      : {}),
+    ...Object.fromEntries(
+      readdirSync(rtsPkgs)
+        .filter((name) => existsSync(`${rtsPkgs}${name}/src/index.ts`))
+        .map((name) => [`@observatory/${name}`, `${rtsPkgs}${name}/src/index.ts`]),
+    ),
+  }
   : {};
 
 /**
@@ -92,7 +92,7 @@ export default defineConfig({
         code: here('./sandbox/code.html'),
         mermaid: here('./sandbox/mermaid.html'),
         graphviz: here('./sandbox/graphviz.html'),
-        math: here('./sandbox/math.html'),
+        math: here('./sandbox/tools.html'),
         gchart: here('./sandbox/gchart.html'),
         x3d: here('./sandbox/x3d.html'),
         map: here('./sandbox/map.html'),

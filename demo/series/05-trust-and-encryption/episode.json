@@ -3,7 +3,7 @@
   "slug": "05-trust-and-encryption",
   "title": "Episode 5 — Trust Boundaries & Encrypted Sections",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T11:44:52.753Z",
+  "generatedAt": "2026-12-10T14:20:49.548Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 64.88,
+    "durationSec": 64.84,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -51,7 +51,7 @@
           "alt": "After clicking Forget keys, the confidential section immediately seals back into a locked card."
         }
       ],
-      "durationMs": 64496
+      "durationMs": 64457
     }
   ]
 }

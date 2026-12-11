@@ -3,8 +3,8 @@
   "slug": "03-diagrams-and-charts",
   "title": "Episode 3 — Diagrams, Math & Interactive Charts",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T11:42:29.739Z",
-  "clockOriginEpochMs": 1796902876913,
+  "generatedAt": "2026-12-10T14:18:26.463Z",
+  "clockOriginEpochMs": 1796912233435,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 67360,
-    "rawVideoDurationMs": 66840
+    "durationMs": 67320,
+    "rawVideoDurationMs": 66800
   },
   "segments": {
     "introSplash": {
-      "startMs": 5,
-      "endMs": 2489,
+      "startMs": 2,
+      "endMs": 2486,
       "durationMs": 2484,
       "label": "Diagrams, Math & Charts"
     },
     "gameplay": {
-      "startMs": 2489,
-      "endMs": 63007,
-      "durationMs": 60518,
+      "startMs": 2486,
+      "endMs": 63018,
+      "durationMs": 60532,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 63007,
-      "endMs": 66876,
-      "durationMs": 3869,
+      "startMs": 63018,
+      "endMs": 66884,
+      "durationMs": 3866,
       "label": "Explore Markdown2 · Reference Reader"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Offline diagrams, math, Plotly, and Vega-Lite charts",
         "status": "passed",
         "startMs": 0,
-        "endMs": 66877,
-        "durationMs": 66949
+        "endMs": 66886,
+        "durationMs": 66953
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Diagrams, Math & Charts",
-      "startMs": 5,
-      "endMs": 2489,
+      "startMs": 2,
+      "endMs": 2486,
       "box": {
         "x": 166.1,
         "y": 311,
@@ -80,8 +80,8 @@
     {
       "kind": "click",
       "label": "Read",
-      "startMs": 3346,
-      "endMs": 3535,
+      "startMs": 3389,
+      "endMs": 3602,
       "point": {
         "x": 1090.3,
         "y": 27.2,
@@ -107,13 +107,13 @@
         "button": "left"
       },
       "id": 2,
-      "durationMs": 189
+      "durationMs": 213
     },
     {
       "kind": "click",
       "label": "inspector-toggle",
-      "startMs": 3535,
-      "endMs": 3642,
+      "startMs": 3602,
+      "endMs": 3682,
       "point": {
         "x": 1193.6,
         "y": 27.2,
@@ -140,13 +140,13 @@
         "button": "left"
       },
       "id": 3,
-      "durationMs": 107
+      "durationMs": 80
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3642,
-      "endMs": 13962,
+      "startMs": 3682,
+      "endMs": 14002,
       "durationMs": 10320,
       "data": {
         "cueIndex": 1,
@@ -159,8 +159,8 @@
     {
       "kind": "screenshot",
       "label": "01-developer-overview",
-      "startMs": 14445,
-      "endMs": 14581,
+      "startMs": 14483,
+      "endMs": 14630,
       "data": {
         "slug": "01-developer-overview",
         "narrative": "Developer features overview with handler table and syntax-highlighted code.",
@@ -168,13 +168,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 136
+      "durationMs": 147
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14581,
-      "endMs": 22661,
+      "startMs": 14630,
+      "endMs": 22710,
       "durationMs": 8080,
       "data": {
         "cueIndex": 2,
@@ -187,8 +187,8 @@
     {
       "kind": "screenshot",
       "label": "02-mermaid-diagram",
-      "startMs": 23136,
-      "endMs": 23279,
+      "startMs": 23188,
+      "endMs": 23302,
       "data": {
         "slug": "02-mermaid-diagram",
         "narrative": "Mermaid sequence diagram rendered in an isolated sandboxed frame.",
@@ -196,13 +196,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 143
+      "durationMs": 114
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23279,
-      "endMs": 30479,
+      "startMs": 23302,
+      "endMs": 30502,
       "durationMs": 7200,
       "data": {
         "cueIndex": 3,
@@ -215,8 +215,8 @@
     {
       "kind": "screenshot",
       "label": "03-graphviz-wasm",
-      "startMs": 30955,
-      "endMs": 31081,
+      "startMs": 30974,
+      "endMs": 31107,
       "data": {
         "slug": "03-graphviz-wasm",
         "narrative": "Graphviz diagram compiled locally in WebAssembly.",
@@ -224,13 +224,13 @@
         "index": 3
       },
       "id": 9,
-      "durationMs": 126
+      "durationMs": 133
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 31081,
-      "endMs": 38441,
+      "startMs": 31107,
+      "endMs": 38467,
       "durationMs": 7360,
       "data": {
         "cueIndex": 4,
@@ -243,8 +243,8 @@
     {
       "kind": "screenshot",
       "label": "04-mathjax-equations",
-      "startMs": 38916,
-      "endMs": 39035,
+      "startMs": 38939,
+      "endMs": 39077,
       "data": {
         "slug": "04-mathjax-equations",
         "narrative": "TeX and MathML equations typeset with MathJax.",
@@ -252,13 +252,13 @@
         "index": 4
       },
       "id": 11,
-      "durationMs": 119
+      "durationMs": 138
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 39035,
-      "endMs": 46555,
+      "startMs": 39077,
+      "endMs": 46597,
       "durationMs": 7520,
       "data": {
         "cueIndex": 5,
@@ -271,8 +271,8 @@
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 47019,
-      "endMs": 54139,
+      "startMs": 47061,
+      "endMs": 54181,
       "durationMs": 7120,
       "data": {
         "cueIndex": 6,
@@ -285,8 +285,8 @@
     {
       "kind": "screenshot",
       "label": "05-plotly-bar-chart",
-      "startMs": 54618,
-      "endMs": 54762,
+      "startMs": 54659,
+      "endMs": 54800,
       "data": {
         "slug": "05-plotly-bar-chart",
         "narrative": "Interactive Plotly bar chart rendered from inline JSON resource.",
@@ -294,13 +294,13 @@
         "index": 5
       },
       "id": 14,
-      "durationMs": 144
+      "durationMs": 141
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 54762,
-      "endMs": 62362,
+      "startMs": 54800,
+      "endMs": 62400,
       "durationMs": 7600,
       "data": {
         "cueIndex": 7,
@@ -313,8 +313,8 @@
     {
       "kind": "screenshot",
       "label": "06-vegalite-chart",
-      "startMs": 62842,
-      "endMs": 62995,
+      "startMs": 62873,
+      "endMs": 63011,
       "data": {
         "slug": "06-vegalite-chart",
         "narrative": "Vega-Lite chart built from an embedded JSON specification.",
@@ -322,22 +322,22 @@
         "index": 6
       },
       "id": 16,
-      "durationMs": 153
+      "durationMs": 138
     },
     {
       "kind": "splash_outro",
       "label": "Explore Markdown2 · Reference Reader",
-      "startMs": 63007,
-      "endMs": 66876,
+      "startMs": 63018,
+      "endMs": 66884,
       "box": {
-        "x": 168.4,
-        "y": 245.9,
-        "width": 1103.2,
-        "height": 544.2,
-        "normX": 0.1169,
-        "normY": 0.2459,
-        "normWidth": 0.7661,
-        "normHeight": 0.5442
+        "x": 167.2,
+        "y": 242.8,
+        "width": 1105.6,
+        "height": 545.4,
+        "normX": 0.1161,
+        "normY": 0.2428,
+        "normWidth": 0.7678,
+        "normHeight": 0.5454
       },
       "data": {
         "heading": "Explore Markdown2 · Reference Reader",
@@ -345,18 +345,18 @@
         "installCmd": "cd apps/pwa && npm install && npm run dev",
         "theme": "system",
         "qrBox": {
-          "x": 949,
-          "y": 375.8,
-          "width": 252.7,
-          "height": 279.4,
-          "normX": 0.659,
-          "normY": 0.3758,
-          "normWidth": 0.1755,
-          "normHeight": 0.2794
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6593,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
         }
       },
       "id": 17,
-      "durationMs": 3869
+      "durationMs": 3866
     }
   ]
 }

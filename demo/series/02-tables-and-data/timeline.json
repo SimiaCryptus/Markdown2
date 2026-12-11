@@ -3,8 +3,8 @@
   "slug": "02-tables-and-data",
   "title": "Episode 2 — Interactive Data Tables & Linked CSV",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T11:41:16.791Z",
-  "clockOriginEpochMs": 1796902814962,
+  "generatedAt": "2026-12-10T14:17:13.326Z",
+  "clockOriginEpochMs": 1796912171218,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 57080,
-    "rawVideoDurationMs": 56560
+    "durationMs": 57160,
+    "rawVideoDurationMs": 56640
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2488,
-      "durationMs": 2486,
+      "endMs": 2493,
+      "durationMs": 2491,
       "label": "Interactive Data Tables"
     },
     "gameplay": {
-      "startMs": 2488,
-      "endMs": 52746,
-      "durationMs": 50258,
+      "startMs": 2493,
+      "endMs": 52854,
+      "durationMs": 50361,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 52746,
-      "endMs": 56607,
-      "durationMs": 3861,
+      "startMs": 52854,
+      "endMs": 56713,
+      "durationMs": 3859,
       "label": "Explore Markdown2 · Reference Reader"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Interactive CSV grids, filtering, and linked data",
         "status": "passed",
         "startMs": 0,
-        "endMs": 56609,
-        "durationMs": 56679
+        "endMs": 56714,
+        "durationMs": 56782
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "Interactive Data Tables",
       "startMs": 2,
-      "endMs": 2488,
+      "endMs": 2493,
       "box": {
         "x": 165.1,
         "y": 326.1,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2486
+      "durationMs": 2491
     },
     {
       "kind": "click",
       "label": "Read",
-      "startMs": 3227,
-      "endMs": 3398,
+      "startMs": 3248,
+      "endMs": 3429,
       "point": {
         "x": 1090.3,
         "y": 27.2,
@@ -106,13 +106,13 @@
         "button": "left"
       },
       "id": 2,
-      "durationMs": 171
+      "durationMs": 181
     },
     {
       "kind": "click",
       "label": "inspector-toggle",
-      "startMs": 3398,
-      "endMs": 3518,
+      "startMs": 3429,
+      "endMs": 3573,
       "point": {
         "x": 1193.6,
         "y": 27.2,
@@ -139,13 +139,13 @@
         "button": "left"
       },
       "id": 3,
-      "durationMs": 120
+      "durationMs": 144
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3611,
-      "endMs": 11371,
+      "startMs": 3673,
+      "endMs": 11433,
       "durationMs": 7760,
       "data": {
         "cueIndex": 1,
@@ -158,8 +158,8 @@
     {
       "kind": "screenshot",
       "label": "01-elements-grid",
-      "startMs": 11852,
-      "endMs": 11979,
+      "startMs": 11916,
+      "endMs": 12058,
       "data": {
         "slug": "01-elements-grid",
         "narrative": "Embedded CSV resource rendered as a live interactive data grid.",
@@ -167,13 +167,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 127
+      "durationMs": 142
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11979,
-      "endMs": 19979,
+      "startMs": 12058,
+      "endMs": 20058,
       "durationMs": 8000,
       "data": {
         "cueIndex": 2,
@@ -186,8 +186,8 @@
     {
       "kind": "click",
       "label": "Atomic mass",
-      "startMs": 12721,
-      "endMs": 13257,
+      "startMs": 12785,
+      "endMs": 13321,
       "point": {
         "x": 802.8,
         "y": 223.7,
@@ -210,7 +210,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 11980
+        "glideStartMs": 12058
       },
       "id": 7,
       "durationMs": 536
@@ -218,8 +218,8 @@
     {
       "kind": "click",
       "label": "Atomic mass",
-      "startMs": 14315,
-      "endMs": 14848,
+      "startMs": 14391,
+      "endMs": 14923,
       "point": {
         "x": 802.8,
         "y": 223.7,
@@ -242,16 +242,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13671
+        "glideStartMs": 13737
       },
       "id": 8,
-      "durationMs": 533
+      "durationMs": 532
     },
     {
       "kind": "screenshot",
       "label": "02-sorted-descending",
-      "startMs": 20455,
-      "endMs": 20584,
+      "startMs": 20534,
+      "endMs": 20664,
       "data": {
         "slug": "02-sorted-descending",
         "narrative": "Elements table sorted by Atomic mass in descending numeric order.",
@@ -259,13 +259,13 @@
         "index": 2
       },
       "id": 9,
-      "durationMs": 129
+      "durationMs": 130
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 20584,
-      "endMs": 27464,
+      "startMs": 20664,
+      "endMs": 27544,
       "durationMs": 6880,
       "data": {
         "cueIndex": 3,
@@ -278,8 +278,8 @@
     {
       "kind": "screenshot",
       "label": "03-filtered-noble",
-      "startMs": 27939,
-      "endMs": 28075,
+      "startMs": 28022,
+      "endMs": 28154,
       "data": {
         "slug": "03-filtered-noble",
         "narrative": "Table filtered live to show only the 3 Noble gas rows.",
@@ -287,13 +287,13 @@
         "index": 3
       },
       "id": 11,
-      "durationMs": 136
+      "durationMs": 132
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 28075,
-      "endMs": 34795,
+      "startMs": 28154,
+      "endMs": 34874,
       "durationMs": 6720,
       "data": {
         "cueIndex": 4,
@@ -306,8 +306,8 @@
     {
       "kind": "click",
       "label": "Name",
-      "startMs": 29351,
-      "endMs": 29844,
+      "startMs": 29445,
+      "endMs": 29925,
       "point": {
         "x": 679.6,
         "y": 223.7,
@@ -330,16 +330,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28604
+        "glideStartMs": 28701
       },
       "id": 13,
-      "durationMs": 493
+      "durationMs": 480
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 35298,
-      "endMs": 44258,
+      "startMs": 35386,
+      "endMs": 44346,
       "durationMs": 8960,
       "data": {
         "cueIndex": 5,
@@ -352,8 +352,8 @@
     {
       "kind": "screenshot",
       "label": "04-linked-csv-locked",
-      "startMs": 44737,
-      "endMs": 44862,
+      "startMs": 44825,
+      "endMs": 44968,
       "data": {
         "slug": "04-linked-csv-locked",
         "narrative": "Linked CSV resource (encoding=\"uri\") waiting for explicit user approval.",
@@ -361,13 +361,13 @@
         "index": 4
       },
       "id": 15,
-      "durationMs": 125
+      "durationMs": 143
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 44862,
-      "endMs": 52142,
+      "startMs": 44968,
+      "endMs": 52248,
       "durationMs": 7280,
       "data": {
         "cueIndex": 6,
@@ -380,8 +380,8 @@
     {
       "kind": "click",
       "label": "inspector-toggle",
-      "startMs": 45574,
-      "endMs": 46006,
+      "startMs": 45678,
+      "endMs": 46106,
       "point": {
         "x": 1193.6,
         "y": 27.2,
@@ -406,16 +406,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44863
+        "glideStartMs": 44968
       },
       "id": 17,
-      "durationMs": 432
+      "durationMs": 428
     },
     {
       "kind": "click",
       "label": "tab-res",
-      "startMs": 46740,
-      "endMs": 47155,
+      "startMs": 46861,
+      "endMs": 47286,
       "point": {
         "x": 1239.2,
         "y": 78.2,
@@ -441,16 +441,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 46006
+        "glideStartMs": 46106
       },
       "id": 18,
-      "durationMs": 415
+      "durationMs": 425
     },
     {
       "kind": "click",
       "label": "Unlock The planets, from a separate file",
-      "startMs": 47877,
-      "endMs": 48439,
+      "startMs": 48046,
+      "endMs": 48607,
       "point": {
         "x": 1134.7,
         "y": 808.8,
@@ -475,16 +475,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47156
+        "glideStartMs": 47286
       },
       "id": 19,
-      "durationMs": 562
+      "durationMs": 561
     },
     {
       "kind": "click",
       "label": "Load this one",
-      "startMs": 49403,
-      "endMs": 50080,
+      "startMs": 49739,
+      "endMs": 50432,
       "point": {
         "x": 885.5,
         "y": 614.9,
@@ -508,16 +508,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48452
+        "glideStartMs": 48620
       },
       "id": 20,
-      "durationMs": 677
+      "durationMs": 693
     },
     {
       "kind": "screenshot",
       "label": "05-linked-csv-loaded",
-      "startMs": 52617,
-      "endMs": 52737,
+      "startMs": 52723,
+      "endMs": 52846,
       "data": {
         "slug": "05-linked-csv-loaded",
         "narrative": "Linked planets.csv fetched on demand and rendered as an interactive grid.",
@@ -525,22 +525,22 @@
         "index": 5
       },
       "id": 21,
-      "durationMs": 120
+      "durationMs": 123
     },
     {
       "kind": "splash_outro",
       "label": "Explore Markdown2 · Reference Reader",
-      "startMs": 52746,
-      "endMs": 56607,
+      "startMs": 52854,
+      "endMs": 56713,
       "box": {
-        "x": 166.1,
-        "y": 239.9,
-        "width": 1107.8,
-        "height": 546.4,
-        "normX": 0.1154,
-        "normY": 0.2399,
-        "normWidth": 0.7693,
-        "normHeight": 0.5464
+        "x": 167.2,
+        "y": 242.8,
+        "width": 1105.6,
+        "height": 545.4,
+        "normX": 0.1161,
+        "normY": 0.2428,
+        "normWidth": 0.7678,
+        "normHeight": 0.5454
       },
       "data": {
         "heading": "Explore Markdown2 · Reference Reader",
@@ -559,7 +559,7 @@
         }
       },
       "id": 22,
-      "durationMs": 3861
+      "durationMs": 3859
     }
   ]
 }

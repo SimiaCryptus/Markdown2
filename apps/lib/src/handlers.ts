@@ -219,7 +219,7 @@ export type SandboxFrameKind =
 export interface SandboxHandlerOptions {
   /**
    * Base URL where the opaque-origin sandbox pages (`mermaid.html`, `graphviz.html`,
-   * `math.html`, `tartlet.html`, `datacalc.html`, `plotly.html`, `vega.html`,
+   * `tools.html`, `tartlet.html`, `datacalc.html`, `plotly.html`, `vega.html`,
    * `gchart.html`, `map.html`, `x3d.html`, `code.html`) are hosted.
    * Defaults to `../sandbox/` relative to this module (e.g. `/sandbox/` when
    * `markdown2.js` is served from `/lib/markdown2.js`).
