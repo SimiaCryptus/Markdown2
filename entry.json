@@ -1,7 +1,7 @@
 {
     "id": "Markdown2",
     "title": "Markdown2",
-    "pitch": "Markdown evolved: CommonMark plus one primitive, opaque typed resources that declare their encoding and nest. Includes the Working Draft 0.2 specification, a reference TypeScript parser and handler runtime, a conformance suite, and an offline-capable reader and editor PWA.",
+    "description": "Markdown evolved: CommonMark plus one primitive — opaque, typed, nestable resources with declarative encoding stacks, fail-closed sandboxing, a TypeScript core, an embeddable library, and an offline PWA reader.",
     "tags": [
         "markdown",
         "specification",
@@ -12,10 +12,12 @@
     ],
     "category": "tool",
     "href": "https://md2.cognotik.com/",
-    "readme": "README.md",
+    "readme": "COGNOTIK.md",
     "demo": "demo/series/index.html",
     "video": "demo/demo.mp4",
     "thumbnail": "logo.svg",
+    "author": "SimiaCryptus",
+    "license": "Apache-2.0",
     "section": "tools",
     "icon": "M2",
     "launchLabel": "Open Markdown2"

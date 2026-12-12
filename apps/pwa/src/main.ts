@@ -76,6 +76,15 @@ import {
 } from './scripts-runner.js';
 import { installTabs, revealTabPanel } from './tabs.js';
 import { tokenToHex } from './language.js';
+import {
+  buildDiagnosticsReport,
+  createLogger,
+  getLogHistory,
+  getLogLevel,
+  installGlobalErrorHandlers,
+  isLogLevel,
+  setLogLevel,
+} from './logger.js';
 import { applyTheme as applyThemeManifest, defaultTheme, getTheme, themeIds, themes } from './themes.js';
 import { applySuggestionToSource, bundleExternalInclusions, upsertReviewBlock } from './transforms.js';
 
@@ -108,6 +117,12 @@ const settingsBtn = $<HTMLButtonElement>('settings-btn');
 const settingsMenu = $('settings-menu');
 const aboutBtn = $<HTMLButtonElement>('about-btn');
 const aboutMenu = $('about-menu');
+const aboutDlg = $<HTMLDialogElement>('about-dlg');
+const aboutLogLevel = $<HTMLSelectElement>('about-log-level');
+const aboutCopyDiag = $<HTMLButtonElement>('about-copy-diag');
+
+const log = createLogger('app');
+installGlobalErrorHandlers('global');
 
 const DRAFT_KEY = 'm2.draft';
 const ORIGINS_KEY = 'm2.uri-origins';
@@ -1360,6 +1375,62 @@ function openKeys(): void {
   const dialog = $<HTMLDialogElement>('help');
   if (!dialog.open) dialog.showModal();
 }
+
+function updateAboutDiagLabel(copied = false): void {
+  const count = getLogHistory().length;
+  aboutCopyDiag.textContent = copied ? 'Copied diagnostics ✓' : `Copy diagnostics (${count} logs)`;
+}
+
+function openAboutDialog(): void {
+  aboutLogLevel.value = getLogLevel();
+  updateAboutDiagLabel(false);
+  aboutDlg.addEventListener(
+    'close',
+    () => {
+      aboutBtn.focus();
+    },
+    { once: true },
+  );
+  if (!aboutDlg.open) aboutDlg.showModal();
+}
+
+aboutLogLevel.addEventListener('change', () => {
+  const next = aboutLogLevel.value;
+  if (!isLogLevel(next)) return;
+  setLogLevel(next);
+  log.info('Log level changed', { level: next });
+  updateAboutDiagLabel(false);
+});
+
+aboutCopyDiag.addEventListener('click', () => {
+  const report = buildDiagnosticsReport({
+    theme: resolvedThemeId(),
+    view: document.body.dataset['view'] ?? 'split',
+    inspector: document.body.dataset['inspector'] ?? 'open',
+    fileName,
+    docUrl: docUrl?.href ?? null,
+    autosave,
+    userScriptsEnabled,
+    resources: current?.resources.size ?? 0,
+    diagnostics: current?.diagnostics.length ?? 0,
+  });
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    void navigator.clipboard
+      .writeText(report)
+      .then(() => {
+        updateAboutDiagLabel(true);
+        setStatus('Diagnostics copied to clipboard');
+        window.setTimeout(() => updateAboutDiagLabel(false), 3000);
+      })
+      .catch(() => {
+        console.info('[markdown2:diagnostics]\n' + report);
+        setStatus('Clipboard unavailable — diagnostics written to console');
+      });
+  } else {
+    console.info('[markdown2:diagnostics]\n' + report);
+    setStatus('Clipboard unavailable — diagnostics written to console');
+  }
+});
 // ---------------------------------------------------------------- documents by URL, help menu
 type Nav = 'push' | 'replace' | 'none';
 /** Unsaved edits to a URL document are not autosaved; ask before discarding them. */
@@ -1492,7 +1563,12 @@ function closeSettingsMenu(focusButton = false): void {
 
 function buildAboutMenu(): void {
   const here = docUrl !== null && docUrl.origin === location.origin ? docUrl.pathname : null;
-  aboutMenu.replaceChildren(el('div', 'menu-head', 'Help & Documentation'));
+  aboutMenu.replaceChildren(
+    menuItem('About Markdown2 & Diagnostics…', 'Version, links, log level & bug report export', openAboutDialog),
+    el('div', 'menu-sep'),
+    el('div', 'menu-head', 'Help & Documentation'),
+  );
+  aboutMenu.querySelector('.menu-sep')?.setAttribute('role', 'separator');
   for (const d of DOCS) {
     const item = menuItem(d.title, d.summary, () => {
       navigateTo(d.path);
@@ -1522,6 +1598,12 @@ function buildAboutMenu(): void {
     }),
     menuItem('Report an issue or idea', 'Opens a new issue on GitHub', () => {
       openExternal(`${REPO}/issues/new/choose`);
+    }),
+    menuItem('Demo Series', 'Interactive narrated walkthroughs', () => {
+      openExternal('https://tools.cognotik.com/tools/Markdown2/demo/series/');
+    }),
+    menuItem('Cognotik Tools Portal', 'Browse all Cognotik web tools', () => {
+      openExternal('https://tools.cognotik.com');
     }),
   );
 }

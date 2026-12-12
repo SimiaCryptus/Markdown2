@@ -602,7 +602,7 @@ export const mathHandler: Handler = {
   async render(bytes, ctx) {
     const src = strictUtf8(bytes);
     if (src.length > MAX_MATH) throw new Error('formula too large');
-    const { mathToSvg } = await import('./tools.js');
+    const { mathToSvg } = await import('./math.js');
     const svg = mathToSvg(src, ctx.type === 'application/mathml+xml' ? 'mathml' : 'tex');
     const data = encodeBase64(new TextEncoder().encode(svg));
     return `<div class="m2-math-block"><img class="m2-math" alt="${escapeHtml(src)}" src="data:image/svg+xml;base64,${data}"></div>`;

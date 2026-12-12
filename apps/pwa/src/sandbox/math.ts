@@ -1,4 +1,4 @@
-import { mathToSvg } from '../tools.js';
+import { mathToSvg } from '../math.js';
 import { serve } from './frame.js';
 
 function toBase64(s: string): string {

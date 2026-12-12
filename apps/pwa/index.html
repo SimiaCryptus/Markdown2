@@ -29,6 +29,15 @@
           <span class="brand-name">Markdown<em>2</em></span>
           <span id="doc-name" class="doc-name">untitled.md</span>
         </div>
+        <a
+          class="portal-link"
+          href="https://tools.cognotik.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="All Cognotik Tools"
+          title="Browse all Cognotik Tools"
+          >Cognotik Tools ↗</a
+        >
       </div>
 
       <nav class="tools" aria-label="Commands">
@@ -565,6 +574,112 @@
           Drop a <code>.md</code> file anywhere to open it. Nothing unlocks or fetches on its own:
           every key and every remote resource waits for you.
         </p>
+        <menu><button class="btn primary" value="ok">Close</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="about-dlg" class="dlg dlg-about" aria-labelledby="about-dlg-title">
+      <form method="dialog">
+        <div class="about-head">
+          <img class="about-logo" src="/favicon.svg" alt="" width="40" height="40" />
+          <div>
+            <span class="about-eyebrow">ABOUT MARKDOWN2</span>
+            <h2 id="about-dlg-title">Markdown2 <span class="about-ver">v0.2.0</span></h2>
+          </div>
+        </div>
+        <p class="dlg-sub">
+          CommonMark + GFM extended with one primitive: opaque, typed, nestable resources with
+          declarative encoding stacks and fail-closed sandboxing.
+        </p>
+
+        <p class="about-privacy">
+          <strong>Local-first &amp; private:</strong> Runs 100% locally in your browser. Your
+          documents and encryption keys never leave your device unless you explicitly grant remote
+          access per resource.
+        </p>
+
+        <section class="about-section">
+          <h3>Links &amp; Attribution</h3>
+          <dl class="about-links">
+            <dt>Suite</dt>
+            <dd>
+              <a href="https://tools.cognotik.com" target="_blank" rel="noopener noreferrer"
+                >Cognotik Tools Portal ↗</a
+              >
+              ·
+              <a
+                href="https://tools.cognotik.com/companion/Markdown2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Companion Page ↗</a
+              >
+            </dd>
+            <dt>Repository</dt>
+            <dd>
+              <a
+                href="https://github.com/SimiaCryptus/Markdown2"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SimiaCryptus/Markdown2/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Report an Issue ↗</a
+              >
+            </dd>
+            <dt>Learn</dt>
+            <dd>
+              <a
+                href="https://github.com/SimiaCryptus/Markdown2/tree/main/docs"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Documentation ↗</a
+              >
+              ·
+              <a
+                href="https://tools.cognotik.com/tools/Markdown2/demo/series/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Demo Series ↗</a
+              >
+            </dd>
+            <dt>License</dt>
+            <dd>Apache-2.0 · Maintainer: SimiaCryptus</dd>
+          </dl>
+        </section>
+
+        <section class="about-section about-diag">
+          <h3>Runtime &amp; Diagnostics</h3>
+          <div class="about-diag-row">
+            <label class="about-diag-level" for="about-log-level">
+              <span>Console log level</span>
+              <select id="about-log-level" aria-label="Console log level">
+                <option value="debug">debug (verbose)</option>
+                <option value="info">info (default)</option>
+                <option value="warn">warn</option>
+                <option value="error">error</option>
+                <option value="silent">silent</option>
+              </select>
+            </label>
+            <button id="about-copy-diag" type="button" class="btn">Copy diagnostics</button>
+          </div>
+          <p class="dlg-note">
+            Tip: append <code>?log=debug</code> or <code>?debug=1</code> to the URL to start with
+            verbose logging. Secrets and keys are automatically redacted.
+          </p>
+        </section>
+
+        <section class="about-section">
+          <h3>Key Runtime Components</h3>
+          <p class="about-deps">
+            @markdown2/core · Monaco Editor · Mermaid · Graphviz WASM · MathJax · Plotly ·
+            Vega-Lite · MapLibre GL · X_ITE · age-encryption · WebR · DataCalculator · Tartlet
+          </p>
+        </section>
+
         <menu><button class="btn primary" value="ok">Close</button></menu>
       </form>
     </dialog>
