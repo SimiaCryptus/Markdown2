@@ -228,7 +228,7 @@ ${gz}
 ZIPPED
 
 <<<REMOTE type="image/svg+xml" encoding="uri" title="A remote icon, locked until allowed"
-https://md2.cognotik.com/icon.svg
+https://md2.cognotik.com/logo.svg
 REMOTE
 
 <<<OOPS title="A resource without a type"

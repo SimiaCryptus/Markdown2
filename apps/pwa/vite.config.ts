@@ -1,8 +1,41 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 const here = (p: string): string => fileURLToPath(new URL(p, import.meta.url));
+
+/**
+ * Load simple KEY=VALUE env files (priority: process.env > apps/pwa/.env > ../../.env > ../../.env.defaults).
+ */
+function loadDriveEnv(): Record<'GOOGLE_CLIENT_ID' | 'GOOGLE_API_KEY' | 'GOOGLE_APP_ID', string> {
+  const out = { GOOGLE_CLIENT_ID: '', GOOGLE_API_KEY: '', GOOGLE_APP_ID: '' };
+  const keys = ['GOOGLE_CLIENT_ID', 'GOOGLE_API_KEY', 'GOOGLE_APP_ID'] as const;
+  for (const file of [here('../../.env.defaults'), here('../../.env'), here('./.env')]) {
+    if (!existsSync(file)) continue;
+    for (const rawLine of readFileSync(file, 'utf8').split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eq = line.indexOf('=');
+      if (eq <= 0) continue;
+      const k = line.slice(0, eq).trim();
+      if (k !== 'GOOGLE_CLIENT_ID' && k !== 'GOOGLE_API_KEY' && k !== 'GOOGLE_APP_ID') continue;
+      let v = line.slice(eq + 1).trim();
+      if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+        v = v.slice(1, -1);
+      }
+      out[k] = v;
+    }
+  }
+  for (const k of keys) {
+    if (process.env[k] !== undefined && process.env[k] !== '') {
+      out[k] = process.env[k];
+    }
+  }
+  return out;
+}
+
+const driveEnv = loadDriveEnv();
 
 /**
  * Tartlet (music sketches) is bundled from the sibling `tartlet/` folder in the
@@ -65,7 +98,48 @@ const cors = { origin: [/^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?
  * The app consumes @markdown2/core from source. Core is DOM-free ESM, so no
  * separate build or workspace link is needed for this barebones milestone.
  */
+const logoPath = here('../../logo.svg');
+
+/**
+ * Serve and emit the single source-of-truth root logo.svg at /logo.svg so it
+ * is never duplicated inside apps/pwa/public/.
+ */
+const rootLogoPlugin: Plugin = {
+  name: 'markdown2-root-logo',
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      if (req.url === '/logo.svg') {
+        res.setHeader('Content-Type', 'image/svg+xml');
+        res.end(readFileSync(logoPath));
+        return;
+      }
+      next();
+    });
+  },
+  configurePreviewServer(server) {
+    server.middlewares.use((req, res, next) => {
+      if (req.url === '/logo.svg') {
+        res.setHeader('Content-Type', 'image/svg+xml');
+        res.end(readFileSync(logoPath));
+        return;
+      }
+      next();
+    });
+  },
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'logo.svg', source: readFileSync(logoPath) });
+  },
+};
+
 export default defineConfig({
+  plugins: [rootLogoPlugin],
+  define: process.env['VITEST']
+    ? {}
+    : {
+        __GOOGLE_CLIENT_ID__: JSON.stringify(driveEnv.GOOGLE_CLIENT_ID),
+        __GOOGLE_API_KEY__: JSON.stringify(driveEnv.GOOGLE_API_KEY),
+        __GOOGLE_APP_ID__: JSON.stringify(driveEnv.GOOGLE_APP_ID),
+      },
   resolve: {
     alias: {
       '@markdown2/core': here('../../packages/core/src/index.ts'),

@@ -20,6 +20,7 @@ import {
   readPagePermissions,
   selectionFor,
   typeEssence,
+  usesMarkdown2Features,
   type DecodeState,
   type Diagnostic,
   type PermissionPolicy,
@@ -44,7 +45,16 @@ import {
   type SourceEditor,
   type WrapPromptResult,
 } from './editor.js';
-import { downloadBytes, fromFile, fromLaunchHandle, openDocument, saveDocument, type OpenedDocument } from './files.js';
+import {
+  downloadBytes,
+  fromFile,
+  fromLaunchHandle,
+  isMd2FileName,
+  openDocument,
+  saveDocument,
+  suggestedSaveName,
+  type OpenedDocument,
+} from './files.js';
 import { installFrameHost } from './frames.js';
 import { enhanceTables, resetGridState } from './grid.js';
 import { codeFence, createHandlers, remoteNeed, type RemoteNeed } from './handlers.js';
@@ -87,6 +97,8 @@ import {
 } from './logger.js';
 import { applyTheme as applyThemeManifest, defaultTheme, getTheme, themeIds, themes } from './themes.js';
 import { applySuggestionToSource, bundleExternalInclusions, upsertReviewBlock } from './transforms.js';
+import { createDriveController, driveAvailable } from './drive/index.js';
+import { hasToken } from './drive/auth.js';
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
@@ -117,6 +129,13 @@ const settingsBtn = $<HTMLButtonElement>('settings-btn');
 const settingsMenu = $('settings-menu');
 const aboutBtn = $<HTMLButtonElement>('about-btn');
 const aboutMenu = $('about-menu');
+const driveMenuWrap = $('drive-menu-wrap');
+const driveBtn = $<HTMLButtonElement>('drive-btn');
+const driveMenu = $('drive-menu');
+const driveBanner = $('drive-banner');
+const driveMsg = $('drive-msg');
+const driveConnect = $<HTMLButtonElement>('drive-connect');
+const driveDismiss = $<HTMLButtonElement>('drive-dismiss');
 const aboutDlg = $<HTMLDialogElement>('about-dlg');
 const aboutLogLevel = $<HTMLSelectElement>('about-log-level');
 const aboutCopyDiag = $<HTMLButtonElement>('about-copy-diag');
@@ -164,6 +183,10 @@ let controller: AbortController | null = null;
 let seq = 0;
 let fileName = 'untitled.md';
 let fileHandle: FileSystemFileHandle | undefined;
+/** True when the user explicitly chose a non-`.md2` handle while saving Markdown2 content. */
+let allowMd2InHandle = false;
+/** True while editing an unsaved untitled draft whose extension tracks Markdown2 usage. */
+let isUntitled = true;
 /** Text as last opened from or saved to a file; null for a local draft. */
 let savedText: string | null = null;
 /** Where the open document came from, when it was opened through `?url=`. */
@@ -395,7 +418,73 @@ function updateCounts(): void {
   wordsEl.textContent = `${words.toLocaleString()} word${words === 1 ? '' : 's'} · ${raw.length.toLocaleString()} chars`;
 }
 
+function setDriveBanner(msg: string | null, label?: string, action?: () => void): void {
+  if (!msg) {
+    driveBanner.hidden = true;
+    return;
+  }
+  driveMsg.textContent = msg;
+  driveConnect.hidden = !action;
+  if (action) {
+    driveConnect.textContent = label ?? 'Connect Google Drive';
+    driveConnect.onclick = action;
+  }
+  driveDismiss.hidden = !action;
+  driveDismiss.onclick = () => {
+    driveBanner.hidden = true;
+  };
+  driveBanner.hidden = false;
+  if (action) driveConnect.focus();
+}
+
+const drive = createDriveController({
+  getText: () => getEditorText(),
+  getSuggestedName: () => suggestedSaveName(fileName, usesMarkdown2Features(getEditorText())),
+  loadDocument: (name, text) => {
+    load({ name, text }, { kind: 'drive' });
+  },
+  onSaved: (text, name) => {
+    savedText = text;
+    isUntitled = false;
+    fileHandle = undefined;
+    docUrl = null;
+    autosave = true;
+    setDocName(name);
+    updateSaveState();
+  },
+  onStateChange: () => {
+    updateSaveState();
+  },
+  announce: (msg, sticky) => {
+    setStatus(msg, sticky);
+  },
+  setBanner: setDriveBanner,
+});
+
 function updateSaveState(): void {
+  const d = drive.link;
+  if (d !== null) {
+    if (d.status === 'saving') {
+      saveStateEl.dataset.state = 'dirty';
+      saveStateEl.textContent = 'Saving to Google Drive…';
+    } else if (d.status === 'signin') {
+      saveStateEl.dataset.state = 'dirty';
+      saveStateEl.textContent = '⚠ Sign-in needed · click Save';
+    } else if (d.status === 'readonly') {
+      saveStateEl.dataset.state = 'saved';
+      saveStateEl.textContent = 'Read-only in Google Drive · Save makes a copy';
+    } else if (d.status === 'error') {
+      saveStateEl.dataset.state = 'dirty';
+      saveStateEl.textContent = `⚠ Drive save failed${d.error ? ` · ${d.error}` : ''}`;
+    } else if (d.status === 'dirty' || drive.dirty) {
+      saveStateEl.dataset.state = 'dirty';
+      saveStateEl.textContent = 'Unsaved changes · Google Drive';
+    } else {
+      saveStateEl.dataset.state = 'saved';
+      saveStateEl.textContent = 'Saved to Google Drive';
+    }
+    return;
+  }
   const value = getEditorText();
   if (docUrl !== null) {
     const dirty = savedText !== value;
@@ -461,8 +550,13 @@ async function refresh(): Promise<void> {
   const ctl = new AbortController();
   controller = ctl;
   const mine = ++seq;
+  const srcText = getEditorText();
+  if (isUntitled) {
+    const nextName = suggestedSaveName(fileName, usesMarkdown2Features(srcText));
+    if (nextName !== fileName) setDocName(nextName);
+  }
   try {
-    const r = await runPipeline(getEditorText(), {
+    const r = await runPipeline(srcText, {
       registry,
       grants,
       handlers,
@@ -1275,27 +1369,37 @@ function seekEditor(line: number): void {
 
 
 // ---------------------------------------------------------------- documents
-type DocSource = { kind: 'file' } | { kind: 'share' } | { kind: 'draft' } | { kind: 'url'; url: URL };
+type DocSource =
+  | { kind: 'file' }
+  | { kind: 'share' }
+  | { kind: 'draft' }
+  | { kind: 'drive' }
+  | { kind: 'url'; url: URL };
 
 function load(doc: OpenedDocument, source: DocSource = { kind: 'file' }): void {
+  if (source.kind !== 'drive' && drive.active) {
+    drive.detach(true);
+  }
   if (source.kind !== 'url') {
     opening?.abort();
     opening = null;
   }
   flushDraft();
   sourceEditor?.setValue(doc.text);
-  setDocName(doc.name);
+  isUntitled = source.kind === 'draft';
+  setDocName(isUntitled ? suggestedSaveName(doc.name, usesMarkdown2Features(doc.text)) : doc.name);
   fileHandle = doc.handle;
+  allowMd2InHandle = false;
   docUrl = source.kind === 'url' ? source.url : null;
   // Documents opened by URL (such as the help pages) never overwrite the local draft.
   autosave = source.kind !== 'url';
-  savedText = source.kind === 'file' || source.kind === 'url' ? doc.text : null;
+  savedText = source.kind === 'file' || source.kind === 'url' || source.kind === 'drive' ? doc.text : null;
   grants = new GrantSet(); // keys never carry over to another document
   embeds = new GrantSet();
   overrides = new Map(); // per-document selections start from defaults and preferences
   resetGridState(); // sort, filter and sizes belong to the previous document
   docStyles = localStorage.getItem(DOC_STYLES_KEY) !== 'off';
-  if (source.kind === 'file' || source.kind === 'share') {
+  if (source.kind === 'file' || source.kind === 'share' || source.kind === 'drive') {
     try {
       localStorage.setItem(DRAFT_KEY, doc.text);
     } catch {
@@ -1319,17 +1423,31 @@ function openDoc(): void {
   });
 }
 
-async function saveDoc(): Promise<void> {
+async function saveDoc(forceSaveAs = false): Promise<void> {
+  if (!forceSaveAs && drive.active) {
+    await drive.saveToDrive({ manual: true });
+    return;
+  }
   const text = getEditorText();
+  const usesMd2 = usesMarkdown2Features(text);
   try {
-    const outcome = await saveDocument(text, fileName, fileHandle);
+    const outcome = await saveDocument(text, fileName, fileHandle, {
+      usesMd2,
+      forceSaveAs,
+      allowExistingExtension: allowMd2InHandle,
+    });
     if (outcome.kind === 'cancelled') {
       setStatus('Save cancelled');
       return;
     }
     if (outcome.kind === 'file') {
       fileHandle = outcome.handle;
+      isUntitled = false;
+      allowMd2InHandle = usesMd2 && !isMd2FileName(outcome.handle.name);
       setDocName(outcome.handle.name);
+    } else {
+      isUntitled = /^untitled\.(?:md|md2)$/i.test(outcome.name);
+      setDocName(outcome.name);
     }
     if (docUrl !== null) {
       // Saved: from now on this is an ordinary document with an autosaved draft.
@@ -1408,6 +1526,7 @@ aboutCopyDiag.addEventListener('click', () => {
     view: document.body.dataset['view'] ?? 'split',
     inspector: document.body.dataset['inspector'] ?? 'open',
     fileName,
+    driveFile: drive.link?.name ?? null,
     docUrl: docUrl?.href ?? null,
     autosave,
     userScriptsEnabled,
@@ -1549,6 +1668,7 @@ function buildSettingsMenu(): void {
 }
 function openSettingsMenu(): void {
   closeAboutMenu();
+  closeDriveMenu();
   buildSettingsMenu();
   settingsMenu.hidden = false;
   settingsBtn.setAttribute('aria-expanded', 'true');
@@ -1609,6 +1729,7 @@ function buildAboutMenu(): void {
 }
 function openAboutMenu(): void {
   closeSettingsMenu();
+  closeDriveMenu();
   buildAboutMenu();
   aboutMenu.hidden = false;
   aboutBtn.setAttribute('aria-expanded', 'true');
@@ -1621,11 +1742,75 @@ function closeAboutMenu(focusButton = false): void {
   if (focusButton) aboutBtn.focus();
 }
 
+function buildDriveMenu(): void {
+  const linked = drive.link;
+  const items: HTMLElement[] = [
+    el('div', 'menu-head', linked ? `Google Drive · ${linked.name}` : 'Google Drive'),
+    menuItem(
+      'Open from Google Drive…',
+      'Pick a .md or .md2 document from My Drive or Shared Drives',
+      () => {
+        void drive.openFromDrive();
+      },
+      closeDriveMenu,
+    ),
+    menuItem(
+      linked ? 'Save to Google Drive' : 'Save to Google Drive…',
+      linked
+        ? linked.canEdit
+          ? 'Sync current edits back to Drive now'
+          : 'Read-only file — save a copy to your Drive'
+        : 'Create a new file in your Google Drive',
+      () => {
+        void drive.saveToDrive({ manual: true });
+      },
+      closeDriveMenu,
+    ),
+    menuItem(
+      'New document in Google Drive',
+      'Create a fresh empty document in My Drive',
+      () => {
+        void drive.createInDrive(null, { fresh: true });
+      },
+      closeDriveMenu,
+    ),
+  ];
+  const sep = el('div', 'menu-sep');
+  sep.setAttribute('role', 'separator');
+  items.push(
+    sep,
+    menuItem(
+      'Sign out of Google Drive',
+      hasToken() ? 'Revoke in-memory token and disconnect' : 'Clear any active Google Drive session',
+      () => {
+        drive.signOutDrive();
+      },
+      closeDriveMenu,
+    ),
+  );
+  driveMenu.replaceChildren(...items);
+}
+function openDriveMenu(): void {
+  closeSettingsMenu();
+  closeAboutMenu();
+  buildDriveMenu();
+  driveMenu.hidden = false;
+  driveBtn.setAttribute('aria-expanded', 'true');
+  driveMenu.querySelector<HTMLButtonElement>('.menu-item')?.focus();
+}
+function closeDriveMenu(focusButton = false): void {
+  if (driveMenu.hidden) return;
+  driveMenu.hidden = true;
+  driveBtn.setAttribute('aria-expanded', 'false');
+  if (focusButton) driveBtn.focus();
+}
+
 // ---------------------------------------------------------------- wiring
 sourceEditor = createSourceEditor({
   container: editorHost,
   themeId: resolvedThemeId(),
   onChange: () => {
+    drive.notifyEdit();
     updateSaveState();
     schedule();
   },
@@ -2278,11 +2463,21 @@ aboutBtn.addEventListener('click', () => {
 });
 wireMenuKeyboard(aboutMenu, closeAboutMenu);
 
+if (driveAvailable()) {
+  driveMenuWrap.hidden = false;
+}
+driveBtn.addEventListener('click', () => {
+  if (driveMenu.hidden) openDriveMenu();
+  else closeDriveMenu();
+});
+wireMenuKeyboard(driveMenu, closeDriveMenu);
+
 document.addEventListener('pointerdown', (e) => {
   const t = e.target;
   if (!(t instanceof Node)) return;
   if (!aboutMenu.hidden && !aboutMenu.contains(t) && !aboutBtn.contains(t)) closeAboutMenu();
   if (!settingsMenu.hidden && !settingsMenu.contains(t) && !settingsBtn.contains(t)) closeSettingsMenu();
+  if (!driveMenu.hidden && !driveMenu.contains(t) && !driveBtn.contains(t)) closeDriveMenu();
 });
 diagSummary.addEventListener('click', () => {
   openInspectorAt('diag');
@@ -2330,8 +2525,17 @@ document.addEventListener('keydown', (e) => {
     closeAboutMenu(true);
     return;
   }
+  if (e.key === 'Escape' && !driveMenu.hidden) {
+    closeDriveMenu(true);
+    return;
+  }
   const mod = e.ctrlKey || e.metaKey;
   const key = e.key.toLowerCase();
+  if (mod && e.shiftKey && !e.altKey && key === 's') {
+    e.preventDefault();
+    void saveDoc(true);
+    return;
+  }
   if (mod && e.shiftKey && !e.altKey && key === 'u') {
     e.preventDefault();
     toggleUnstyled();
@@ -2512,8 +2716,11 @@ const shared = params.get('text');
 const urlParam = params.get('url');
 
 function startDraft(): void {
-  sourceEditor?.setValue(localStorage.getItem(DRAFT_KEY) ?? SAMPLE);
-  setDocName(fileName);
+  const initialText = localStorage.getItem(DRAFT_KEY) ?? SAMPLE;
+  sourceEditor?.setValue(initialText);
+  isUntitled = true;
+  allowMd2InHandle = false;
+  setDocName(suggestedSaveName('untitled.md', usesMarkdown2Features(initialText)));
   updateCursor();
   updateCounts();
   updateSaveState();
@@ -2521,7 +2728,8 @@ function startDraft(): void {
 }
 if (shared !== null) {
   history.replaceState(null, '', location.pathname);
-  load({ name: `${params.get('title') ?? 'shared'}.md`, text: shared }, { kind: 'share' });
+  const sharedName = suggestedSaveName(`${params.get('title') ?? 'shared'}.md`, usesMarkdown2Features(shared));
+  load({ name: sharedName, text: shared }, { kind: 'share' });
 } else if (urlParam !== null && urlParam !== '') {
   setDocName(fileName);
   void openUrl(urlParam, 'replace').then((ok) => {
@@ -2533,6 +2741,7 @@ if (shared !== null) {
 } else {
   startDraft();
 }
+drive.init();
 
 // Offline support and update prompt.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {

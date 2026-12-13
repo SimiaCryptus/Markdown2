@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import {
   GrantSet,
   appliedSheets,
@@ -10,7 +12,7 @@ import {
 import { Encrypter } from 'age-encryption';
 import { describe, expect, it, vi } from 'vitest';
 import { createBrowserUriPolicy, createRegistry, type FetchLike } from '../src/decoders.js';
-import { fromLaunchHandle } from '../src/files.js';
+import { fromLaunchHandle, saveDocument, saveFileTypes, suggestedSaveName } from '../src/files.js';
 import { nextGate, runPipeline } from '../src/pipeline.js';
 import { SAMPLE } from '../src/sample.js';
 import { planSave } from '../src/save-plan.js';
@@ -201,5 +203,89 @@ describe('launchQueue file handling', () => {
 
     const dir = { kind: 'directory', name: 'docs' } as unknown as FileSystemDirectoryHandle;
     await expect(fromLaunchHandle(dir)).resolves.toBeNull();
+  });
+
+  it('opens .md2 files from launchQueue', async () => {
+    const handle = {
+      kind: 'file',
+      name: 'report.md2',
+      getFile: async () => new File(['<<<X type="text/plain"\nhi\nX\n'], 'report.md2', { type: 'text/markdown' }),
+    } as unknown as FileSystemFileHandle;
+
+    const doc = await fromLaunchHandle(handle);
+    expect(doc).toMatchObject({ name: 'report.md2', text: '<<<X type="text/plain"\nhi\nX\n', handle });
+  });
+});
+
+describe('file associations and md2 save extension', () => {
+  it('registers .md, .md2, and .markdown in the web app manifest', () => {
+    const manifestPath = fileURLToPath(new URL('../public/manifest.webmanifest', import.meta.url));
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
+      file_handlers: Array<{ accept: Record<string, string[]> }>;
+    };
+    const exts = manifest.file_handlers[0]?.accept['text/markdown'] ?? [];
+    expect(exts).toEqual(expect.arrayContaining(['.md', '.md2', '.markdown']));
+  });
+
+  it('suggests .md2 when Markdown2 features are used and keeps .md otherwise', () => {
+    expect(suggestedSaveName('untitled.md', false)).toBe('untitled.md');
+    expect(suggestedSaveName('untitled.md2', false)).toBe('untitled.md');
+    expect(suggestedSaveName('untitled.md', true)).toBe('untitled.md2');
+    expect(suggestedSaveName('notes.md', true)).toBe('notes.md2');
+    expect(suggestedSaveName('notes.markdown', true)).toBe('notes.md2');
+    expect(suggestedSaveName('notes.md2', true)).toBe('notes.md2');
+    expect(suggestedSaveName('notes.md2', false)).toBe('notes.md2');
+    expect(suggestedSaveName('notes', true)).toBe('notes.md2');
+    expect(saveFileTypes(true)[0]?.accept?.['text/markdown']).toEqual(['.md2']);
+    expect(saveFileTypes(false)[0]?.accept?.['text/markdown']).toEqual(['.md', '.markdown']);
+  });
+
+  it('prompts with .md2 when saving a .md handle that gained Markdown2 features', async () => {
+    const makeHandle = (name: string) => {
+      const write = vi.fn(async () => undefined);
+      const close = vi.fn(async () => undefined);
+      const handle = {
+        kind: 'file',
+        name,
+        createWritable: vi.fn(async () => ({ write, close })),
+      } as unknown as FileSystemFileHandle;
+      return { handle, write, close };
+    };
+
+    const mdHandle = makeHandle('notes.md');
+    const md2Handle = makeHandle('notes.md2');
+    const showSaveFilePicker = vi.fn(async () => md2Handle.handle);
+    const prevWindow = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = { showSaveFilePicker };
+
+    try {
+      // Plain markdown reuses the existing .md handle directly without prompting.
+      const r1 = await saveDocument('# Plain\n', 'notes.md', mdHandle.handle);
+      expect(r1).toEqual({ kind: 'file', handle: mdHandle.handle });
+      expect(showSaveFilePicker).not.toHaveBeenCalled();
+      expect(mdHandle.write).toHaveBeenCalledWith('# Plain\n');
+
+      // Adding md2 features to a .md handle prompts for a .md2 save location.
+      const md2Text = '# Rich\n\n<<<NOTE type="text/plain"\nhi\nNOTE\n';
+      const r2 = await saveDocument(md2Text, 'notes.md', mdHandle.handle);
+      expect(showSaveFilePicker).toHaveBeenCalledWith({
+        suggestedName: 'notes.md2',
+        types: saveFileTypes(true),
+      });
+      expect(r2).toEqual({ kind: 'file', handle: md2Handle.handle });
+      expect(md2Handle.write).toHaveBeenCalledWith(md2Text);
+
+      // Saving again with the .md2 handle writes directly without re-prompting.
+      showSaveFilePicker.mockClear();
+      const r3 = await saveDocument(md2Text, 'notes.md2', md2Handle.handle);
+      expect(r3).toEqual({ kind: 'file', handle: md2Handle.handle });
+      expect(showSaveFilePicker).not.toHaveBeenCalled();
+
+      // Explicit Save As prompts even when a matching handle exists.
+      await saveDocument(md2Text, 'notes.md2', md2Handle.handle, { forceSaveAs: true });
+      expect(showSaveFilePicker).toHaveBeenCalledTimes(1);
+    } finally {
+      (globalThis as { window?: unknown }).window = prevWindow;
+    }
   });
 });

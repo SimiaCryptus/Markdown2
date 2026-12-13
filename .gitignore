@@ -1,8 +1,10 @@
 .github
 terraform
+.env
 e2e/.tts-cache/
 e2e/test-results/
 e2e/node_modules/
 *.mp*
+
 
 

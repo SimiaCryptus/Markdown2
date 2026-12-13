@@ -64,7 +64,7 @@ VAULT
 A linked resource never fetches automatically. Opening a file grants zero network access until you click **Load…**:
 
 <<<BADGE type="image/svg+xml" encoding="uri" title="Project icon (linked resource)"
-/icon.svg
+/logo.svg
 BADGE
 
 ## 3. Broken means closed

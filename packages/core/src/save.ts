@@ -18,6 +18,7 @@ const PASSIVE_EXTENSIONS: ReadonlySet<string> = new Set([
   'bmp',
   'txt',
   'md',
+  'md2',
   'markdown',
   'json',
   'yaml',

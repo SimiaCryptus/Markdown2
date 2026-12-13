@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: ws:; frame-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://accounts.google.com/gsi/client https://apis.google.com https://www.gstatic.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com https://*.gstatic.com; font-src 'self' data:; connect-src 'self' https: ws:; frame-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="theme-color" content="#1c1a24" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/src/tokens.css" />
@@ -17,6 +17,7 @@
     <title>Markdown2</title>
   </head>
   <body data-view="split" data-inspector="open">
+    <div class="top-chrome">
     <header class="bar">
       <div class="brand">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -67,6 +68,24 @@
             </svg>
             <span class="label">Save</span>
           </button>
+          <div id="drive-menu-wrap" class="menu-wrap" hidden>
+            <button
+              id="drive-btn"
+              class="tool"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="drive-menu"
+              data-tip="Google Drive: open, save, or create documents"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8.5 3.5h7l5.5 9.5-3.5 6h-11L3 13l5.5-9.5z" />
+                <path d="M8.5 3.5 14 13m-11 0h18M15.5 3.5 10 13" />
+              </svg>
+              <span class="label">Drive</span>
+            </button>
+            <div id="drive-menu" class="menu" role="menu" aria-label="Google Drive" hidden></div>
+          </div>
         </div>
 
         <div class="group segmented" role="group" aria-label="Layout">
@@ -175,6 +194,12 @@
 
       <button id="update" type="button" class="tool update" hidden>Update ready · Reload</button>
     </header>
+    <div id="drive-banner" class="drive-banner" role="status" hidden>
+      <span id="drive-msg"></span>
+      <button id="drive-connect" class="btn primary" type="button">Connect Google Drive</button>
+      <button id="drive-dismiss" class="drive-dismiss" type="button" aria-label="Dismiss">×</button>
+    </div>
+    </div>
 
     <main id="workspace">
       <div class="pane pane-editor">
@@ -547,6 +572,8 @@
           <dd>Open a document</dd>
           <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">S</kbd></dt>
           <dd>Save</dd>
+          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">S</kbd></dt>
+          <dd>Save As…</dd>
           <dt>
             <kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">1</kbd> <kbd class="kbd">2</kbd>
             <kbd class="kbd">3</kbd>
@@ -571,8 +598,8 @@
           <dd>This sheet</dd>
         </dl>
         <p class="dlg-note">
-          Drop a <code>.md</code> file anywhere to open it. Nothing unlocks or fetches on its own:
-          every key and every remote resource waits for you.
+          Drop a <code>.md</code> or <code>.md2</code> file anywhere to open it. Nothing unlocks or
+          fetches on its own: every key and every remote resource waits for you.
         </p>
         <menu><button class="btn primary" value="ok">Close</button></menu>
       </form>
@@ -581,7 +608,7 @@
     <dialog id="about-dlg" class="dlg dlg-about" aria-labelledby="about-dlg-title">
       <form method="dialog">
         <div class="about-head">
-          <img class="about-logo" src="/favicon.svg" alt="" width="40" height="40" />
+          <img class="about-logo" src="/logo.svg" alt="" width="40" height="40" />
           <div>
             <span class="about-eyebrow">ABOUT MARKDOWN2</span>
             <h2 id="about-dlg-title">Markdown2 <span class="about-ver">v0.2.0</span></h2>
@@ -646,8 +673,12 @@
                 >Demo Series ↗</a
               >
             </dd>
-            <dt>License</dt>
-            <dd>Apache-2.0 · Maintainer: SimiaCryptus</dd>
+            <dt>License &amp; Legal</dt>
+            <dd>
+              Apache-2.0 · Maintainer: SimiaCryptus ·
+              <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a> ·
+              <a href="/terms.html" target="_blank" rel="noopener noreferrer">Terms</a>
+            </dd>
           </dl>
         </section>
 
@@ -684,7 +715,7 @@
       </form>
     </dialog>
 
-    <input id="file-input" type="file" accept=".md,.markdown,text/markdown" hidden />
+    <input id="file-input" type="file" accept=".md,.md2,.markdown,text/markdown" hidden />
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,13 +1,12 @@
 // Barebones offline support: network first, cache fallback, same-origin GETs only.
 // Remote `uri` resources are cross-origin and are never cached here.
-const CACHE = 'm2-v11';
+const CACHE = 'm2-v13';
 const SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/favicon.svg',
+  '/logo.svg',
   '/favicon-32.png',
-  '/icon.svg',
   '/docs/index.md',
   '/docs/guide.md',
   '/docs/markdown.md',
@@ -47,10 +46,11 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  const isDriveLaunch = req.mode === 'navigate' && url.searchParams.has('state');
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok) {
+        if (res.ok && !isDriveLaunch) {
           const copy = res.clone();
           void caches.open(CACHE).then((c) => c.put(req, copy));
         }

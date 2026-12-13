@@ -274,7 +274,7 @@ ASIDE2
 This resource lives on the web, so it is **locked**:
 
 <<<REMOTE type="image/svg+xml" encoding="uri" title="The Markdown2 icon, fetched on request"
-https://md2.cognotik.com/icon.svg
+https://md2.cognotik.com/logo.svg
 REMOTE
 
 Open the **Resources** tab and choose _Unlock…_. You see exactly which address will be contacted, and only this one resource is allowed. Whatever the server sends back, it is treated as the declared type, an SVG image, and nothing else.

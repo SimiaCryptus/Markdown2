@@ -1,10 +1,52 @@
+import { usesMarkdown2Features } from '@markdown2/core';
+
 export interface OpenedDocument {
   name: string;
   text: string;
   handle?: FileSystemFileHandle;
 }
 
-const TYPES: FilePickerAcceptType[] = [{ description: 'Markdown2', accept: { 'text/markdown': ['.md', '.markdown'] } }];
+const OPEN_TYPES: FilePickerAcceptType[] = [
+  { description: 'Markdown / Markdown2', accept: { 'text/markdown': ['.md', '.md2', '.markdown'] } },
+];
+
+const MD_SAVE_TYPES: FilePickerAcceptType[] = [
+  { description: 'Markdown', accept: { 'text/markdown': ['.md', '.markdown'] } },
+  { description: 'Markdown2', accept: { 'text/markdown': ['.md2'] } },
+];
+
+const MD2_SAVE_TYPES: FilePickerAcceptType[] = [
+  { description: 'Markdown2', accept: { 'text/markdown': ['.md2'] } },
+  { description: 'Markdown', accept: { 'text/markdown': ['.md', '.markdown'] } },
+];
+
+export function isMd2FileName(name: string): boolean {
+  return /\.md2$/i.test(name);
+}
+
+/**
+ * Compute the suggested save filename for a document.
+ *
+ * - When `usesMd2` is true, `.md`/`.markdown` becomes `.md2` (and names without
+ *   a `.md2` extension get `.md2` appended).
+ * - When `usesMd2` is false, `untitled.md2` reverts to `untitled.md`, while
+ *   explicitly named files keep their existing name.
+ */
+export function suggestedSaveName(currentName: string, usesMd2: boolean): string {
+  const trimmed = currentName.trim();
+  if (trimmed === '') return usesMd2 ? 'untitled.md2' : 'untitled.md';
+  if (usesMd2) {
+    if (isMd2FileName(trimmed)) return trimmed;
+    if (/\.(?:md|markdown)$/i.test(trimmed)) return trimmed.replace(/\.(?:md|markdown)$/i, '.md2');
+    return `${trimmed}.md2`;
+  }
+  if (/^untitled\.md2$/i.test(trimmed)) return 'untitled.md';
+  return trimmed;
+}
+
+export function saveFileTypes(usesMd2: boolean): FilePickerAcceptType[] {
+  return usesMd2 ? MD2_SAVE_TYPES : MD_SAVE_TYPES;
+}
 
 const isAbort = (e: unknown): boolean => e instanceof DOMException && e.name === 'AbortError';
 
@@ -43,7 +85,7 @@ export async function fromFile(file: File): Promise<OpenedDocument> {
 export async function openDocument(input: HTMLInputElement): Promise<OpenedDocument | null> {
   if (window.showOpenFilePicker) {
     try {
-      const [handle] = await window.showOpenFilePicker({ types: TYPES });
+      const [handle] = await window.showOpenFilePicker({ types: OPEN_TYPES });
       return handle ? await fromHandle(handle) : null;
     } catch (e) {
       if (isAbort(e)) return null;
@@ -64,23 +106,39 @@ export async function openDocument(input: HTMLInputElement): Promise<OpenedDocum
   });
 }
 
+export interface SaveOptions {
+  /** Whether the document uses Markdown2 features. Computed from `text` if omitted. */
+  usesMd2?: boolean;
+  /** Always prompt for a destination instead of overwriting `handle`. */
+  forceSaveAs?: boolean;
+  /** Allow saving Markdown2 content directly to an existing non-`.md2` handle. */
+  allowExistingExtension?: boolean;
+}
+
 export type SaveOutcome =
-   | { kind: 'file'; handle: FileSystemFileHandle }
-   | { kind: 'download' }
-   | { kind: 'cancelled' };
+  | { kind: 'file'; handle: FileSystemFileHandle }
+  | { kind: 'download'; name: string }
+  | { kind: 'cancelled' };
 
 /** Save the document source. Reports where it went, or that the user cancelled. */
 export async function saveDocument(
   text: string,
   name: string,
   handle?: FileSystemFileHandle,
+  options: SaveOptions = {},
 ): Promise<SaveOutcome> {
-  let h = handle;
+  const usesMd2 = options.usesMd2 ?? usesMarkdown2Features(text);
+  const targetName = suggestedSaveName(name, usesMd2);
+  const canReuseHandle =
+    handle !== undefined &&
+    !options.forceSaveAs &&
+    (!usesMd2 || isMd2FileName(handle.name) || options.allowExistingExtension === true);
+  let h = canReuseHandle ? handle : undefined;
   if (!h && window.showSaveFilePicker) {
     try {
-      h = await window.showSaveFilePicker({ suggestedName: name, types: TYPES });
+      h = await window.showSaveFilePicker({ suggestedName: targetName, types: saveFileTypes(usesMd2) });
     } catch (e) {
-       if (isAbort(e)) return { kind: 'cancelled' };
+      if (isAbort(e)) return { kind: 'cancelled' };
       throw e;
     }
   }
@@ -88,10 +146,10 @@ export async function saveDocument(
     const w = await h.createWritable();
     await w.write(text);
     await w.close();
-     return { kind: 'file', handle: h };
+    return { kind: 'file', handle: h };
   }
-  downloadBytes(new TextEncoder().encode(text), name);
-   return { kind: 'download' };
+  downloadBytes(new TextEncoder().encode(text), targetName);
+  return { kind: 'download', name: targetName };
 }
 
 /**

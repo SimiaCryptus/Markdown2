@@ -41,7 +41,7 @@ A line of `=` or `-` under a paragraph makes it a heading: `=` for the first lev
 - An e-mail autolink: <hello@example.org>.
 - A link to another help page: [using the app](guide.md).
 
-Images are written `![alt text](address)`. The reader never fetches an image named in prose, because opening a document must not reach the network. It shows a link instead: ![The Markdown2 icon](/icon.svg)
+Images are written `![alt text](address)`. The reader never fetches an image named in prose, because opening a document must not reach the network. It shows a link instead: ![The Markdown2 icon](/logo.svg)
 
 To show an image, embed it as a resource:
 

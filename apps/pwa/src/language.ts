@@ -246,7 +246,7 @@ export function registerMarkdown2Language(monaco: typeof Monaco): void {
 
   monaco.languages.register({
     id: LANGUAGE_ID,
-    extensions: ['.md', '.markdown'],
+    extensions: ['.md', '.md2', '.markdown'],
     aliases: ['Markdown2', 'markdown2'],
   });
 

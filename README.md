@@ -85,6 +85,7 @@ const view = mount(container, source, {
 | [`docs/model.md`](docs/model.md) | Formal document model, decode pipeline, state machine, capability/permission invariants, and quotas |
 | [`docs/format.md`](docs/format.md) | Markdown2 file format specification (grammar, frontmatter, encodings, validation, annotated examples) |
 | [`docs/embedding.md`](docs/embedding.md) | Embedding guide (`@markdown2/core`, `apps/lib` ESM/UMD, `<markdown2-view>`, `marked` API, permissions, live demos) |
+| [`docs/drive.md`](docs/drive.md) | Google Drive integration architecture and Google Cloud app setup guide |
 | [`MARKDOWN2.md`](MARKDOWN2.md) | Compact authoring & syntax reference for humans and AI agents |
 | [`idea.md`](idea.md) | Full Markdown2 Working Draft 0.2 specification |
 | [`style.md`](style.md) | Companion specification for scoped document CSS styling |

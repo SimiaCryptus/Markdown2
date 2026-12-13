@@ -271,3 +271,13 @@ export function parse(src: string, opts: ParseOptions = {}): Document {
   flushProse();
   return { children, diagnostics };
 }
+
+/**
+ * Return true when a document uses Markdown2-specific syntax (explicit resource
+ * blocks, bare or `<!-- ... -->` wrapped) beyond standard CommonMark/GFM and
+ * YAML frontmatter.
+ */
+export function usesMarkdown2Features(input: string | Document): boolean {
+  const doc = typeof input === 'string' ? parse(input) : input;
+  return doc.children.some((node) => node.kind === 'resource' && node.syntax !== 'frontmatter');
+}

@@ -357,7 +357,7 @@ CARD
 const REMOTE = `# Remote content, on your say-so
 
 <<<ICON type="image/svg+xml" encoding="uri" title="The Markdown2 icon"
-https://md2.cognotik.com/icon.svg
+https://md2.cognotik.com/logo.svg
 ICON
 
 <<<ABBEY type="text/uri-list" title="Mont-Saint-Michel"

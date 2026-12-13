@@ -32,8 +32,8 @@ export function resolveDocUrl(raw: string, appHref: string): URL | null {
  * Where a link in the rendered preview should go, if it should stay in the app.
  *
  * - `?url=…` and links to the app itself with `?url=` open that document.
- * - Relative links to `.md` files, inside a document opened by URL, resolve
- *   against that document and open in the app.
+ * - Relative links to `.md`, `.md2`, or `.markdown` files, inside a document
+ *   opened by URL, resolve against that document and open in the app.
  * - Everything else returns null and keeps the browser's default behaviour.
  */
 export function docLinkTarget(href: string, docUrl: URL | null, appHref: string): string | null {
@@ -52,7 +52,7 @@ export function docLinkTarget(href: string, docUrl: URL | null, appHref: string)
     return u.searchParams.get('url') || null;
   }
   if (docUrl === null || SCHEME.test(h) || h.startsWith('//')) return null;
-  return /\.(?:md|markdown)$/i.test(u.pathname) ? u.href : null;
+  return /\.(?:md|md2|markdown)$/i.test(u.pathname) ? u.href : null;
 }
 
 /** A display and save name for a document URL. */

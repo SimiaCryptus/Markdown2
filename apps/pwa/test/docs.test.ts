@@ -29,6 +29,7 @@ describe('docLinkTarget', () => {
   it('keeps document links in the app', () => {
     expect(docLinkTarget('?url=/docs/guide.md', null, APP)).toBe('/docs/guide.md');
     expect(docLinkTarget('guide.md', doc, APP)).toBe('https://md2.example/docs/guide.md');
+    expect(docLinkTarget('guide.md2', doc, APP)).toBe('https://md2.example/docs/guide.md2');
     expect(docLinkTarget('https://md2.example/?url=/docs/x.md', null, APP)).toBe('/docs/x.md');
   });
   it('leaves other links alone', () => {

@@ -1,8 +1,19 @@
 #!/usr/bin/env bash
-set -u
+set -euo pipefail
 
-BUCKET="s3://md2.cognotik.com"
-DISTRIBUTION="E3UVO0RWXFPSKR"
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+for env_file in .env.defaults .env; do
+  if [[ -f "$env_file" ]]; then
+    set -a
+    # shellcheck disable=SC1090
+    source "$env_file"
+    set +a
+  fi
+done
+
+BUCKET="${BUCKET:-s3://md2.cognotik.com}"
+DISTRIBUTION="${DISTRIBUTION:-E3UVO0RWXFPSKR}"
 
 die() {
   echo "$1"

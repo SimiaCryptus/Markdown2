@@ -39,9 +39,9 @@ PHOTO
 
 ## Opening documents
 
-- **Open** (Ctrl+O) reads a file from your device. Nothing is uploaded.
-- Drop a `.md` file anywhere on the window.
-- Installed as an app, Markdown2 can open `.md` files from your operating system.
+- **Open** (Ctrl+O) reads a `.md`, `.md2`, or `.markdown` file from your device. Nothing is uploaded.
+- Drop a `.md` or `.md2` file anywhere on the window.
+- Installed as an app, Markdown2 can open `.md` and `.md2` files from your operating system.
 - Add `?url=` to the address to open a document from the web:
 
 ```text
@@ -57,7 +57,7 @@ Whatever you type in an ordinary document is autosaved in this browser as your *
 
 Documents opened through `?url=`, such as these help pages, are _not_ autosaved, so reading the help never overwrites your draft. Choose _Back to my draft_ in the Help menu, or press Back, to return to it. If you have edited a page opened by URL, you are asked before those edits are discarded.
 
-**Save** (Ctrl+S) writes the document to a file. A saved document becomes an ordinary document, with an autosaved draft.
+**Save** (Ctrl+S) writes the document to a file, and **Ctrl+Shift+S** saves a copy under a new name. Plain Markdown documents save as `.md`; documents that use Markdown2 resource blocks default to `.md2`. A saved document becomes an ordinary document, with an autosaved draft.
 
 ## Saving resources
 
@@ -71,7 +71,7 @@ The safe default name is `page.bin`. The app offers `page.html` only after you c
 
 ## Keyboard
 
-- **Ctrl+O** opens a document, **Ctrl+S** saves it.
+- **Ctrl+O** opens a document, **Ctrl+S** saves it, and **Ctrl+Shift+S** saves as.
 - **Ctrl+1**, **Ctrl+2**, **Ctrl+3** switch between Write, Split and Read.
 - **Ctrl+.** shows or hides the inspector.
 - **Ctrl+Shift+U** switches to the unstyled view and back.
@@ -79,7 +79,7 @@ The safe default name is `page.bin`. The app offers `page.html` only after you c
 
 ## Drag and drop
 
-Drop a `.md` file anywhere on the window to open it. Dragging an image, link or text out of the page never drops it back into the app, so an accidental drag cannot replace your document. Dragging text within the editor still moves it.
+Drop a `.md` or `.md2` file anywhere on the window to open it. Dragging an image, link or text out of the page never drops it back into the app, so an accidental drag cannot replace your document. Dragging text within the editor still moves it.
 
 ## Next
 

@@ -11,7 +11,7 @@ Opening a document never grants it anything. It cannot reach the network, read y
 This resource lives on the web:
 
 <<<REMOTE type="image/svg+xml" encoding="uri" title="The Markdown2 icon, fetched on request"
-https://md2.cognotik.com/icon.svg
+https://md2.cognotik.com/logo.svg
 REMOTE
 
 It is locked. Choose _Load from md2.cognotik.com…_ on its card, or _Unlock…_ in the **Resources** tab. You are told which site will be contacted, and you can allow just this resource or always allow the site.

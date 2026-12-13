@@ -10,7 +10,7 @@ This document summarizes and indexes the **Markdown2 Working Draft 0.2** file fo
 | :--- | :--- |
 | **Format Name** | Markdown2 |
 | **Specification Version** | Working Draft `0.2` |
-| **File Extensions** | `.md`, `.markdown` |
+| **File Extensions** | `.md`, `.md2`, `.markdown` |
 | **Media Type** | `text/markdown` (optional parameter: `text/markdown; variant=Markdown2`) |
 | **Character Encoding** | UTF-8 (CRLF and LF line endings parse equivalently) |
 | **Base Dialect** | CommonMark 0.31.2 + GFM tables and strikethrough (`~~strike~~`) |
