@@ -178,6 +178,12 @@ export interface SourceEditorOptions {
 export interface SourceEditor {
   getValue(): string;
   setValue(text: string): void;
+  /** Apply an undoable full-text update from WYSIWYG without firing `onChange` or resetting scroll. */
+  applyExternalValue(text: string): void;
+  /** Apply an undoable line-range update from WYSIWYG without firing `onChange` or resetting scroll. */
+  replaceLineRange(startLine0: number, endLine0: number, text: string): void;
+  undo(): void;
+  redo(): void;
   focus(): void;
   setTheme(themeId: string): void;
   setDiagnostics(diags: readonly Diagnostic[]): void;
@@ -581,6 +587,42 @@ export function createSourceEditor(opts: SourceEditorOptions): SourceEditor {
       }
       updateContextKeys();
       opts.onCursorChange(getCursorInfo());
+    },
+    applyExternalValue: (text: string) => {
+      const model = getModel();
+      if (model.getValue() === text) return;
+      suppressChange = true;
+      try {
+        const fullRange = model.getFullModelRange();
+        editor.pushUndoStop();
+        editor.executeEdits('wysiwyg', [{ range: fullRange, text, forceMoveMarkers: true }]);
+        editor.pushUndoStop();
+      } finally {
+        suppressChange = false;
+      }
+      updateContextKeys();
+    },
+    replaceLineRange: (startLine0: number, endLine0: number, text: string) => {
+      const model = getModel();
+      const lineCount = model.getLineCount();
+      const startLine = Math.max(1, Math.min(startLine0 + 1, lineCount));
+      const endLine = Math.max(startLine, Math.min(endLine0 + 1, lineCount));
+      const range = new monaco.Range(startLine, 1, endLine, model.getLineMaxColumn(endLine));
+      suppressChange = true;
+      try {
+        editor.pushUndoStop();
+        editor.executeEdits('wysiwyg', [{ range, text, forceMoveMarkers: true }]);
+        editor.pushUndoStop();
+      } finally {
+        suppressChange = false;
+      }
+      updateContextKeys();
+    },
+    undo: () => {
+      editor.trigger('wysiwyg', 'undo', null);
+    },
+    redo: () => {
+      editor.trigger('wysiwyg', 'redo', null);
     },
     focus: () => editor.focus(),
     setTheme: (themeId: string) => {

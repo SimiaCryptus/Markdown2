@@ -97,6 +97,16 @@ import {
 } from './logger.js';
 import { applyTheme as applyThemeManifest, defaultTheme, getTheme, themeIds, themes } from './themes.js';
 import { applySuggestionToSource, bundleExternalInclusions, upsertReviewBlock } from './transforms.js';
+import {
+  createWysiwygController,
+  type FenceEditRequest,
+  type FenceEditResult,
+  type LinkPromptRequest,
+  type LinkPromptResult,
+  type ResourceEditRequest,
+  type ResourceEditResult,
+  type WysiwygController,
+} from './wysiwyg.js';
 import { createDriveController, driveAvailable } from './drive/index.js';
 import { hasToken } from './drive/auth.js';
 
@@ -115,6 +125,8 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, t
 
 const editorHost = $('editor-host');
 const preview = $('preview');
+const wysiwygToolbarHost = $('wysiwyg-toolbar-host');
+const wysiwygToggleBtn = $<HTMLButtonElement>('wysiwyg-toggle');
 installTabs(preview);
 const statusEl = $('status');
 const diagList = $('diag-list');
@@ -282,6 +294,8 @@ let theme: string = storedTheme !== null && themeIds.includes(storedTheme) ? sto
 
 const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 let sourceEditor: SourceEditor | null = null;
+let wysiwyg: WysiwygController | null = null;
+let splitWysiwyg = false;
 let cssCodeEditor: EmbeddedCodeEditor | null = null;
 let scriptCodeEditor: EmbeddedCodeEditor | null = null;
 
@@ -361,18 +375,32 @@ colorSchemeQuery.addEventListener('change', () => {
 });
 installFrameHost(isDark);
 
-type View = 'write' | 'split' | 'read';
-const isView = (v: unknown): v is View => v === 'write' || v === 'split' || v === 'read';
+type View = 'write' | 'split' | 'read' | 'visual';
+const isView = (v: unknown): v is View => v === 'write' || v === 'split' || v === 'read' || v === 'visual';
+
+function syncWysiwygMode(shouldRefresh = false): void {
+  const v = document.body.dataset.view;
+  const on = v === 'visual' || (v === 'split' && splitWysiwyg);
+  const changed = wysiwyg !== null && wysiwyg.isEnabled() !== on;
+  wysiwygToggleBtn.setAttribute('aria-pressed', String(on));
+  wysiwygToggleBtn.textContent = on ? '✎ Editing' : '✎ Visual edit';
+  wysiwyg?.setEnabled(on);
+  if (changed && shouldRefresh) {
+    void refresh();
+  }
+}
 
 function setView(v: View): void {
+  wysiwyg?.flush();
   document.body.dataset.view = v;
   localStorage.setItem(VIEW_KEY, v);
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-set-view]')) {
     b.setAttribute('aria-pressed', String(b.dataset.setView === v));
   }
+  syncWysiwygMode(true);
   if (v === 'write' || v === 'split') {
     sourceEditor?.layout();
-    sourceEditor?.focus();
+    if (v === 'write') sourceEditor?.focus();
   }
 }
 
@@ -574,7 +602,9 @@ async function refresh(): Promise<void> {
     current = r;
     logUnloadedResources(r);
     preview.innerHTML = r.html; // renderHtml escapes everything it emits
-    enhanceTables(preview);
+    if (!wysiwyg?.isEnabled()) {
+      enhanceTables(preview);
+    }
     userScriptStyles = [];
     if (userScriptsEnabled) {
       const localScripts = await listLocalScripts();
@@ -601,6 +631,7 @@ async function refresh(): Promise<void> {
     renderStylePanel(r.styles);
     renderResourcePanel(r);
     decoratePreview(r);
+    wysiwyg?.decorate();
     await reviewManager.syncDocument(getEditorText(), r.reviews);
     if (mine !== seq) return;
     lastDetachedReviewIds = paintReviewHighlights(preview, reviewManager.getAll());
@@ -1126,6 +1157,115 @@ function askEncrypt(req: EncryptPromptRequest): Promise<EncryptPromptResult | nu
   });
 }
 
+function askLink(req: LinkPromptRequest): Promise<LinkPromptResult | null> {
+  const dialog = $<HTMLDialogElement>('wysiwyg-link-dlg');
+  const form = dialog.querySelector('form');
+  if (!form) return Promise.resolve(null);
+  const textInput = $<HTMLInputElement>('wysiwyg-link-text');
+  const hrefInput = $<HTMLInputElement>('wysiwyg-link-href');
+  textInput.value = req.text;
+  hrefInput.value = req.href;
+  return new Promise((resolve) => {
+    dialog.addEventListener(
+      'close',
+      () => {
+        const res =
+          dialog.returnValue === 'ok'
+            ? { text: textInput.value, href: hrefInput.value.trim() }
+            : null;
+        form.reset();
+        resolve(res);
+      },
+      { once: true },
+    );
+    dialog.returnValue = '';
+    dialog.showModal();
+    hrefInput.focus();
+    hrefInput.select();
+  });
+}
+
+function askFenceEdit(req: FenceEditRequest): Promise<FenceEditResult | null> {
+  const dialog = $<HTMLDialogElement>('wysiwyg-fence-dlg');
+  const form = dialog.querySelector('form');
+  if (!form) return Promise.resolve(null);
+  $('wysiwyg-fence-title').textContent = req.isNew ? 'Insert code block' : 'Edit code block';
+  const langInput = $<HTMLInputElement>('wysiwyg-fence-lang');
+  const bodyInput = $<HTMLTextAreaElement>('wysiwyg-fence-body');
+  langInput.value = req.lang;
+  bodyInput.value = req.body;
+  return new Promise((resolve) => {
+    dialog.addEventListener(
+      'close',
+      () => {
+        const res =
+          dialog.returnValue === 'ok'
+            ? { lang: langInput.value.trim(), body: bodyInput.value }
+            : null;
+        form.reset();
+        resolve(res);
+      },
+      { once: true },
+    );
+    dialog.returnValue = '';
+    dialog.showModal();
+    if (req.isNew) langInput.focus();
+    else bodyInput.focus();
+  });
+}
+
+function askResourceEdit(req: ResourceEditRequest): Promise<ResourceEditResult | null> {
+  const dialog = $<HTMLDialogElement>('wysiwyg-res-dlg');
+  const form = dialog.querySelector('form');
+  if (!form) return Promise.resolve(null);
+  $('wysiwyg-res-title').textContent = req.isNew ? 'Insert resource block' : 'Edit resource block';
+  $('wysiwyg-res-note').textContent = req.encoded
+    ? `Encoding: ${req.encoding}. Editing raw encoded payload.`
+    : 'Opaque, typed Markdown2 resource block.';
+  const typeInput = $<HTMLInputElement>('wysiwyg-res-type');
+  const tokenInput = $<HTMLInputElement>('wysiwyg-res-token');
+  const titleInput = $<HTMLInputElement>('wysiwyg-res-title-input');
+  const relInput = $<HTMLInputElement>('wysiwyg-res-rel');
+  const payloadInput = $<HTMLTextAreaElement>('wysiwyg-res-payload');
+  const wrapInput = $<HTMLInputElement>('wysiwyg-res-wrapped');
+
+  typeInput.value = req.type;
+  tokenInput.value = req.token;
+  titleInput.value = req.title;
+  relInput.value = req.rel;
+  payloadInput.value = req.payload;
+  wrapInput.checked = req.wrapped;
+
+  return new Promise((resolve) => {
+    dialog.addEventListener(
+      'close',
+      () => {
+        const res: ResourceEditResult | null =
+          dialog.returnValue === 'ok'
+            ? {
+                spec: {
+                  type: typeInput.value.trim() || 'text/plain',
+                  token: tokenInput.value.trim() || 'RES',
+                  title: titleInput.value.trim() || undefined,
+                  rel: relInput.value.trim() || 'inline',
+                  encoding: req.encoding && req.encoding !== 'utf-8' ? req.encoding : undefined,
+                  wrapped: wrapInput.checked,
+                  payload: payloadInput.value,
+                },
+              }
+            : null;
+        form.reset();
+        resolve(res);
+      },
+      { once: true },
+    );
+    dialog.returnValue = '';
+    dialog.showModal();
+    if (req.isNew) typeInput.focus();
+    else payloadInput.focus();
+  });
+}
+
 function askWrap(): Promise<WrapPromptResult | null> {
   const dialog = $<HTMLDialogElement>('wrap-dlg');
   const form = dialog.querySelector('form');
@@ -1299,7 +1439,7 @@ function decoratePreview(r: PipelineResult): void {
 
 // ---------------------------------------------------------------- diagnostics
 function jumpToLine(line: number): void {
-  if (document.body.dataset.view === 'read') setView('split');
+  if (document.body.dataset.view === 'read' || document.body.dataset.view === 'visual') setView('split');
   sourceEditor?.jumpToLine(line, true);
 }
 
@@ -1842,6 +1982,57 @@ sourceEditor = createSourceEditor({
         return Promise.resolve(found?.bytes);
       },
     }),
+});
+
+wysiwyg = createWysiwygController({
+  preview,
+  toolbarHost: wysiwygToolbarHost,
+  getSource: () => getEditorText(),
+  onInlineSync: (nextSource, startLine, endLine, replacement) => {
+    sourceEditor?.replaceLineRange(startLine, endLine, replacement);
+    if (autosave) localStorage.setItem(DRAFT_KEY, nextSource);
+    drive.notifyEdit();
+    updateCounts();
+    updateSaveState();
+  },
+  onStructuralEdit: async (nextSource, focusLine, caretAtEnd) => {
+    sourceEditor?.applyExternalValue(nextSource);
+    if (autosave) localStorage.setItem(DRAFT_KEY, nextSource);
+    drive.notifyEdit();
+    updateCounts();
+    updateSaveState();
+    await refresh();
+    if (focusLine !== undefined) {
+      wysiwyg?.focusBlockAtLine(focusLine, caretAtEnd);
+    }
+  },
+  onUndo: () => {
+    sourceEditor?.undo();
+    void refresh();
+  },
+  onRedo: () => {
+    sourceEditor?.redo();
+    void refresh();
+  },
+  onStatus: (msg, sticky) => {
+    setStatus(msg, sticky);
+  },
+  askLink,
+  askFenceEdit,
+  askResourceEdit,
+});
+
+wysiwygToggleBtn.addEventListener('click', () => {
+  const v = document.body.dataset.view;
+  if (v === 'read') {
+    setView('visual');
+  } else if (v === 'visual') {
+    setView('read');
+  } else if (v === 'split') {
+    splitWysiwyg = !splitWysiwyg;
+    syncWysiwygMode(true);
+    setStatus(splitWysiwyg ? 'Visual editing enabled in page pane' : 'Page pane set to preview');
+  }
 });
 
 // ---- External inclusions actions (Reload & Bundle) ----
@@ -2513,7 +2704,8 @@ const isTyping = (t: EventTarget | null): boolean =>
   t instanceof HTMLTextAreaElement ||
   t instanceof HTMLSelectElement ||
   (t instanceof HTMLElement && t.isContentEditable) ||
-  (sourceEditor?.containsTarget(t) ?? false);
+  (sourceEditor?.containsTarget(t) ?? false) ||
+  (wysiwyg?.containsTarget(t) ?? false);
 
 document.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
@@ -2547,7 +2739,7 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   if (mod && !e.shiftKey && !e.altKey) {
-    const views: Record<string, View> = { '1': 'write', '2': 'split', '3': 'read' };
+    const views: Record<string, View> = { '1': 'write', '2': 'split', '3': 'read', '4': 'visual' };
     const v = Object.hasOwn(views, key) ? views[key] : undefined;
     if (v) {
       e.preventDefault();
@@ -2653,6 +2845,17 @@ window.launchQueue?.setConsumer((params) => {
 });
 // Links between documents opened by URL stay in the app; Back and Forward work.
 preview.addEventListener('click', (e) => {
+  if (wysiwyg?.isEnabled()) {
+    // In Visual edit mode, plain clicks edit link text; Ctrl/Cmd-click still opens the link.
+    const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (a instanceof HTMLAnchorElement) {
+      if (!e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        return;
+      }
+    }
+    return;
+  }
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
   if (!(a instanceof HTMLAnchorElement)) return;
@@ -2676,7 +2879,7 @@ preview.addEventListener('click', (e) => {
 });
 // Split view: a click in the page shows the matching place in the source.
 preview.addEventListener('click', (e) => {
-  if (!isSplit() || e.button !== 0) return;
+  if (!isSplit() || wysiwyg?.isEnabled() || e.button !== 0) return;
   if (!(window.getSelection()?.isCollapsed ?? true)) return; // the user is selecting text
   const t = e.target instanceof Element ? e.target : null;
   if (!t || t.closest(INTERACTIVE)) return;

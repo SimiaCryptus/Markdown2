@@ -133,6 +133,20 @@
             </svg>
             <span class="label">Read</span>
           </button>
+          <button
+            class="tool"
+            type="button"
+            data-set-view="visual"
+            aria-pressed="false"
+            data-tip="Visual: interactive WYSIWYG page editor"
+            data-shortcut="Mod+4"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z" />
+            </svg>
+            <span class="label">Visual</span>
+          </button>
         </div>
 
         <div class="group" role="group" aria-label="Workspace">
@@ -215,8 +229,20 @@
       <div class="pane pane-preview">
         <div class="pane-head">
           <span class="pane-title">Page</span>
-          <span id="style-state" class="pane-tag">Document styles</span>
+          <div class="pane-head-actions">
+            <button
+              id="wysiwyg-toggle"
+              class="pane-tag pane-tag-btn"
+              type="button"
+              aria-pressed="false"
+              title="Toggle interactive WYSIWYG editing on the page"
+            >
+              ✎ Visual edit
+            </button>
+            <span id="style-state" class="pane-tag">Document styles</span>
+          </div>
         </div>
+        <div id="wysiwyg-toolbar-host" class="wysiwyg-toolbar-host" hidden></div>
         <section id="preview" aria-label="Preview"></section>
       </div>
 
@@ -562,6 +588,112 @@
       <option value="application/geo+json"></option>
     </datalist>
 
+    <dialog id="wysiwyg-link-dlg" class="dlg" aria-labelledby="wysiwyg-link-title">
+      <form method="dialog">
+        <span class="dlg-orn" aria-hidden="true">🔗</span>
+        <h2 id="wysiwyg-link-title">Insert or edit link</h2>
+        <label class="field"
+          >Link text
+          <input id="wysiwyg-link-text" type="text" name="text" placeholder="Display text"
+        /></label>
+        <label class="field"
+          >URL
+          <input id="wysiwyg-link-href" type="text" name="href" placeholder="https://example.com"
+        /></label>
+        <p class="dlg-note">Leave URL blank to remove the link and keep the text.</p>
+        <menu>
+          <button class="btn" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn primary" value="ok">Apply</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="wysiwyg-fence-dlg" class="dlg dlg-wide" aria-labelledby="wysiwyg-fence-title">
+      <form method="dialog">
+        <span class="dlg-orn" aria-hidden="true">&lt;/&gt;</span>
+        <h2 id="wysiwyg-fence-title">Edit code block</h2>
+        <label class="field"
+          >Language / info string
+          <input
+            id="wysiwyg-fence-lang"
+            type="text"
+            name="lang"
+            placeholder="e.g. typescript, mermaid, python, geojson, json"
+        /></label>
+        <label class="field"
+          >Code
+          <textarea
+            id="wysiwyg-fence-body"
+            class="wysiwyg-code-area"
+            name="body"
+            rows="12"
+            spellcheck="false"
+          ></textarea>
+        </label>
+        <menu>
+          <button class="btn" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn primary" value="ok">Save code block</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="wysiwyg-res-dlg" class="dlg dlg-wide" aria-labelledby="wysiwyg-res-title">
+      <form method="dialog">
+        <span class="dlg-orn" aria-hidden="true">❦</span>
+        <h2 id="wysiwyg-res-title">Edit resource block</h2>
+        <p id="wysiwyg-res-note" class="dlg-sub"></p>
+        <div class="field-row">
+          <label class="field"
+            >Media type
+            <input
+              id="wysiwyg-res-type"
+              type="text"
+              name="type"
+              list="m2-media-types"
+              required
+          /></label>
+          <label class="field"
+            >Token
+            <input
+              id="wysiwyg-res-token"
+              type="text"
+              name="token"
+              pattern="[A-Za-z_][A-Za-z0-9_.-]*"
+              required
+          /></label>
+        </div>
+        <div class="field-row">
+          <label class="field"
+            >Title <small>(optional)</small>
+            <input id="wysiwyg-res-title-input" type="text" name="title" placeholder="Human-readable label"
+          /></label>
+          <label class="field"
+            >Relation (rel)
+            <input id="wysiwyg-res-rel" type="text" name="rel" placeholder="inline"
+          /></label>
+        </div>
+        <label class="field"
+          >Payload
+          <textarea
+            id="wysiwyg-res-payload"
+            class="wysiwyg-code-area"
+            name="payload"
+            rows="12"
+            spellcheck="false"
+          ></textarea>
+        </label>
+        <label class="opt dlg-check"
+          ><input id="wysiwyg-res-wrapped" type="checkbox" name="wrapped" /><span
+            >Wrap in <code>&lt;!-- --&gt;</code> compatibility comment</span
+          ></label
+        >
+        <menu>
+          <button class="btn" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn primary" value="ok">Save resource</button>
+        </menu>
+      </form>
+    </dialog>
+
     <dialog id="help" class="dlg" aria-labelledby="help-title">
       <form method="dialog">
         <span class="dlg-orn" aria-hidden="true">❦</span>
@@ -576,9 +708,14 @@
           <dd>Save As…</dd>
           <dt>
             <kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">1</kbd> <kbd class="kbd">2</kbd>
-            <kbd class="kbd">3</kbd>
+            <kbd class="kbd">3</kbd> <kbd class="kbd">4</kbd>
           </dt>
-          <dd>Write · Split · Read</dd>
+          <dd>Write · Split · Read · Visual (WYSIWYG)</dd>
+          <dt>
+            <kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">B</kbd> <kbd class="kbd">I</kbd>
+            <kbd class="kbd">E</kbd> <kbd class="kbd">K</kbd>
+          </dt>
+          <dd>Bold · Italic · Code · Link (in Visual edit)</dd>
           <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">.</kbd></dt>
           <dd>Show or hide the inspector</dd>
           <dt>
