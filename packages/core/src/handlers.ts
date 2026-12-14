@@ -233,6 +233,8 @@ export const FENCE_ALIASES: Readonly<Record<string, string>> = {
   rts: 'text/vnd.rts',
   observatory: 'text/vnd.rts',
   'r-live': 'text/vnd.rts',
+  interview: 'text/vnd.interview',
+  'interview-json': 'application/vnd.cognotik.interview+json',
 };
 
 export function fenceAliasType(info: string): string | undefined {

@@ -97,6 +97,19 @@ const passwordEntropyAlias: Record<string, string> = existsSync(passwordEntropyE
   : {};
 
 /**
+ * interview (Cognotik Interview interactive questionnaires, quizzes, polls, and
+ * technical decision matrices) bundled from the sibling `interview/` folder.
+ */
+const interviewRoot = here('../../../interview');
+const interviewAlias: Record<string, string> = existsSync(`${interviewRoot}/src/core/index.js`)
+  ? {
+      '@cognotik/interview/core': `${interviewRoot}/src/core/index.js`,
+      '@cognotik/interview/styles': `${interviewRoot}/styles`,
+      '@cognotik/interview': `${interviewRoot}/src/component/cognotik-interview.js`,
+    }
+  : {};
+
+/**
  * Sandboxed frames have an opaque origin ("null"), so their module scripts are
  * CORS requests. Local servers allow localhost and "null"; production gets the
  * same through a CloudFront response headers policy.
@@ -158,6 +171,7 @@ export default defineConfig({
       ...rtsAlias,
       ...ecdcAlias,
       ...passwordEntropyAlias,
+      ...interviewAlias,
     },
   },
   optimizeDeps: {
@@ -184,6 +198,7 @@ export default defineConfig({
         vega: here('./sandbox/vega.html'),
         tartlet: here('./sandbox/tartlet.html'),
         datacalc: here('./sandbox/datacalc.html'),
+        interview: here('./sandbox/interview.html'),
         rts: here('./sandbox/rts.html'),
         userscript: here('./sandbox/userscript.html'),
       },

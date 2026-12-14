@@ -53,6 +53,7 @@ export type FrameKind =
   | 'vega'
   | 'tartlet'
   | 'datacalc'
+  | 'interview'
   | 'rts';
 
 /** Fence info-string names → Monaco language ids (basic languages only). */
@@ -689,6 +690,47 @@ function rtsHandler(o: PwaHandlerOptions): Handler {
   };
 }
 
+// ------------------------------------------------------------------ interviews (Cognotik Interview)
+
+/** Media types for Cognotik Interview questionnaires: Markdown shorthand and canonical v1.0 JSON. */
+export const INTERVIEW_TYPE = 'text/vnd.interview';
+export const INTERVIEW_JSON_TYPE = 'application/vnd.cognotik.interview+json';
+const MAX_INTERVIEW = 1_000_000;
+const SHOWN_QUESTIONS = 20;
+
+/**
+ * Interactive questionnaires, timed quizzes, polls, and technical decisions
+ * (bundled from ../../../interview through relative paths). Validated here to
+ * produce an escaped fallback summary shown until the opaque-origin frame
+ * (/sandbox/interview.html) draws. Runs 100% locally with zero network fetches.
+ */
+export const interviewHandler: Handler = {
+  types: [INTERVIEW_TYPE, INTERVIEW_JSON_TYPE],
+  capabilities: ['view', 'validate'],
+  async render(bytes, ctx) {
+    if (bytes.length > MAX_INTERVIEW) throw new Error('interview specification too large');
+    const src = strictUtf8(bytes);
+    const { parseAutoInput } = await import('@cognotik/interview/core');
+    const parsed = parseAutoInput(src);
+    if (!parsed.valid || !parsed.questionnaire) {
+      const first = parsed.diagnostics[0];
+      throw new Error(first ? `${first.path}: ${first.message}` : 'invalid interview specification');
+    }
+    const q = parsed.questionnaire;
+    const title = ctx.node?.resource.attributes.get('title') ?? q.title;
+    const items = q.questions
+      .slice(0, SHOWN_QUESTIONS)
+      .map((item) => `<li>${escapeHtml(item.prompt)}</li>`)
+      .join('');
+    const more =
+      q.questions.length > SHOWN_QUESTIONS
+        ? `<li>… ${q.questions.length - SHOWN_QUESTIONS} more questions</li>`
+        : '';
+    const fallback = `<div class="m2-frame-fallback"><p><strong>${escapeHtml(q.title)}</strong> (${escapeHtml(q.mode)} · ${q.questions.length} question${q.questions.length === 1 ? '' : 's'})</p><ol>${items}${more}</ol></div>`;
+    return `<div class="m2-frame-host m2-interview">${fallback}${frameHtml('interview', src, title, q.mode)}</div>`;
+  },
+};
+
 export function createHandlers(o: PwaHandlerOptions = {}): HandlerRegistry {
   const r = defaultHandlers();
   for (const h of [
@@ -700,6 +742,7 @@ export function createHandlers(o: PwaHandlerOptions = {}): HandlerRegistry {
     x3dHandler,
     tartletHandler,
     datacalcHandler,
+    interviewHandler,
     rtsHandler(o),
     pageHandler(o),
     chartHandler(o),

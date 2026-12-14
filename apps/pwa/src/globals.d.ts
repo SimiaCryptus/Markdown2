@@ -50,3 +50,61 @@ declare module '@cognotik/password-entropy' {
 
   export function defineHonestPasswordInput(tagName?: string): void;
 }
+
+declare module '@cognotik/interview/core' {
+  export interface InterviewDiagnostic {
+    code: string;
+    severity: 'error' | 'warning';
+    path: string;
+    message: string;
+    hint?: string;
+  }
+
+  export interface InterviewQuestion {
+    id: string;
+    type: 'single' | 'multi' | 'freeform' | 'rating';
+    prompt: string;
+    required?: boolean;
+    options?: Array<{ id: string; label: string; recommended?: boolean }>;
+  }
+
+  export interface InterviewQuestionnaire {
+    schemaVersion: string;
+    id: string;
+    title: string;
+    subtitle?: string;
+    description?: string;
+    mode: 'intake' | 'prep' | 'quiz' | 'poll' | 'decision';
+    questions: InterviewQuestion[];
+  }
+
+  export function parseAutoInput(rawText: string): {
+    valid: boolean;
+    questionnaire: InterviewQuestionnaire | null;
+    diagnostics: InterviewDiagnostic[];
+  };
+}
+
+declare module '@cognotik/interview' {
+  import type { InterviewQuestionnaire } from '@cognotik/interview/core';
+
+  export interface InterviewHandle {
+    load(q: InterviewQuestionnaire, session?: unknown): Promise<void>;
+    getResponse(): unknown;
+    exportJson(opts?: { compact?: boolean }): string;
+    exportMarkdown(opts?: { adr?: boolean }): string;
+    setTheme(theme: string): void;
+    setReadonly(val: boolean): void;
+    destroy(): void;
+  }
+
+  export function mountInterview(
+    container: HTMLElement,
+    options?: {
+      questionnaire?: InterviewQuestionnaire;
+      theme?: string;
+      readonly?: boolean;
+      logLevel?: string;
+    },
+  ): InterviewHandle;
+}

@@ -41,6 +41,9 @@ export const DID_YOU_MEAN: Readonly<Record<string, string>> = {
   'text/observatory': 'text/vnd.rts',
   'text/r': 'text/vnd.rts',
   'text/x-r': 'text/vnd.rts',
+  'text/interview': 'text/vnd.interview',
+  'text/x-interview': 'text/vnd.interview',
+  'application/interview+json': 'application/vnd.cognotik.interview+json',
 };
 
 /** Media type essence; comparison stays exact, no content is inspected. */

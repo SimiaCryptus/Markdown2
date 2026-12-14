@@ -194,3 +194,56 @@ describe('R components (RTS / Observatory)', () => {
     expect((await run(bad)).html).toContain('handler-error');
   });
 });
+
+describe('Cognotik Interview blocks', () => {
+  it('renders Markdown shorthand interview blocks into an opaque-origin sandbox frame with escaped fallback', async () => {
+    const md = [
+      '```interview',
+      '---',
+      'title: Launch <Check>',
+      'mode: decision',
+      '---',
+      '## q1: Ship canary first? [single, required]',
+      '- ( ) Yes [id:yes, recommended]',
+      '- ( ) No [id:no]',
+      '```',
+      '',
+    ].join('\n');
+    const { html } = await run(md);
+    expect(html).toContain('m2-frame-host m2-interview');
+    expect(html).toContain('data-m2-frame="interview"');
+    expect(html).toContain('src="/sandbox/interview.html"');
+    expect(html).toContain('sandbox="allow-scripts"');
+    expect(html).not.toContain('allow-same-origin');
+    expect(html).toContain('Launch &lt;Check&gt;');
+    expect(html).toContain('Ship canary first?');
+  });
+
+  it('renders canonical JSON interview blocks via interview-json fence and resource MIME', async () => {
+    const json = JSON.stringify({
+      schemaVersion: '1.0',
+      title: 'Quiz Demo',
+      mode: 'quiz',
+      questions: [
+        {
+          id: 'q1',
+          type: 'single',
+          prompt: '2 + 2?',
+          options: [
+            { id: '4', label: '4' },
+            { id: '5', label: '5' },
+          ],
+        },
+      ],
+    });
+    const { html } = await run(`\`\`\`interview-json\n${json}\n\`\`\`\n`);
+    expect(html).toContain('data-m2-frame="interview"');
+    expect(html).toContain('Quiz Demo');
+    expect(html).toContain('2 + 2?');
+  });
+
+  it('rejects malformed interview specifications with handler-error', async () => {
+    const bad = '<<<IV type="application/vnd.cognotik.interview+json"\n{"title": ""}\nIV\n';
+    expect((await run(bad)).html).toContain('handler-error');
+  });
+});
