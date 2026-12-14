@@ -88,6 +88,15 @@ const ecdcAlias: Record<string, string> = existsSync(`${ecdcRoot}/web/ecdc.wasm`
   : {};
 
 /**
+ * password-entropy (<honest-password-input> Web Component + MDL solver) bundled
+ * from the sibling `password-entropy/` folder.
+ */
+const passwordEntropyEntry = here('../../../password-entropy/src/embed/index.ts');
+const passwordEntropyAlias: Record<string, string> = existsSync(passwordEntropyEntry)
+  ? { '@cognotik/password-entropy': passwordEntropyEntry }
+  : {};
+
+/**
  * Sandboxed frames have an opaque origin ("null"), so their module scripts are
  * CORS requests. Local servers allow localhost and "null"; production gets the
  * same through a CloudFront response headers policy.
@@ -148,6 +157,7 @@ export default defineConfig({
       ...datacalcAlias,
       ...rtsAlias,
       ...ecdcAlias,
+      ...passwordEntropyAlias,
     },
   },
   optimizeDeps: {

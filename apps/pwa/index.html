@@ -495,9 +495,18 @@
             ></label
           >
         </fieldset>
-        <label class="field"
-          ><span id="encrypt-key-label">Passphrase</span>
-          <input id="encrypt-key" type="password" name="key" autocomplete="off" required
+        <div id="encrypt-passphrase-wrap" class="encrypt-passphrase-wrap">
+          <honest-password-input
+            id="encrypt-passphrase"
+            label="Passphrase"
+            placeholder="Enter a strong passphrase…"
+            min-bits="50"
+          ></honest-password-input>
+          <p id="encrypt-passphrase-err" class="dlg-err" hidden></p>
+        </div>
+        <label id="encrypt-recipient-wrap" class="field" hidden
+          ><span id="encrypt-key-label">age recipient</span>
+          <input id="encrypt-key" type="text" name="key" placeholder="age1…" autocomplete="off"
         /></label>
         <div class="field-row">
           <label id="encrypt-type-wrap" class="field"
@@ -526,7 +535,7 @@
         <p class="dlg-note">Keys stay in memory for this operation only and never touch storage.</p>
         <menu>
           <button class="btn" value="cancel" formnovalidate>Cancel</button>
-          <button class="btn primary" value="ok">Encrypt</button>
+          <button id="encrypt-ok-btn" class="btn primary" value="ok">Encrypt</button>
         </menu>
       </form>
     </dialog>

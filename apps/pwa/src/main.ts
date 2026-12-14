@@ -31,6 +31,7 @@ import {
   type StyleSelection,
   type StyleGroup,
 } from '@markdown2/core';
+import { defineHonestPasswordInput, type HonestPasswordInput } from '@cognotik/password-entropy';
 import { createBrowserUriPolicy, createRegistry, diagnoseRemoteUri, resolveRemoteUri, type KeyGrant } from './decoders.js';
 import { ECDC_BUILTIN_MODELS, getSharedEcdcClient } from './ecdc-assets.js';
 import { createEcdcDecoder, ecdcCompressEnvelope, loadBuiltinModel } from './ecdc-client.js';
@@ -1083,6 +1084,7 @@ function askRemote(label: string, where: string, alwaysHost: string | null, deta
 
 
 function askEncrypt(req: EncryptPromptRequest): Promise<EncryptPromptResult | null> {
+  defineHonestPasswordInput();
   const dialog = $<HTMLDialogElement>('encrypt-dlg');
   const form = dialog.querySelector('form');
   if (!form) return Promise.resolve(null);
@@ -1091,8 +1093,12 @@ function askEncrypt(req: EncryptPromptRequest): Promise<EncryptPromptResult | nu
   $('encrypt-desc').textContent = req.inResource
     ? 'Encrypt this resource block in place.'
     : 'Encrypt the selected text as a Markdown2 resource block.';
+  const passphraseWrap = $('encrypt-passphrase-wrap');
+  const passphraseEl = $<HonestPasswordInput>('encrypt-passphrase');
+  const passphraseErr = $('encrypt-passphrase-err');
+  const recipientWrap = $('encrypt-recipient-wrap');
   const keyInput = $<HTMLInputElement>('encrypt-key');
-  const keyLabel = $('encrypt-key-label');
+  const okBtn = $<HTMLButtonElement>('encrypt-ok-btn');
   const typeWrap = $('encrypt-type-wrap');
   const typeInput = $<HTMLInputElement>('encrypt-type');
   const titleInput = $<HTMLInputElement>('encrypt-title-input');
@@ -1102,40 +1108,96 @@ function askEncrypt(req: EncryptPromptRequest): Promise<EncryptPromptResult | nu
   typeInput.value = req.defaultType;
   titleInput.value = req.defaultTitle;
   wrapInput.checked = req.defaultWrapped;
-  keyInput.type = 'password';
-  keyInput.placeholder = '';
-  keyLabel.textContent = 'Passphrase';
+  passphraseEl.value = '';
+  passphraseErr.hidden = true;
+  passphraseErr.textContent = '';
+  passphraseWrap.hidden = false;
+  recipientWrap.hidden = true;
+  keyInput.required = false;
+
+  const focusPassphrase = (): void => {
+    const inner = passphraseEl.shadowRoot?.getElementById('pwdInput');
+    if (inner instanceof HTMLElement) inner.focus();
+    else passphraseEl.focus();
+  };
+
+  const selectedKind = (): 'passphrase' | 'recipient' => {
+    const checked = form.querySelector<HTMLInputElement>('input[name="kind"]:checked');
+    return checked?.value === 'recipient' ? 'recipient' : 'passphrase';
+  };
 
   const onKindChange = (e: Event): void => {
     const t = e.target;
     if (!(t instanceof HTMLInputElement) || t.name !== 'kind') return;
     if (t.value === 'recipient') {
-      keyInput.type = 'text';
-      keyInput.placeholder = 'age1…';
-      keyLabel.textContent = 'age recipient';
+      passphraseWrap.hidden = true;
+      passphraseErr.hidden = true;
+      recipientWrap.hidden = false;
+      keyInput.required = true;
+      keyInput.focus();
     } else {
-      keyInput.type = 'password';
-      keyInput.placeholder = '';
-      keyLabel.textContent = 'Passphrase';
+      recipientWrap.hidden = true;
+      keyInput.required = false;
+      passphraseWrap.hidden = false;
+      focusPassphrase();
     }
   };
+
+  const onEntropyChange = (): void => {
+    if (passphraseEl.value !== '' && !passphraseErr.hidden) {
+      passphraseErr.hidden = true;
+    }
+  };
+
+  const onPassphraseKeydown = (e: KeyboardEvent): void => {
+    if (e.key !== 'Enter') return;
+    const target = e.composedPath()[0];
+    if (target instanceof HTMLButtonElement) return;
+    e.preventDefault();
+    form.requestSubmit(okBtn);
+  };
+
+  const onSubmit = (e: SubmitEvent): void => {
+    const submitter = e.submitter as HTMLButtonElement | null;
+    if (submitter && submitter.value !== 'ok') return;
+    if (selectedKind() === 'passphrase' && passphraseEl.value === '') {
+      e.preventDefault();
+      passphraseErr.textContent = 'Enter a passphrase.';
+      passphraseErr.hidden = false;
+      focusPassphrase();
+    }
+  };
+
   form.addEventListener('change', onKindChange);
+  form.addEventListener('submit', onSubmit);
+  passphraseEl.addEventListener('entropy-change', onEntropyChange);
+  passphraseEl.addEventListener('keydown', onPassphraseKeydown);
 
   return new Promise((resolve) => {
     dialog.addEventListener(
       'close',
       () => {
         form.removeEventListener('change', onKindChange);
+        form.removeEventListener('submit', onSubmit);
+        passphraseEl.removeEventListener('entropy-change', onEntropyChange);
+        passphraseEl.removeEventListener('keydown', onPassphraseKeydown);
         const data = new FormData(form);
         const wrapped = wrapInput.checked;
+        const kind = data.get('kind') === 'recipient' ? 'recipient' : 'passphrase';
+        const passphraseVal = passphraseEl.value;
+        passphraseEl.value = ''; // do not leave the key in the DOM
         form.reset(); // do not leave the key in the DOM
         if (dialog.returnValue !== 'ok') {
           resolve(null);
           return;
         }
-        const kind = data.get('kind') === 'recipient' ? 'recipient' : 'passphrase';
         const rawKey = data.get('key');
-        const value = typeof rawKey === 'string' ? (kind === 'recipient' ? rawKey.trim() : rawKey) : '';
+        const value =
+          kind === 'recipient'
+            ? typeof rawKey === 'string'
+              ? rawKey.trim()
+              : ''
+            : passphraseVal;
         if (value === '') {
           resolve(null);
           return;
@@ -1153,7 +1215,7 @@ function askEncrypt(req: EncryptPromptRequest): Promise<EncryptPromptResult | nu
     );
     dialog.returnValue = '';
     dialog.showModal();
-    keyInput.focus();
+    focusPassphrase();
   });
 }
 

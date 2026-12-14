@@ -1076,6 +1076,18 @@ body[data-dragging] iframe {
   color: var(--muted);
   font-size: 0.8rem;
 }
+.dlg-err {
+  margin: 0.45rem 0 0;
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.encrypt-passphrase-wrap {
+  margin-top: 0.85rem;
+}
+.encrypt-passphrase-wrap honest-password-input {
+  --color-on-accent: var(--color-on-link);
+}
 .dlg code {
   font: 0.85em var(--mono);
   background: var(--code-bg);

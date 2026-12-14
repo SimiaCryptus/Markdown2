@@ -33,3 +33,20 @@ declare module 'plotly.js-dist-min' {
   export default Plotly;
 }
 declare module 'vega-interpreter';
+
+declare module '@cognotik/password-entropy' {
+  export interface EntropyChangeDetail {
+    honestBits: number;
+    naiveBits: number;
+    taxBits: number;
+    taxPercent: number;
+    isStrong: boolean;
+  }
+
+  export class HonestPasswordInput extends HTMLElement {
+    value: string;
+    getState(): EntropyChangeDetail | null;
+  }
+
+  export function defineHonestPasswordInput(tagName?: string): void;
+}
