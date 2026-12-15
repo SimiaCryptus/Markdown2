@@ -6,3 +6,4 @@
  */
 export * from './uri-policy.js';
 export * from './cli.js';
+export * from './md2html.js';

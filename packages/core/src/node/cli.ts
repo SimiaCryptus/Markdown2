@@ -1,4 +1,6 @@
+import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { renderHtmlDocument } from '../document.js';
 import { defaultHandlers } from '../handlers.js';
 import { parse } from '../parser.js';
 import { renderHtml } from '../render.js';
@@ -13,6 +15,8 @@ export interface CliIo {
   stderr: (s: string) => void;
   /** `-` means standard input. */
   readFile: (path: string) => Promise<string>;
+  /** Optional file writer used by `-o, --output`. */
+  writeFile?: (path: string, content: string) => Promise<void>;
 }
 
 export const USAGE = `Usage: m2 <command> [options] <file | ->
@@ -24,6 +28,8 @@ Commands:
   render     Decode resources and print an HTML rendering.
 
 Options:
+  -o, --output <file>   Write output to a file instead of stdout.
+  --standalone          Wrap render output in a full standalone HTML5 document.
   --allow-remote        Resolve https: uri resources (SSRF-guarded).
   --max-depth <n>       Nesting depth limit.
   --max-resources <n>   Resource count limit.
@@ -36,6 +42,8 @@ type Command = 'tree' | 'resolve' | 'validate' | 'render';
 interface CliOptions {
   command: Command;
   file: string;
+  output?: string;
+  standalone: boolean;
   allowRemote: boolean;
   limits: Partial<Limits>;
 }
@@ -58,6 +66,8 @@ function parseCli(argv: readonly string[]): CliOptions | 'help' {
     strict: true,
     options: {
       help: { type: 'boolean', short: 'h' },
+      output: { type: 'string', short: 'o' },
+      standalone: { type: 'boolean' },
       'allow-remote': { type: 'boolean' },
       'max-depth': { type: 'string' },
       'max-resources': { type: 'string' },
@@ -77,7 +87,14 @@ function parseCli(argv: readonly string[]): CliOptions | 'help' {
   if (resources !== undefined) limits.maxResources = resources;
   if (bytes !== undefined) limits.maxDecodedBytes = bytes;
 
-  return { command, file, allowRemote: values['allow-remote'] === true, limits };
+  return {
+    command,
+    file,
+    ...(values.output !== undefined ? { output: values.output } : {}),
+    standalone: values.standalone === true,
+    allowRemote: values['allow-remote'] === true,
+    limits,
+  };
 }
 
 /** Run the CLI. Returns the process exit status: 0 ok, 1 diagnostics, 2 usage or I/O error. */
@@ -121,7 +138,27 @@ export async function main(argv: readonly string[], io: CliIo): Promise<number> 
     return 0;
   }
   if (opts.command === 'render') {
-    io.stdout(`${await renderHtml(resolved, { handlers })}\n`);
+    const fallbackTitle = opts.file === '-' ? undefined : path.parse(opts.file).name || undefined;
+    const html = opts.standalone
+      ? await renderHtmlDocument(resolved, {
+          handlers,
+          ...(fallbackTitle !== undefined ? { fallbackTitle } : {}),
+        })
+      : `${await renderHtml(resolved, { handlers })}\n`;
+    if (opts.output !== undefined && opts.output !== '-') {
+      if (io.writeFile === undefined) {
+        io.stderr('m2: --output is not supported in this I/O environment\n');
+        return 2;
+      }
+      try {
+        await io.writeFile(opts.output, html);
+      } catch (e) {
+        io.stderr(`m2: cannot write ${opts.output}: ${message(e)}\n`);
+        return 2;
+      }
+    } else {
+      io.stdout(html);
+    }
     return 0;
   }
 

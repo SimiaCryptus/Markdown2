@@ -42,6 +42,31 @@ describe('m2 CLI', () => {
     expect(r.out).toContain('<pre class="m2-text">hi</pre>');
   });
 
+  it('render supports --standalone and --output', async () => {
+    const written: Record<string, string> = {};
+    let out = '';
+    let err = '';
+    const code = await main(['render', '--standalone', '-o', 'doc.html', 'doc.md2'], {
+      stdout: (s) => {
+        out += s;
+      },
+      stderr: (s) => {
+        err += s;
+      },
+      readFile: () => Promise.resolve(good),
+      writeFile: (p, content) => {
+        written[p] = content;
+        return Promise.resolve();
+      },
+    });
+    expect(code).toBe(0);
+    expect(out).toBe('');
+    expect(err).toBe('');
+    expect(written['doc.html']).toContain('<!DOCTYPE html>');
+    expect(written['doc.html']).toContain('<title>Title</title>');
+    expect(written['doc.html']).toContain('<h1>Title</h1>');
+  });
+
   it('validate reports structural and decode diagnostics', async () => {
     expect(await run(['validate', 'doc.md'], { 'doc.md': good })).toMatchObject({ code: 0, out: '' });
     const r = await run(['validate', 'bad.md'], { 'bad.md': bad });

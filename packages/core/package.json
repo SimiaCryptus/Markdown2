@@ -5,7 +5,8 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "m2": "dist/bin/m2.js"
+    "m2": "dist/bin/m2.js",
+    "md2html": "dist/bin/md2html.js"
   },
   "exports": {
     ".": {
