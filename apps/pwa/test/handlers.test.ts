@@ -71,6 +71,20 @@ describe('MathJax', () => {
       expect(svg).not.toContain('<script');
     }
   });
+
+  it('renders inline $...$ and display $$...$$ TeX math in prose', async () => {
+    const { html } = await run('Given $x_1 + y_2 = \\frac{1}{2}$, we have:\n\n$$\nE = mc^2\n$$\n\nPrice: $5 and $10.\n');
+    expect(html).toContain('<img class="m2-math m2-math-inline"');
+    expect(html).toMatch(/style="[^"]*vertical-align:[^"]*ex/);
+    expect(html).toContain('<div class="m2-math-block"><img class="m2-math"');
+    expect(html).toContain('Price: $5 and $10.');
+    const svgs = svgsIn(html);
+    expect(svgs.length).toBe(2);
+    for (const svg of svgs) {
+      expect(svg).toMatch(/^<svg[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+      expect(svg).not.toContain('<script');
+    }
+  });
 });
 
 describe('developer docs page', () => {

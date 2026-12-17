@@ -1,5 +1,5 @@
-import { mathToSvg } from '../math.js';
-import { serve } from './frame.js';
+import { mathSvgMetrics, mathToSvg } from '../math.js';
+import { post, serve } from './frame.js';
 
 function toBase64(s: string): string {
   const bytes = new TextEncoder().encode(s);
@@ -14,10 +14,18 @@ function toBase64(s: string): string {
  */
 serve(async ({ source, lang, dark }, root) => {
   if (dark) document.documentElement.setAttribute('data-dark', '');
-  const svg = mathToSvg(source, lang === 'mathml' ? 'mathml' : 'tex');
+  const inline = lang === 'tex-inline';
+  const input = lang === 'mathml' ? 'mathml' : 'tex';
+  const svg = mathToSvg(source, input, { display: !inline });
+  const dataUrl = `data:image/svg+xml;base64,${toBase64(svg)}`;
+  if (inline) {
+    const metrics = mathSvgMetrics(svg);
+    post({ type: 'm2-math-inline', src: dataUrl, alt: source, ...metrics });
+    return;
+  }
   const img = document.createElement('img');
   img.alt = source;
-  img.src = `data:image/svg+xml;base64,${toBase64(svg)}`;
+  img.src = dataUrl;
   root.append(img);
   await new Promise<void>((resolve, reject) => {
     img.onload = () => {

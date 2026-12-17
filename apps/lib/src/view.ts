@@ -472,6 +472,25 @@ export function installFrameHost(root: ParentNode = document, isDark?: () => boo
         },
         '*',
       );
+    } else if (
+      data.type === 'm2-math-inline' &&
+      frame.dataset.m2Frame === 'math' &&
+      host?.classList.contains('m2-math-inline-host') === true &&
+      typeof data.src === 'string' &&
+      data.src.startsWith('data:image/svg+xml;base64,')
+    ) {
+      const img = document.createElement('img');
+      img.className = 'm2-math m2-math-inline';
+      img.alt = typeof data.alt === 'string' ? data.alt : '';
+      img.src = data.src;
+      const exLen = /^-?\d+(?:\.\d+)?ex$/;
+      if (typeof data.width === 'string' && exLen.test(data.width)) img.style.width = data.width;
+      if (typeof data.height === 'string' && exLen.test(data.height)) img.style.height = data.height;
+      if (typeof data.verticalAlign === 'string' && exLen.test(data.verticalAlign)) {
+        img.style.verticalAlign = data.verticalAlign;
+      }
+      frame.replaceWith(img);
+      host.setAttribute('data-m2-ready', '');
     } else if (data.type === 'm2-size' && typeof data.height === 'number' && Number.isFinite(data.height)) {
       frame.style.height = `${Math.max(16, Math.min(MAX_FRAME_HEIGHT, Math.ceil(data.height)))}px`;
       host?.setAttribute('data-m2-ready', '');

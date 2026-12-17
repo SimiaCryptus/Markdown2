@@ -13,6 +13,8 @@ export interface HandlerContext {
   node?: ResourceNode;
   /** Render the nested document of a decoded `text/markdown` resource. */
   children: () => Promise<string>;
+  /** True when rendering inline prose math (`$...$`), false or omitted for block/display rendering. */
+  inline?: boolean;
 }
 
 export interface Handler {

@@ -72,6 +72,11 @@ pre.m2-code[data-m2-ready] > code { display: block; }
 .m2-geo-bounds { margin: 0 0 0.6rem; font: 0.74rem/1.4 var(--md2-mono); color: var(--md2-muted); }
 .m2-geo-data td:first-child { color: var(--md2-muted); font-variant-numeric: tabular-nums; }
 .m2-math { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+img.m2-math-inline { display: inline; margin: 0; vertical-align: -0.15em; }
+.m2-math-inline-host { display: inline; }
+.m2-math-inline-host > iframe.m2-frame { display: inline; width: 0; height: 0; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .md2-surface:not([data-md2-theme='light']) .m2-math { filter: invert(0.9); } }
+.md2-surface[data-md2-theme='dark'] .m2-math { filter: invert(0.9); }
 `;
 
 /** UA baseline (style.md Appendix A), enhanced typography and default look, layered so pages and documents can override it. */

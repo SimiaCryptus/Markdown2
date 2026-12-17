@@ -26,11 +26,15 @@ import { escapeHtml } from './html.js';
 export interface MarkdownOptions {
   /** Render a fenced code block. Defaults to escaped `<pre><code>`. */
   fence?: (info: string, body: string) => Promise<string>;
+  /** Render a TeX math expression (`$...$` inline or `$$...$$` display). Defaults to escaped `<code>`. */
+  math?: (tex: string, display: boolean) => Promise<string>;
 }
 
 export interface MarkdownSyncOptions {
   /** Render a fenced code block synchronously. Defaults to escaped `<pre><code>`. */
   fence?: (info: string, body: string) => string;
+  /** Render a TeX math expression synchronously. Defaults to escaped `<code>`. */
+  math?: (tex: string, display: boolean) => string;
 }
 
 const MAX_NESTING = 32;
@@ -45,6 +49,7 @@ type Block = (
   | { t: 'h'; level: number; text: string }
   | { t: 'hr' }
   | { t: 'code'; info: string; body: string; fenced: boolean }
+  | { t: 'math'; body: string }
   | { t: 'quote'; children: Block[] }
   | { t: 'list'; ordered: boolean; start: number; tight: boolean; items: Block[][] }
   | { t: 'table'; align: Align[]; head: string[]; rows: string[][] }
@@ -58,6 +63,8 @@ type Align = '' | 'left' | 'center' | 'right';
 const BLANK = /^[ \t]*$/;
 const FENCE_OPEN = /^( {0,3})(`{3,}|~{3,})(.*)$/;
 const CLOSING_FENCE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/;
+const MATH_BLOCK_OPEN = /^ {0,3}\$\$[ \t]*$/;
+const MATH_BLOCK_SINGLE = /^ {0,3}\$\$(.+)\$\$[ \t]*$/;
 const ATX = /^ {0,3}(#{1,6})(?=[ \t]|$)(.*)$/;
 const HR = /^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/;
 const QUOTE = /^ {0,3}> ?/;
@@ -102,6 +109,14 @@ function isFenceClose(line: string, run: string): boolean {
   return close !== undefined && close.startsWith(run.charAt(0)) && close.length >= run.length;
 }
 
+function singleLineMathBlock(line: string): string | null {
+  const m = MATH_BLOCK_SINGLE.exec(line);
+  if (!m) return null;
+  const body = (m[1] ?? '').trim();
+  if (body === '' || body.includes('$$')) return null;
+  return body;
+}
+
 interface ItemStart {
   ordered: boolean;
   /** Bullet character, or the delimiter (`.` / `)`) of an ordered item. */
@@ -135,7 +150,9 @@ function itemStart(line: string): ItemStart | null {
 }
 
 function interruptsParagraph(line: string): boolean {
-  if (fenceStart(line) !== null || ATX.test(line) || HR.test(line) || QUOTE.test(line)) return true;
+  if (fenceStart(line) !== null || MATH_BLOCK_OPEN.test(line) || ATX.test(line) || HR.test(line) || QUOTE.test(line)) {
+    return true;
+  }
   const it = itemStart(line);
   return it !== null && it.content.trim() !== '' && (!it.ordered || it.start === 1);
 }
@@ -299,6 +316,25 @@ function parseBlocks(lines: readonly string[], depth: number): Block[] {
       continue;
     }
 
+    if (MATH_BLOCK_OPEN.test(l)) {
+      const body: string[] = [];
+      i++;
+      while (i < lines.length && !MATH_BLOCK_OPEN.test(line(i))) {
+        body.push(line(i));
+        i++;
+      }
+      i++; // closing `$$`, or past the end
+      out.push({ t: 'math', body: body.join('\n'), line: start });
+      continue;
+    }
+
+    const singleMath = singleLineMathBlock(l);
+    if (singleMath !== null) {
+      out.push({ t: 'math', body: singleMath, line: start });
+      i++;
+      continue;
+    }
+
     if (leadingSpaces(l) >= 4) {
       const body: string[] = [];
       while (i < lines.length && (leadingSpaces(line(i)) >= 4 || BLANK.test(line(i)))) {
@@ -403,7 +439,7 @@ type Tok = { k: 'text'; s: string } | { k: 'html'; s: string } | DelimTok;
 
 const ESCAPABLE = /[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]/;
 const UNESCAPE = /\\([\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e])/g;
-const SPECIAL = /[\\`<&!\x5b*_~\n]/g;
+const SPECIAL = /[\\`<&!\x5b*_~$\n]/g;
 const AUTOLINK = /<([A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*)>/y;
 const EMAIL =
   /<([A-Za-z0-9.!#$%&'*+\x2f=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*)>/y;
@@ -576,16 +612,73 @@ function titleAttr(title: string | undefined): string {
   return title === undefined ? '' : ` title="${escapeHtml(title)}"`;
 }
 
-function linkHtml(inner: string, tail: LinkTail, depth: number): string {
-  const text = renderInline(inner, depth + 1, false);
+interface MathSpan {
+  tex: string;
+  display: boolean;
+  end: number;
+}
+
+/**
+ * Parse inline `$...$` or `$$...$$` math starting at `$` index `i`.
+ * Single-dollar spans follow Pandoc/GFM rules to avoid matching currency
+ * (`$5 and $10`): no whitespace immediately inside the delimiters, no digit
+ * immediately after the closing `$`, and no unescaped `$` inside.
+ */
+function parseInlineMath(src: string, i: number): MathSpan | null {
+  if (src.charAt(i + 1) === '$') {
+    const start = i + 2;
+    const limit = Math.min(src.length, start + SCAN_LIMIT);
+    let j = start;
+    while (j < limit) {
+      const ch = src.charAt(j);
+      if (ch === '\\' && j + 1 < limit) {
+        j += 2;
+        continue;
+      }
+      if (ch === '$' && src.charAt(j + 1) === '$') {
+        const tex = src.slice(start, j).trim();
+        if (tex === '') return null;
+        return { tex, display: true, end: j + 2 };
+      }
+      j++;
+    }
+    return null;
+  }
+
+  const first = src.charAt(i + 1);
+  if (first === '' || WS.test(first)) return null;
+  const start = i + 1;
+  const limit = Math.min(src.length, start + SCAN_LIMIT);
+  let j = start;
+  while (j < limit) {
+    const ch = src.charAt(j);
+    if (ch === '\\' && j + 1 < limit) {
+      j += 2;
+      continue;
+    }
+    if (ch === '$') {
+      const prev = src.charAt(j - 1);
+      const next = src.charAt(j + 1);
+      if (prev !== '' && !WS.test(prev) && next !== '$' && !/[0-9]/.test(next)) {
+        return { tex: src.slice(start, j), display: false, end: j + 1 };
+      }
+      return null;
+    }
+    j++;
+  }
+  return null;
+}
+
+function linkHtml(inner: string, tail: LinkTail, depth: number, math: MathLookup): string {
+  const text = renderInline(inner, depth + 1, false, math);
   const href = safeHref(tail.dest);
   if (href === null) return text;
   return `<a href="${escapeHtml(href)}"${titleAttr(tail.title)} rel="${REL}">${text}</a>`;
 }
 
 /** Prose images are never fetched: they render as a link to the target. */
-function imageHtml(inner: string, tail: LinkTail, depth: number): string {
-  const alt = renderInline(inner, depth + 1, false).replace(/<[^>]*>/g, '');
+function imageHtml(inner: string, tail: LinkTail, depth: number, math: MathLookup): string {
+  const alt = renderInline(inner, depth + 1, false, math).replace(/<[^>]*>/g, '');
   const label = alt === '' ? escapeHtml(tail.dest) : alt;
   const href = safeHref(tail.dest);
   if (href === null) return `<span class="m2-prose-image">${label}</span>`;
@@ -641,7 +734,7 @@ function processEmphasis(toks: Tok[]): void {
   }
 }
 
-function renderInline(src: string, depth: number, allowLinks: boolean): string {
+function renderInline(src: string, depth: number, allowLinks: boolean, math: MathLookup): string {
   const toks: Tok[] = [];
   let buf = '';
   const flush = (): void => {
@@ -697,6 +790,19 @@ function renderInline(src: string, depth: number, allowLinks: boolean): string {
       continue;
     }
 
+    if (c === '$') {
+      const span = parseInlineMath(src, i);
+      if (span) {
+        emit(math(span.tex, span.display));
+        i = span.end;
+        continue;
+      }
+      const run = runLength(src, i, '$');
+      buf += '$'.repeat(run);
+      i += run;
+      continue;
+    }
+
     if (c === '<') {
       AUTOLINK.lastIndex = i;
       const m = AUTOLINK.exec(src);
@@ -743,7 +849,7 @@ function renderInline(src: string, depth: number, allowLinks: boolean): string {
         const tail = parseLinkTail(src, close + 1);
         if (tail) {
           const inner = src.slice(open + 1, close);
-          emit(image ? imageHtml(inner, tail, depth) : linkHtml(inner, tail, depth));
+          emit(image ? imageHtml(inner, tail, depth, math) : linkHtml(inner, tail, depth, math));
           i = tail.end;
           continue;
         }
@@ -802,6 +908,8 @@ function renderInline(src: string, depth: number, allowLinks: boolean): string {
 type CodeBlock = Extract<Block, { t: 'code' }>;
 /** Presentation of one fenced code block, already decided. */
 type FenceLookup = (b: CodeBlock) => string;
+/** Presentation of one math expression, already decided. */
+type MathLookup = (tex: string, display: boolean) => string;
 
 /** Default presentation of fenced code: escaped `pre > code.language-x` (style.md §4.1). */
 export function defaultFenceHtml(info: string, body: string): string {
@@ -810,31 +918,40 @@ export function defaultFenceHtml(info: string, body: string): string {
   return `<pre><code${cls}>${escapeHtml(body)}</code></pre>`;
 }
 
+/** Default presentation of TeX math when no math handler is registered. */
+export function defaultMathHtml(tex: string, display: boolean): string {
+  return display
+    ? `<pre><code class="language-math">${escapeHtml(tex)}</code></pre>`
+    : `<code class="language-math m2-math-inline">${escapeHtml(tex)}</code>`;
+}
+
 const defaultFence = (info: string, body: string): Promise<string> => Promise.resolve(defaultFenceHtml(info, body));
 
-function renderBlock(b: Block, fence: FenceLookup, tight: boolean): string {
+function renderBlock(b: Block, fence: FenceLookup, math: MathLookup, tight: boolean): string {
   switch (b.t) {
     case 'p': {
-      const html = renderInline(b.text, 0, true);
+      const html = renderInline(b.text, 0, true, math);
       return tight ? html : `<p>${html}</p>`;
     }
     case 'h':
-      return `<h${b.level}>${renderInline(b.text, 0, true)}</h${b.level}>`;
+      return `<h${b.level}>${renderInline(b.text, 0, true, math)}</h${b.level}>`;
     case 'hr':
       return '<hr>';
     case 'code':
       return b.fenced ? fence(b) : `<pre><code>${escapeHtml(b.body)}</code></pre>`;
+    case 'math':
+      return math(b.body, true);
     case 'quote':
-      return `<blockquote>\n${renderBlocks(b.children, fence, false)}\n</blockquote>`;
+      return `<blockquote>\n${renderBlocks(b.children, fence, math, false)}\n</blockquote>`;
     case 'list': {
       const tag = b.ordered ? 'ol' : 'ul';
       const startAttr = b.ordered && b.start !== 1 ? ` start="${b.start}"` : '';
-      const items = b.items.map((it) => `<li>${renderBlocks(it, fence, b.tight)}</li>`);
+      const items = b.items.map((it) => `<li>${renderBlocks(it, fence, math, b.tight)}</li>`);
       return `<${tag}${startAttr}>\n${items.join('\n')}\n</${tag}>`;
     }
     case 'table': {
       const cell = (tag: 'th' | 'td', text: string, a: Align | undefined): string =>
-        `<${tag}${a ? ` align="${a}"` : ''}>${renderInline(text, 0, true)}</${tag}>`;
+        `<${tag}${a ? ` align="${a}"` : ''}>${renderInline(text, 0, true, math)}</${tag}>`;
       const row = (cells: readonly string[], tag: 'th' | 'td'): string =>
         `<tr>\n${cells.map((c, k) => cell(tag, c, b.align[k])).join('\n')}\n</tr>`;
       const head = `<thead>\n${row(b.head, 'th')}\n</thead>`;
@@ -844,8 +961,8 @@ function renderBlock(b: Block, fence: FenceLookup, tight: boolean): string {
   }
 }
 
-function renderBlocks(blocks: readonly Block[], fence: FenceLookup, tight: boolean): string {
-  return blocks.map((b) => renderBlock(b, fence, tight)).join('\n');
+function renderBlocks(blocks: readonly Block[], fence: FenceLookup, math: MathLookup, tight: boolean): string {
+  return blocks.map((b) => renderBlock(b, fence, math, tight)).join('\n');
 }
 
 /** Every fenced code block, in document (render) order. */
@@ -874,12 +991,16 @@ export interface RenderedBlock {
   line?: number;
 }
 
-function toRendered(blocks: readonly Block[], fence: FenceLookup): RenderedBlock[] {
+function toRendered(blocks: readonly Block[], fence: FenceLookup, math: MathLookup): RenderedBlock[] {
   return blocks.map((b) => {
-    const html = renderBlock(b, fence, false);
+    const html = renderBlock(b, fence, math, false);
     const at = b.line === undefined ? {} : { line: b.line };
     return b.t === 'h' ? { html, heading: b.level, ...at } : { html, ...at };
   });
+}
+
+function mathKey(tex: string, display: boolean): string {
+  return `${display ? 'D' : 'I'}:${tex}`;
 }
 
 /** Render Markdown prose into its top-level blocks. Everything is escaped. */
@@ -888,13 +1009,33 @@ export async function renderMarkdownBlocks(text: string, opts: MarkdownOptions =
   const fence = opts.fence ?? defaultFence;
   const done = new Map<CodeBlock, string>();
   for (const b of fencedBlocks(blocks)) done.set(b, await fence(b.info, b.body));
-  return toRendered(blocks, (b) => done.get(b) ?? defaultFenceHtml(b.info, b.body));
+  const fenceLookup: FenceLookup = (b) => done.get(b) ?? defaultFenceHtml(b.info, b.body);
+
+  if (opts.math !== undefined && text.includes('$')) {
+    const needed = new Map<string, { tex: string; display: boolean }>();
+    const first = toRendered(blocks, fenceLookup, (tex, display) => {
+      const k = mathKey(tex, display);
+      if (!needed.has(k)) needed.set(k, { tex, display });
+      return defaultMathHtml(tex, display);
+    });
+    if (needed.size === 0) return first;
+    const doneMath = new Map<string, string>();
+    for (const [k, { tex, display }] of needed) {
+      doneMath.set(k, await opts.math(tex, display));
+    }
+    return toRendered(blocks, fenceLookup, (tex, display) => {
+      return doneMath.get(mathKey(tex, display)) ?? defaultMathHtml(tex, display);
+    });
+  }
+
+  return toRendered(blocks, fenceLookup, defaultMathHtml);
 }
 
 /** Synchronous {@link renderMarkdownBlocks}, for callers that cannot await. */
 export function renderMarkdownBlocksSync(text: string, opts: MarkdownSyncOptions = {}): RenderedBlock[] {
   const fence = opts.fence ?? defaultFenceHtml;
-  return toRendered(parseBlocks(proseLines(text), 0), (b) => fence(b.info, b.body));
+  const math = opts.math ?? defaultMathHtml;
+  return toRendered(parseBlocks(proseLines(text), 0), (b) => fence(b.info, b.body), math);
 }
 
 /** Render Markdown prose to an HTML fragment. Everything is escaped. */
@@ -910,6 +1051,6 @@ export function renderMarkdownSync(text: string, opts: MarkdownSyncOptions = {})
 }
 
 /** Render inline Markdown only (no blocks, no paragraph wrapper). Everything is escaped. */
-export function renderMarkdownInline(src: string): string {
-  return renderInline(src, 0, true);
+export function renderMarkdownInline(src: string, opts: MarkdownSyncOptions = {}): string {
+  return renderInline(src, 0, true, opts.math ?? defaultMathHtml);
 }

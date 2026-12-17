@@ -22,6 +22,8 @@ export interface Md2HandlerContext {
   type: string;
   /** Absent for compatibility fences (§7.2), which are not resources. */
   node?: ResourceNode;
+  /** True when rendering inline prose math (`$...$`), false or omitted for block/display rendering. */
+  inline?: boolean;
   /** Whether this view may contact `origin`. False unless the app or the user allowed it. */
   remoteAllowed: (origin: string) => boolean;
   /** Active permission policy, if configured. */
@@ -369,6 +371,9 @@ export function sandboxHandlers(options: SandboxHandlerOptions = {}): Md2Handler
     types: ['application/x-tex', 'application/mathml+xml'],
     render: (bytes, ctx) => {
       const src = strictUtf8(bytes);
+      if (ctx.inline === true && ctx.type !== 'application/mathml+xml') {
+        return `<span class="m2-frame-host m2-math-inline-host"><code class="m2-frame-fallback language-math m2-math-inline">${escapeHtml(src)}</code>${sandboxFrameHtml(base, 'math', src, 'Mathematics', 'tex-inline')}</span>`;
+      }
       const kind = ctx.type === 'application/mathml+xml' ? 'mathml' : 'tex';
       const title = ctx.node?.resource.attributes.get('title') ?? 'Mathematics';
       return `<div class="m2-frame-host m2-math-block"><pre class="m2-frame-fallback"><code class="language-${kind}">${escapeHtml(src)}</code></pre>${sandboxFrameHtml(base, 'math', src, title, kind)}</div>`;
@@ -576,6 +581,7 @@ export function coreRegistry(
             h.render(bytes, {
               type: ctx.type,
               ...(ctx.node ? { node: ctx.node } : {}),
+              ...(ctx.inline !== undefined ? { inline: ctx.inline } : {}),
               remoteAllowed: (origin) => remoteAllowed(ctx.node, origin),
               ...(policy ? { policy } : {}),
             }),

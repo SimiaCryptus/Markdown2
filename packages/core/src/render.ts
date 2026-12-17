@@ -1,6 +1,6 @@
 import { defaultHandlers, fenceAliasType, type HandlerRegistry } from './handlers.js';
 import { escapeHtml, sandboxFrame } from './html.js';
-import { renderMarkdownBlocks, type RenderedBlock } from './markdown.js';
+import { defaultMathHtml, renderMarkdownBlocks, type RenderedBlock } from './markdown.js';
 import { analyseRels, effectiveRel, relToken, type KnownRel } from './rel.js';
 import { fallbackFor, typeEssence, type Fallback, type ResolvedNode, type ResolvedResource } from './runtime.js';
 import { safeSaveName } from './save.js';
@@ -186,6 +186,25 @@ async function renderFence(info: string, body: string, ctx: Ctx): Promise<string
   return `<pre><code${cls}>${escapeHtml(body)}</code></pre>`;
 }
 
+/** Inline (`$...$`) and display (`$$...$$`) TeX math in prose: selects the `application/x-tex` handler when present. */
+async function renderMath(tex: string, display: boolean, ctx: Ctx): Promise<string> {
+  const type = 'application/x-tex';
+  const handler = ctx.handlers.get('view', type);
+  if (handler !== undefined) {
+    try {
+      const html = await handler.render(encoder.encode(tex), {
+        type,
+        inline: !display,
+        children: () => Promise.resolve(''),
+      });
+      return handler.sandbox === true ? sandboxFrame(html, 'math') : html;
+    } catch (error) {
+      ctx.onHandlerError?.({ type, error, fence: true });
+    }
+  }
+  return defaultMathHtml(tex, display);
+}
+
 function attrString(attrs: readonly (readonly [string, string])[]): string {
   return attrs.map(([k, v]) => ` ${k}="${escapeHtml(v)}"`).join('');
 }
@@ -297,11 +316,12 @@ async function renderItems(
   };
 
   const fence = (info: string, body: string): Promise<string> => renderFence(info, body, ctx);
+  const math = (tex: string, display: boolean): Promise<string> => renderMath(tex, display, ctx);
   const items: RenderedBlock[] = [];
   for (const n of nodes) {
     if (n.kind === 'prose') {
       if (!/\S/.test(n.text)) continue;
-      for (const b of await renderMarkdownBlocks(n.text, { fence })) {
+      for (const b of await renderMarkdownBlocks(n.text, { fence, math })) {
         if (ctx.sourceLines && b.line !== undefined) {
           if (originUri !== undefined) {
             const lineAttr = ` data-m2-source-uri="${escapeHtml(originUri)}" data-m2-source-line="${n.startLine + b.line}"`;

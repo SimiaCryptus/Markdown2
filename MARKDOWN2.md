@@ -168,7 +168,7 @@ BIG
 - CommonMark 0.31.2 plus GFM tables (alignment `:---`, `:---:`, `---:`; inline content only) and `~~strike~~`.
 - Raw HTML is never passed through. Embed HTML as a resource instead.
 - Images in prose (`![alt](url)`) are never fetched. They render as links.
-- There is no inline `$…$` tools. Math is block-level only.
+- Inline TeX math (`$…$`) and display math (`$$…$$`) are supported in prose and rendered via the `application/x-tex` handler (MathJax SVG `<img>` in the PWA). Currency like `$5 and $10` is left as plain text.
 - Tables, including Markdown ones, get sort, filter, column hide and resize controls.
 
 **Handlers by type**
@@ -326,7 +326,7 @@ BIG
 7. Inside lists and quotes, prefix every line of the resource.
 8. Put `alternate` and `describedby` resources right after their target. Give images a `describedby`.
 9. Use inline data for charts (no `url`). Use `title` and `filename` for locked and fallback legibility, and expect them to be treated as untrusted.
-10. Do not use raw HTML, inline `$math$`, or image links in prose for rendering. Use resources and fences instead.
+10. Do not use raw HTML or image links in prose for rendering. Use resources and fences instead (inline `$math$` and `$$math$$` are supported for TeX math).
 11. For interactive calculators, use `text/vnd.datacalc` (or JSON when sheets need rows) instead of describing an app.
 12. Validate with `m2 validate file.md` (diagnostics like `file:LINE: missing-type`).
 

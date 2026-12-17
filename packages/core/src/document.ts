@@ -112,6 +112,11 @@ md2-detail { margin-top: 0.2rem; font: 0.75rem/1.5 var(--md2-mono); }
 .m2-hint { color: var(--md2-warn); }
 .m2-text, .m2-json, .m2-yaml { margin: 0; }
 .m2-image, .m2-wavedrom { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.m2-math-block { text-align: center; overflow-x: auto; margin: 0 0 1.2em; }
+.m2-math { max-width: 100%; }
+img.m2-math-inline { display: inline; vertical-align: -0.15em; margin: 0; }
+:where([data-md2-theme='dark']) .m2-math { filter: invert(0.9); }
+@media (prefers-color-scheme: dark) { :where(html:not([data-md2-theme])) .m2-math { filter: invert(0.9); } }
 .m2-wave-block { overflow-x: auto; background: #fff; border-radius: 6px; padding: 0.25rem; }
 .m2-attachment { display: inline-flex; gap: 0.5em; padding: 0.45em 0.9em; border-radius: 99px; background: var(--md2-code); font: 0.85rem var(--md2-ui); }
 @media print {

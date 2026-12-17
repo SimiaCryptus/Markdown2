@@ -1821,6 +1821,11 @@ body[data-dragging] iframe {
   #preview .m2-math {
     max-width: 100%;
   }
+  #preview img.m2-math-inline {
+    display: inline;
+    margin: 0;
+    vertical-align: -0.15em;
+  }
   /* tables and strikethrough */
   #preview table {
     display: block;

@@ -603,9 +603,19 @@ export const mathHandler: Handler = {
   async render(bytes, ctx) {
     const src = strictUtf8(bytes);
     if (src.length > MAX_MATH) throw new Error('formula too large');
-    const { mathToSvg } = await import('./math.js');
-    const svg = mathToSvg(src, ctx.type === 'application/mathml+xml' ? 'mathml' : 'tex');
+    const { mathToSvg, mathSvgMetrics } = await import('./math.js');
+    const inline = ctx.inline === true;
+    const svg = mathToSvg(src, ctx.type === 'application/mathml+xml' ? 'mathml' : 'tex', { display: !inline });
     const data = encodeBase64(new TextEncoder().encode(svg));
+    if (inline) {
+      const m = mathSvgMetrics(svg);
+      const parts: string[] = [];
+      if (m.width !== undefined) parts.push(`width:${m.width}`);
+      if (m.height !== undefined) parts.push(`height:${m.height}`);
+      if (m.verticalAlign !== undefined) parts.push(`vertical-align:${m.verticalAlign}`);
+      const style = parts.length > 0 ? ` style="${parts.join(';')}"` : '';
+      return `<img class="m2-math m2-math-inline" alt="${escapeHtml(src)}"${style} src="data:image/svg+xml;base64,${data}">`;
+    }
     return `<div class="m2-math-block"><img class="m2-math" alt="${escapeHtml(src)}" src="data:image/svg+xml;base64,${data}"></div>`;
   },
 };

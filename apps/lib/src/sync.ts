@@ -2,6 +2,7 @@ import {
   analyseRels,
   ByteQuota,
   defaultFenceHtml,
+  defaultMathHtml,
   effectiveRel,
   escapeHtml,
   fallbackFor,
@@ -279,6 +280,29 @@ function fenceSync(o: SyncOptions): (info: string, body: string) => string {
   };
 }
 
+/** Inline (`$...$`) and display (`$$...$$`) TeX math in prose. */
+function mathSync(o: SyncOptions): (tex: string, display: boolean) => string {
+  return (tex, display) => {
+    const type = 'application/x-tex';
+    const h = o.handlers.get(type);
+    if (h !== undefined) {
+      try {
+        const out = h.render(encoder.encode(tex), {
+          type,
+          inline: !display,
+          remoteAllowed: (origin) => o.remoteAllowed(undefined, origin),
+          ...(o.policy ? { policy: o.policy } : {}),
+        });
+        if (typeof out === 'string') return out;
+        out.then(noop, noop);
+      } catch (error) {
+        o.onHandlerError?.({ type, error, fence: true });
+      }
+    }
+    return defaultMathHtml(tex, display);
+  };
+}
+
 function resourceAttrs(n: SyncEntry, shown: SyncEntry, rel: KnownRel, error: string | undefined): [string, string][] {
   const r = shown.node.resource;
   const a = r.attributes;
@@ -366,11 +390,12 @@ function renderItems(nodes: readonly SyncNode[], o: SyncOptions, base: number): 
   };
 
   const fence = fenceSync(o);
+  const math = mathSync(o);
   const items: RenderedBlock[] = [];
   for (const n of nodes) {
     if (n.kind === 'prose') {
       if (!/\S/.test(n.text)) continue;
-      for (const b of renderMarkdownBlocksSync(n.text, { fence })) {
+      for (const b of renderMarkdownBlocksSync(n.text, { fence, math })) {
         items.push(o.sourceLines && b.line !== undefined ? { ...b, html: withLine(b.html, base + n.startLine + b.line) } : b);
       }
       continue;

@@ -579,6 +579,7 @@ export function serializeInlineNode(node: Node): string {
 
   if (tag === 'img') {
     const alt = el.getAttribute('alt') ?? '';
+    if (el.classList.contains('m2-math-inline')) return `$${alt}$`;
     const src = el.getAttribute('src') ?? '';
     const title = el.getAttribute('title');
     return title ? `![${alt}](${src} "${escapeLinkTitle(title)}")` : `![${alt}](${src})`;
@@ -587,6 +588,7 @@ export function serializeInlineNode(node: Node): string {
   if (tag === 'code') {
     const raw = normalizeText(el.textContent ?? '');
     if (raw === '') return '';
+    if (el.classList.contains('m2-math-inline')) return `$${raw}$`;
     return wrapCodeSpan(raw);
   }
 
