@@ -1,0 +1,17 @@
+{
+  "name": "@markdown2/monorepo",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Markdown2 monorepo orchestrator for @markdown2/core, @markdown2/pwa, and @markdown2/marked.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "npm --prefix packages/core run build && npm --prefix apps/lib run build && npm --prefix apps/pwa run build",
+    "test": "npm --prefix packages/core run test",
+    "typecheck": "npm --prefix packages/core run typecheck && npm --prefix apps/lib run typecheck && npm --prefix apps/pwa run typecheck",
+    "check": "node scripts/check.mjs"
+  }
+}
