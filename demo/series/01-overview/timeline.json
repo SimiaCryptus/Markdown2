@@ -3,8 +3,8 @@
   "slug": "01-overview",
   "title": "Episode 1 — Workspace & Opaque Resources",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T14:16:11.095Z",
-  "clockOriginEpochMs": 1796912099135,
+  "generatedAt": "2026-12-18T17:38:04.160Z",
+  "clockOriginEpochMs": 1797615412419,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 66320,
-    "rawVideoDurationMs": 65800
+    "durationMs": 66480,
+    "rawVideoDurationMs": 65960
   },
   "segments": {
     "introSplash": {
-      "startMs": 10,
-      "endMs": 2539,
-      "durationMs": 2529,
+      "startMs": 9,
+      "endMs": 2528,
+      "durationMs": 2519,
       "label": "Workspace & Opaque Resources"
     },
     "gameplay": {
-      "startMs": 2539,
-      "endMs": 61980,
-      "durationMs": 59441,
+      "startMs": 2528,
+      "endMs": 62200,
+      "durationMs": 59672,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 61980,
-      "endMs": 65870,
-      "durationMs": 3890,
+      "startMs": 62200,
+      "endMs": 66069,
+      "durationMs": 3869,
       "label": "Explore Markdown2 · Reference Reader"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Workspace overview, diagnostics, and opaque resources",
         "status": "passed",
         "startMs": 0,
-        "endMs": 65872,
-        "durationMs": 65981
+        "endMs": 66071,
+        "durationMs": 66179
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Workspace & Opaque Resources",
-      "startMs": 10,
-      "endMs": 2539,
+      "startMs": 9,
+      "endMs": 2528,
       "box": {
-        "x": 164.3,
-        "y": 306.3,
-        "width": 1111.5,
-        "height": 405.6,
-        "normX": 0.1141,
-        "normY": 0.3063,
-        "normWidth": 0.7718,
-        "normHeight": 0.4056
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 1",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2529
+      "durationMs": 2519
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3314,
-      "endMs": 12274,
+      "startMs": 3369,
+      "endMs": 12329,
       "durationMs": 8960,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "01-split-workspace",
-      "startMs": 12755,
-      "endMs": 12870,
+      "startMs": 12818,
+      "endMs": 12973,
       "data": {
         "slug": "01-split-workspace",
         "narrative": "Initial Markdown2 workspace in Split view with sample opaque resources.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 115
+      "durationMs": 155
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12870,
-      "endMs": 19670,
+      "startMs": 12973,
+      "endMs": 19773,
       "durationMs": 6800,
       "data": {
         "cueIndex": 2,
@@ -121,8 +121,8 @@
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 20135,
-      "endMs": 29975,
+      "startMs": 20244,
+      "endMs": 30084,
       "durationMs": 9840,
       "data": {
         "cueIndex": 3,
@@ -135,8 +135,8 @@
     {
       "kind": "click",
       "label": "tab-diag",
-      "startMs": 20804,
-      "endMs": 21273,
+      "startMs": 20936,
+      "endMs": 21415,
       "point": {
         "x": 1128.5,
         "y": 78.2,
@@ -162,16 +162,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 20135
+        "glideStartMs": 20244
       },
       "id": 6,
-      "durationMs": 469
+      "durationMs": 479
     },
     {
       "kind": "screenshot",
       "label": "02-diagnostics-hint",
-      "startMs": 30446,
-      "endMs": 30574,
+      "startMs": 30565,
+      "endMs": 30729,
       "data": {
         "slug": "02-diagnostics-hint",
         "narrative": "Diagnostics tab showing the near-miss hint for image/jpg -> image/jpeg.",
@@ -179,13 +179,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 128
+      "durationMs": 164
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 30574,
-      "endMs": 38494,
+      "startMs": 30729,
+      "endMs": 38649,
       "durationMs": 7920,
       "data": {
         "cueIndex": 4,
@@ -198,8 +198,8 @@
     {
       "kind": "click",
       "label": "tab-res",
-      "startMs": 31237,
-      "endMs": 31711,
+      "startMs": 31409,
+      "endMs": 31887,
       "point": {
         "x": 1239.1,
         "y": 78.2,
@@ -225,16 +225,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30574
+        "glideStartMs": 30729
       },
       "id": 9,
-      "durationMs": 474
+      "durationMs": 478
     },
     {
       "kind": "screenshot",
       "label": "03-resources-inspector",
-      "startMs": 38968,
-      "endMs": 39088,
+      "startMs": 39130,
+      "endMs": 39289,
       "data": {
         "slug": "03-resources-inspector",
         "narrative": "Resources tab listing each embedded resource and its state.",
@@ -242,13 +242,13 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 120
+      "durationMs": 159
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 39088,
-      "endMs": 46768,
+      "startMs": 39290,
+      "endMs": 46970,
       "durationMs": 7680,
       "data": {
         "cueIndex": 5,
@@ -261,20 +261,20 @@
     {
       "kind": "click",
       "label": "Read",
-      "startMs": 39756,
-      "endMs": 40331,
+      "startMs": 39981,
+      "endMs": 40565,
       "point": {
-        "x": 1090.3,
+        "x": 1009.3,
         "y": 27.2,
-        "normX": 0.7572,
+        "normX": 0.7009,
         "normY": 0.0272
       },
       "box": {
-        "x": 1053.5,
+        "x": 972.5,
         "y": 12,
         "width": 73.7,
         "height": 30.4,
-        "normX": 0.7316,
+        "normX": 0.6753,
         "normY": 0.012,
         "normWidth": 0.0512,
         "normHeight": 0.0304
@@ -286,28 +286,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 39088
+        "glideStartMs": 39290
       },
       "id": 12,
-      "durationMs": 575
+      "durationMs": 584
     },
     {
       "kind": "click",
       "label": "Split",
-      "startMs": 41566,
-      "endMs": 42147,
+      "startMs": 41869,
+      "endMs": 42473,
       "point": {
-        "x": 1016.7,
+        "x": 935.7,
         "y": 27.2,
-        "normX": 0.706,
+        "normX": 0.6498,
         "normY": 0.0272
       },
       "box": {
-        "x": 981.8,
+        "x": 900.8,
         "y": 12,
         "width": 69.6,
         "height": 30.4,
-        "normX": 0.6818,
+        "normX": 0.6256,
         "normY": 0.012,
         "normWidth": 0.0484,
         "normHeight": 0.0304
@@ -319,16 +319,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40948
+        "glideStartMs": 41189
       },
       "id": 13,
-      "durationMs": 581
+      "durationMs": 604
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 47231,
-      "endMs": 54591,
+      "startMs": 47440,
+      "endMs": 54800,
       "durationMs": 7360,
       "data": {
         "cueIndex": 6,
@@ -341,8 +341,8 @@
     {
       "kind": "click",
       "label": "about-btn",
-      "startMs": 47889,
-      "endMs": 48371,
+      "startMs": 48141,
+      "endMs": 48633,
       "point": {
         "x": 1380.1,
         "y": 27.2,
@@ -367,29 +367,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47231
+        "glideStartMs": 47440
       },
       "id": 15,
-      "durationMs": 482
+      "durationMs": 492
     },
     {
       "kind": "click",
       "label": "Welcome What Markdown2 is, on one page",
-      "startMs": 49067,
-      "endMs": 49606,
+      "startMs": 49347,
+      "endMs": 49932,
       "point": {
         "x": 1252.6,
-        "y": 107.4,
+        "y": 173.5,
         "normX": 0.8699,
-        "normY": 0.1074
+        "normY": 0.1735
       },
       "box": {
         "x": 1092.6,
-        "y": 80.7,
+        "y": 146.8,
         "width": 320,
         "height": 53.5,
         "normX": 0.7588,
-        "normY": 0.0807,
+        "normY": 0.1468,
         "normWidth": 0.2222,
         "normHeight": 0.0535
       },
@@ -401,28 +401,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48385
+        "glideStartMs": 48648
       },
       "id": 16,
-      "durationMs": 539
+      "durationMs": 585
     },
     {
       "kind": "click",
       "label": "Read",
-      "startMs": 50366,
-      "endMs": 50938,
+      "startMs": 50706,
+      "endMs": 51292,
       "point": {
-        "x": 1090.3,
+        "x": 1009.3,
         "y": 27.2,
-        "normX": 0.7572,
+        "normX": 0.7009,
         "normY": 0.0272
       },
       "box": {
-        "x": 1053.5,
+        "x": 972.5,
         "y": 12,
         "width": 73.7,
         "height": 30.4,
-        "normX": 0.7316,
+        "normX": 0.6753,
         "normY": 0.012,
         "normWidth": 0.0512,
         "normHeight": 0.0304
@@ -434,16 +434,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 49632
+        "glideStartMs": 49964
       },
       "id": 17,
-      "durationMs": 572
+      "durationMs": 586
     },
     {
       "kind": "screenshot",
       "label": "04-welcome-tour",
-      "startMs": 55067,
-      "endMs": 55267,
+      "startMs": 55284,
+      "endMs": 55481,
       "data": {
         "slug": "04-welcome-tour",
         "narrative": "Interactive Welcome tour document opened from the built-in About menu.",
@@ -451,13 +451,13 @@
         "index": 4
       },
       "id": 18,
-      "durationMs": 200
+      "durationMs": 197
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 55267,
-      "endMs": 61267,
+      "startMs": 55481,
+      "endMs": 61481,
       "durationMs": 6000,
       "data": {
         "cueIndex": 7,
@@ -470,8 +470,8 @@
     {
       "kind": "click",
       "label": "settings-btn",
-      "startMs": 55945,
-      "endMs": 56424,
+      "startMs": 56171,
+      "endMs": 56674,
       "point": {
         "x": 1292.1,
         "y": 27.2,
@@ -496,16 +496,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 55267
+        "glideStartMs": 55481
       },
       "id": 20,
-      "durationMs": 479
+      "durationMs": 503
     },
     {
       "kind": "click",
       "label": "Appearance & Styles… Theme: Auto (Light) · Doc styles On · My styles",
-      "startMs": 57148,
-      "endMs": 57763,
+      "startMs": 57410,
+      "endMs": 58047,
       "point": {
         "x": 1170.8,
         "y": 107.4,
@@ -530,16 +530,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 56440
+        "glideStartMs": 56691
       },
       "id": 21,
-      "durationMs": 615
+      "durationMs": 637
     },
     {
       "kind": "click",
       "label": "Warm",
-      "startMs": 58901,
-      "endMs": 59634,
+      "startMs": 59104,
+      "endMs": 59772,
       "point": {
         "x": 514.8,
         "y": 270.8,
@@ -564,16 +564,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57781
+        "glideStartMs": 58070
       },
       "id": 22,
-      "durationMs": 733
+      "durationMs": 668
     },
     {
       "kind": "click",
       "label": "Cancel",
-      "startMs": 60615,
-      "endMs": 61197,
+      "startMs": 60789,
+      "endMs": 61378,
       "point": {
         "x": 1047.6,
         "y": 797.9,
@@ -597,16 +597,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 59634
+        "glideStartMs": 59772
       },
       "id": 23,
-      "durationMs": 582
+      "durationMs": 589
     },
     {
       "kind": "screenshot",
       "label": "05-theme-switched",
-      "startMs": 61746,
-      "endMs": 61960,
+      "startMs": 61962,
+      "endMs": 62174,
       "data": {
         "slug": "05-theme-switched",
         "narrative": "Reader color theme switched from Settings → Appearance & Styles.",
@@ -614,22 +614,22 @@
         "index": 5
       },
       "id": 24,
-      "durationMs": 214
+      "durationMs": 212
     },
     {
       "kind": "splash_outro",
       "label": "Explore Markdown2 · Reference Reader",
-      "startMs": 61980,
-      "endMs": 65870,
+      "startMs": 62200,
+      "endMs": 66069,
       "box": {
-        "x": 166.1,
-        "y": 239.9,
-        "width": 1107.8,
-        "height": 546.4,
-        "normX": 0.1154,
-        "normY": 0.2399,
-        "normWidth": 0.7693,
-        "normHeight": 0.5464
+        "x": 167.2,
+        "y": 242.8,
+        "width": 1105.6,
+        "height": 545.4,
+        "normX": 0.1161,
+        "normY": 0.2428,
+        "normWidth": 0.7678,
+        "normHeight": 0.5454
       },
       "data": {
         "heading": "Explore Markdown2 · Reference Reader",
@@ -637,18 +637,18 @@
         "installCmd": "cd apps/pwa && npm install && npm run dev",
         "theme": "warm",
         "qrBox": {
-          "x": 949.9,
-          "y": 370.8,
-          "width": 253.7,
-          "height": 280.4,
-          "normX": 0.6596,
-          "normY": 0.3708,
-          "normWidth": 0.1761,
-          "normHeight": 0.2804
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6594,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
         }
       },
       "id": 25,
-      "durationMs": 3890
+      "durationMs": 3869
     }
   ]
 }

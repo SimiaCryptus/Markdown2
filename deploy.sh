@@ -63,6 +63,7 @@ deploy() {
     ./apps/lib/dist/ "$BUCKET/lib/" || die "Failed to upload apps/lib"
 
   aws cloudfront create-invalidation \
+    --no-cli-pager \
     --distribution-id "$DISTRIBUTION" \
     --paths "/*" || die "Failed to invalidate CloudFront"
 }

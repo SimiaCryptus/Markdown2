@@ -3,8 +3,8 @@
   "slug": "04-document-styles",
   "title": "Episode 4 — Document Styles, Tabs & Reader Control",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-10T14:19:39.102Z",
-  "clockOriginEpochMs": 1796912306572,
+  "generatedAt": "2026-12-18T17:41:31.495Z",
+  "clockOriginEpochMs": 1797615619185,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 66920,
-    "rawVideoDurationMs": 66400
+    "durationMs": 67120,
+    "rawVideoDurationMs": 66600
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2487,
-      "durationMs": 2485,
+      "endMs": 2494,
+      "durationMs": 2492,
       "label": "Document Styles & Reader Control"
     },
     "gameplay": {
-      "startMs": 2487,
-      "endMs": 62581,
-      "durationMs": 60094,
+      "startMs": 2494,
+      "endMs": 62754,
+      "durationMs": 60260,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 62581,
-      "endMs": 66453,
-      "durationMs": 3872,
+      "startMs": 62754,
+      "endMs": 66637,
+      "durationMs": 3883,
       "label": "Explore Markdown2 · Reference Reader"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Document stylesheets, style groups, tabs, and unstyled mode",
         "status": "passed",
         "startMs": 0,
-        "endMs": 66454,
-        "durationMs": 66521
+        "endMs": 66639,
+        "durationMs": 66704
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "Document Styles & Reader Control",
       "startMs": 2,
-      "endMs": 2487,
+      "endMs": 2494,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -74,25 +74,25 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2485
+      "durationMs": 2492
     },
     {
       "kind": "click",
       "label": "Read",
-      "startMs": 3192,
-      "endMs": 3333,
+      "startMs": 3229,
+      "endMs": 3374,
       "point": {
-        "x": 1090.3,
+        "x": 1009.3,
         "y": 27.2,
-        "normX": 0.7572,
+        "normX": 0.7009,
         "normY": 0.0272
       },
       "box": {
-        "x": 1053.5,
+        "x": 972.5,
         "y": 12,
         "width": 73.7,
         "height": 30.4,
-        "normX": 0.7316,
+        "normX": 0.6753,
         "normY": 0.012,
         "normWidth": 0.0512,
         "normHeight": 0.0304
@@ -106,13 +106,13 @@
         "button": "left"
       },
       "id": 2,
-      "durationMs": 141
+      "durationMs": 145
     },
     {
       "kind": "click",
       "label": "tab-style",
-      "startMs": 3333,
-      "endMs": 3438,
+      "startMs": 3374,
+      "endMs": 3493,
       "point": {
         "x": 1316.2,
         "y": 78.2,
@@ -140,13 +140,13 @@
         "button": "left"
       },
       "id": 3,
-      "durationMs": 105
+      "durationMs": 119
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3449,
-      "endMs": 13209,
+      "startMs": 3505,
+      "endMs": 13265,
       "durationMs": 9760,
       "data": {
         "cueIndex": 1,
@@ -159,8 +159,8 @@
     {
       "kind": "screenshot",
       "label": "01-styles-paper",
-      "startMs": 13682,
-      "endMs": 13819,
+      "startMs": 13743,
+      "endMs": 13884,
       "data": {
         "slug": "01-styles-paper",
         "narrative": "Document styles page in default Paper tint with the Styles inspector tab open.",
@@ -168,13 +168,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 137
+      "durationMs": 141
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13819,
-      "endMs": 24539,
+      "startMs": 13884,
+      "endMs": 24604,
       "durationMs": 10720,
       "data": {
         "cueIndex": 2,
@@ -187,8 +187,8 @@
     {
       "kind": "click",
       "label": "Page tint Paper Sepia Night",
-      "startMs": 14494,
-      "endMs": 15015,
+      "startMs": 14559,
+      "endMs": 15084,
       "point": {
         "x": 1252.8,
         "y": 264.8,
@@ -212,16 +212,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13819
+        "glideStartMs": 13884
       },
       "id": 7,
-      "durationMs": 521
+      "durationMs": 525
     },
     {
       "kind": "click",
       "label": "Page tint Paper Sepia Night",
-      "startMs": 16260,
-      "endMs": 16772,
+      "startMs": 16352,
+      "endMs": 16884,
       "point": {
         "x": 1252.8,
         "y": 264.8,
@@ -245,16 +245,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15624
+        "glideStartMs": 15700
       },
       "id": 8,
-      "durationMs": 512
+      "durationMs": 532
     },
     {
       "kind": "screenshot",
       "label": "02-styles-night",
-      "startMs": 25017,
-      "endMs": 25149,
+      "startMs": 25089,
+      "endMs": 25225,
       "data": {
         "slug": "02-styles-night",
         "narrative": "Page tint switched to Night via the document-offered style choice.",
@@ -262,13 +262,13 @@
         "index": 2
       },
       "id": 9,
-      "durationMs": 132
+      "durationMs": 136
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 25149,
-      "endMs": 32989,
+      "startMs": 25225,
+      "endMs": 33065,
       "durationMs": 7840,
       "data": {
         "cueIndex": 3,
@@ -281,8 +281,8 @@
     {
       "kind": "click",
       "label": "Summary mode",
-      "startMs": 25879,
-      "endMs": 26403,
+      "startMs": 25958,
+      "endMs": 26492,
       "point": {
         "x": 1252.8,
         "y": 307.8,
@@ -306,16 +306,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25194
+        "glideStartMs": 25267
       },
       "id": 11,
-      "durationMs": 524
+      "durationMs": 534
     },
     {
       "kind": "click",
       "label": "Summary mode",
-      "startMs": 27570,
-      "endMs": 28101,
+      "startMs": 27722,
+      "endMs": 28272,
       "point": {
         "x": 1252.8,
         "y": 307.8,
@@ -339,16 +339,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26933
+        "glideStartMs": 27023
       },
       "id": 12,
-      "durationMs": 531
+      "durationMs": 550
     },
     {
       "kind": "screenshot",
       "label": "03-summary-toggle",
-      "startMs": 33462,
-      "endMs": 33582,
+      "startMs": 33549,
+      "endMs": 33692,
       "data": {
         "slug": "03-summary-toggle",
         "narrative": "Summary mode switch controlling visibility of detailed nested sections.",
@@ -356,13 +356,13 @@
         "index": 3
       },
       "id": 13,
-      "durationMs": 120
+      "durationMs": 143
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33582,
-      "endMs": 42622,
+      "startMs": 33692,
+      "endMs": 42732,
       "durationMs": 9040,
       "data": {
         "cueIndex": 4,
@@ -375,8 +375,8 @@
     {
       "kind": "click",
       "label": "m2-tab-16-s1",
-      "startMs": 34308,
-      "endMs": 34825,
+      "startMs": 34419,
+      "endMs": 34950,
       "point": {
         "x": 452.5,
         "y": 383.9,
@@ -402,16 +402,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33628
+        "glideStartMs": 33733
       },
       "id": 15,
-      "durationMs": 517
+      "durationMs": 531
     },
     {
       "kind": "click",
       "label": "m2-tab-16-s2",
-      "startMs": 35897,
-      "endMs": 36417,
+      "startMs": 36065,
+      "endMs": 36604,
       "point": {
         "x": 636.3,
         "y": 383.9,
@@ -437,16 +437,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35235
+        "glideStartMs": 35365
       },
       "id": 16,
-      "durationMs": 520
+      "durationMs": 539
     },
     {
       "kind": "screenshot",
       "label": "04-tabbed-resources",
-      "startMs": 43092,
-      "endMs": 43208,
+      "startMs": 43209,
+      "endMs": 43335,
       "data": {
         "slug": "04-tabbed-resources",
         "narrative": "Interactive WAI-ARIA tab group generated from md2-tabs=\"true\".",
@@ -454,13 +454,13 @@
         "index": 4
       },
       "id": 17,
-      "durationMs": 116
+      "durationMs": 126
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 43208,
-      "endMs": 52888,
+      "startMs": 43335,
+      "endMs": 53015,
       "durationMs": 9680,
       "data": {
         "cueIndex": 5,
@@ -473,8 +473,8 @@
     {
       "kind": "screenshot",
       "label": "05-unstyled-mode",
-      "startMs": 53361,
-      "endMs": 53468,
+      "startMs": 53502,
+      "endMs": 53636,
       "data": {
         "slug": "05-unstyled-mode",
         "narrative": "Unstyled mode strips all document CSS while preserving all prose and structure.",
@@ -482,13 +482,13 @@
         "index": 5
       },
       "id": 19,
-      "durationMs": 107
+      "durationMs": 134
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 53468,
-      "endMs": 62108,
+      "startMs": 53636,
+      "endMs": 62276,
       "durationMs": 8640,
       "data": {
         "cueIndex": 6,
@@ -501,8 +501,8 @@
     {
       "kind": "click",
       "label": "user-styles",
-      "startMs": 54167,
-      "endMs": 54744,
+      "startMs": 54362,
+      "endMs": 54936,
       "point": {
         "x": 1125.8,
         "y": 374.5,
@@ -527,16 +527,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 53501
+        "glideStartMs": 53670
       },
       "id": 21,
-      "durationMs": 577
+      "durationMs": 574
     },
     {
       "kind": "click",
       "label": "Cancel",
-      "startMs": 56491,
-      "endMs": 57114,
+      "startMs": 56704,
+      "endMs": 57326,
       "point": {
         "x": 1047.6,
         "y": 797.9,
@@ -560,25 +560,25 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 55483
+        "glideStartMs": 55681
       },
       "id": 22,
-      "durationMs": 623
+      "durationMs": 622
     },
     {
       "kind": "splash_outro",
       "label": "Explore Markdown2 · Reference Reader",
-      "startMs": 62581,
-      "endMs": 66453,
+      "startMs": 62754,
+      "endMs": 66637,
       "box": {
-        "x": 166.1,
-        "y": 239.9,
-        "width": 1107.8,
-        "height": 546.4,
-        "normX": 0.1154,
-        "normY": 0.2399,
-        "normWidth": 0.7693,
-        "normHeight": 0.5464
+        "x": 167.2,
+        "y": 242.8,
+        "width": 1105.6,
+        "height": 545.4,
+        "normX": 0.1161,
+        "normY": 0.2428,
+        "normWidth": 0.7678,
+        "normHeight": 0.5454
       },
       "data": {
         "heading": "Explore Markdown2 · Reference Reader",
@@ -590,14 +590,14 @@
           "y": 373.2,
           "width": 253.2,
           "height": 279.9,
-          "normX": 0.6593,
+          "normX": 0.6594,
           "normY": 0.3732,
           "normWidth": 0.1758,
           "normHeight": 0.2799
         }
       },
       "id": 23,
-      "durationMs": 3872
+      "durationMs": 3883
     }
   ]
 }
