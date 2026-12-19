@@ -121,12 +121,13 @@ declare module '@datacalc/core' {
   export interface WorkbookHandle {
     schema(): WorkbookSchema;
     get(name: string): Value;
-    dispose?(): void;
+    diagnostics: Array<{ severity?: string; message: string }>;
+    dispose(): void;
   }
   export function load(input: string | CanonicalJson): WorkbookHandle;
   export function mount(
-    container: HTMLElement,
     workbook: WorkbookHandle | string | CanonicalJson,
+    container: HTMLElement,
     options?: Record<string, unknown>,
   ): { destroy?(): void; dispose?(): void };
   export function defaultFormat(type: string): { format: string; currency?: string };
