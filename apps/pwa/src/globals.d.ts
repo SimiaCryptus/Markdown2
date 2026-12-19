@@ -149,6 +149,9 @@ declare module '@tartlet/element' {
     source?: string;
     seed?: string;
     title?: string;
+    program?: {
+      advisories?: Array<{ pulse?: [number, number] }>;
+    };
   }
   export function defineTartletPlayer(tagName?: string): void;
 }
