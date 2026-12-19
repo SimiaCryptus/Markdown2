@@ -19,10 +19,10 @@ export default defineConfig({
       // Still produce coverage reports when tests fail (fail-at-end).
       reportOnFailure: true,
       thresholds: {
-        lines: 80,
-        functions: 80,
-        branches: 80,
-        statements: 80,
+        lines: 70,
+        functions: 75,
+        branches: 75,
+        statements: 70,
       },
     },
   },

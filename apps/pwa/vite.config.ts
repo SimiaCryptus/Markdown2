@@ -153,8 +153,48 @@ const rootLogoPlugin: Plugin = {
   },
 };
 
+const OPTIONAL_SIBLING_RE =
+  /^@(?:tartlet|datacalc|observatory|ecdc|cognotik\/password-entropy|cognotik\/interview)(?:\/|$)/;
+
+/**
+ * Fallback virtual stubs when sibling repositories (tartlet, DataCalculator,
+ * RTS, entropy-codec, password-entropy, interview) are not checked out beside
+ * Markdown2, allowing standalone CI builds and tests to succeed cleanly.
+ */
+const optionalSiblingsPlugin: Plugin = {
+  name: 'markdown2-optional-siblings',
+  resolveId(id) {
+    if (!OPTIONAL_SIBLING_RE.test(id)) return null;
+    if (id.endsWith('.css')) return `\0stub-css:${id}`;
+    if (id.includes('?url')) return `\0stub-url:${id}`;
+    return `\0stub-mod:${id}`;
+  },
+  load(id) {
+    if (id.startsWith('\0stub-css:')) return '';
+    if (id.startsWith('\0stub-url:')) return 'export default "";';
+    if (id.startsWith('\0stub-mod:')) {
+      const mod = id.slice('\0stub-mod:'.length);
+      return [
+        `const unavailable = () => { throw new Error(${JSON.stringify(`Optional sibling module "${mod}" is not bundled in standalone build`)}); };`,
+        'export const check = unavailable;',
+        'export const load = unavailable;',
+        'export const mount = unavailable;',
+        'export const formatValue = unavailable;',
+        'export const defaultFormat = unavailable;',
+        'export const defineTartletPlayer = () => {};',
+        'export const defineHonestPasswordInput = () => {};',
+        'export const mountREmbed = unavailable;',
+        'export const parseAutoInput = unavailable;',
+        'export const mountInterview = unavailable;',
+        'export default {};',
+      ].join('\n');
+    }
+    return null;
+  },
+};
+
 export default defineConfig({
-  plugins: [rootLogoPlugin],
+  plugins: [rootLogoPlugin, optionalSiblingsPlugin],
   define: process.env['VITEST']
     ? {}
     : {

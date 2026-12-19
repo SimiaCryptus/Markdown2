@@ -108,3 +108,59 @@ declare module '@cognotik/interview' {
     },
   ): InterviewHandle;
 }
+
+declare module '@cognotik/interview/styles/*' {}
+
+declare module '@datacalc/core' {
+  export type CanonicalJson = Record<string, unknown>;
+  export type Value = unknown;
+  export interface WorkbookSchema {
+    sheets: Array<{ name: string }>;
+    params: Array<{ name: string; type: string }>;
+  }
+  export interface WorkbookHandle {
+    schema(): WorkbookSchema;
+    get(name: string): Value;
+    dispose?(): void;
+  }
+  export function load(input: string | CanonicalJson): WorkbookHandle;
+  export function mount(
+    container: HTMLElement,
+    workbook: WorkbookHandle | string | CanonicalJson,
+    options?: Record<string, unknown>,
+  ): { destroy?(): void; dispose?(): void };
+  export function defaultFormat(type: string): { format: string; currency?: string };
+  export function formatValue(v: Value, format: string, opts?: { currency?: string }): string;
+}
+
+declare module '@tartlet/check' {
+  export function check(
+    src: string,
+    opts?: { documentId?: string; blobIndex?: string },
+  ): {
+    program: { outputs: Array<{ status: string }> };
+    diagnostics: Array<{ message: string }>;
+  };
+}
+
+declare module '@tartlet/element' {
+  export interface TartletPlayerElement extends HTMLElement {
+    source?: string;
+    seed?: string;
+    title?: string;
+  }
+  export function defineTartletPlayer(tagName?: string): void;
+}
+
+declare module '@observatory/embed' {
+  export type EmbedRunMode = 'auto' | 'manual' | 'static' | string;
+  export function mountREmbed(
+    container: HTMLElement,
+    options: Record<string, unknown>,
+  ): Promise<{ destroy?(): void }> | { destroy?(): void };
+}
+
+declare module '@ecdc/*' {
+  const assetUrl: string;
+  export default assetUrl;
+}
