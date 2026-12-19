@@ -134,16 +134,6 @@ declare module '@datacalc/core' {
   export function formatValue(v: Value, format: string, opts?: { currency?: string }): string;
 }
 
-declare module '@tartlet/check' {
-  export function check(
-    src: string,
-    opts?: { documentId?: string; blobIndex?: string },
-  ): {
-    program: { outputs: Array<{ status: string }> };
-    diagnostics: Array<{ message: string }>;
-  };
-}
-
 declare module '@tartlet/element' {
   export interface TartletPlayerElement extends HTMLElement {
     source?: string;
