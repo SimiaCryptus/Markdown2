@@ -163,7 +163,7 @@
       "data": {
         "slug": "01-elements-grid",
         "narrative": "Embedded CSV resource rendered as a live interactive data grid.",
-        "imageRelPath": "screenshots/01-01-elements-grid.png",
+        "imageRelPath": "screenshots/01-01-elements-grid.webp",
         "index": 1
       },
       "id": 5,
@@ -255,7 +255,7 @@
       "data": {
         "slug": "02-sorted-descending",
         "narrative": "Elements table sorted by Atomic mass in descending numeric order.",
-        "imageRelPath": "screenshots/02-02-sorted-descending.png",
+        "imageRelPath": "screenshots/02-02-sorted-descending.webp",
         "index": 2
       },
       "id": 9,
@@ -283,7 +283,7 @@
       "data": {
         "slug": "03-filtered-noble",
         "narrative": "Table filtered live to show only the 3 Noble gas rows.",
-        "imageRelPath": "screenshots/03-03-filtered-noble.png",
+        "imageRelPath": "screenshots/03-03-filtered-noble.webp",
         "index": 3
       },
       "id": 11,
@@ -357,7 +357,7 @@
       "data": {
         "slug": "04-linked-csv-locked",
         "narrative": "Linked CSV resource (encoding=\"uri\") waiting for explicit user approval.",
-        "imageRelPath": "screenshots/04-04-linked-csv-locked.png",
+        "imageRelPath": "screenshots/04-04-linked-csv-locked.webp",
         "index": 4
       },
       "id": 15,
@@ -521,7 +521,7 @@
       "data": {
         "slug": "05-linked-csv-loaded",
         "narrative": "Linked planets.csv fetched on demand and rendered as an interactive grid.",
-        "imageRelPath": "screenshots/05-05-linked-csv-loaded.png",
+        "imageRelPath": "screenshots/05-05-linked-csv-loaded.webp",
         "index": 5
       },
       "id": 21,

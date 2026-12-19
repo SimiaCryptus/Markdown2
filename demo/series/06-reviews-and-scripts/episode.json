@@ -29,19 +29,19 @@
         {
           "kind": "screenshot",
           "text": "Peer review imported from alice.m2review.json and displayed in the Review inspector tab.",
-          "imageRelPath": "screenshots/01-01-peer-review-imported.png",
+          "imageRelPath": "screenshots/01-01-peer-review-imported.webp",
           "alt": "Peer review imported from alice.m2review.json and displayed in the Review inspector tab."
         },
         {
           "kind": "screenshot",
           "text": "Display Scripts Manager modal with Monaco JavaScript editor and starter recipes.",
-          "imageRelPath": "screenshots/02-02-scripts-manager.png",
+          "imageRelPath": "screenshots/02-02-scripts-manager.webp",
           "alt": "Display Scripts Manager modal with Monaco JavaScript editor and starter recipes."
         },
         {
           "kind": "screenshot",
           "text": "Sandboxed Reading Time Badge script applied to the rendered document.",
-          "imageRelPath": "screenshots/03-03-script-applied.png",
+          "imageRelPath": "screenshots/03-03-script-applied.webp",
           "alt": "Sandboxed Reading Time Badge script applied to the rendered document."
         }
       ],

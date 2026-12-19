@@ -164,7 +164,7 @@
       "data": {
         "slug": "01-sealed-document",
         "narrative": "Document opened with encrypted section locked, remote resource gated, and corrupted resource failed closed.",
-        "imageRelPath": "screenshots/01-01-sealed-document.png",
+        "imageRelPath": "screenshots/01-01-sealed-document.webp",
         "index": 1
       },
       "id": 5,
@@ -348,7 +348,7 @@
       "data": {
         "slug": "02-decrypted-section",
         "narrative": "Nested Markdown2 document decrypted in memory, revealing its confidential milestone table.",
-        "imageRelPath": "screenshots/02-02-decrypted-section.png",
+        "imageRelPath": "screenshots/02-02-decrypted-section.webp",
         "index": 2
       },
       "id": 13,
@@ -443,7 +443,7 @@
       "data": {
         "slug": "03-remote-approved",
         "narrative": "Linked SVG icon loaded after explicit per-resource consent.",
-        "imageRelPath": "screenshots/03-03-remote-approved.png",
+        "imageRelPath": "screenshots/03-03-remote-approved.webp",
         "index": 3
       },
       "id": 17,
@@ -539,7 +539,7 @@
       "data": {
         "slug": "04-keys-forgotten",
         "narrative": "After clicking Forget keys, the confidential section immediately seals back into a locked card.",
-        "imageRelPath": "screenshots/04-04-keys-forgotten.png",
+        "imageRelPath": "screenshots/04-04-keys-forgotten.webp",
         "index": 4
       },
       "id": 21,

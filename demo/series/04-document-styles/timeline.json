@@ -164,7 +164,7 @@
       "data": {
         "slug": "01-styles-paper",
         "narrative": "Document styles page in default Paper tint with the Styles inspector tab open.",
-        "imageRelPath": "screenshots/01-01-styles-paper.png",
+        "imageRelPath": "screenshots/01-01-styles-paper.webp",
         "index": 1
       },
       "id": 5,
@@ -258,7 +258,7 @@
       "data": {
         "slug": "02-styles-night",
         "narrative": "Page tint switched to Night via the document-offered style choice.",
-        "imageRelPath": "screenshots/02-02-styles-night.png",
+        "imageRelPath": "screenshots/02-02-styles-night.webp",
         "index": 2
       },
       "id": 9,
@@ -352,7 +352,7 @@
       "data": {
         "slug": "03-summary-toggle",
         "narrative": "Summary mode switch controlling visibility of detailed nested sections.",
-        "imageRelPath": "screenshots/03-03-summary-toggle.png",
+        "imageRelPath": "screenshots/03-03-summary-toggle.webp",
         "index": 3
       },
       "id": 13,
@@ -450,7 +450,7 @@
       "data": {
         "slug": "04-tabbed-resources",
         "narrative": "Interactive WAI-ARIA tab group generated from md2-tabs=\"true\".",
-        "imageRelPath": "screenshots/04-04-tabbed-resources.png",
+        "imageRelPath": "screenshots/04-04-tabbed-resources.webp",
         "index": 4
       },
       "id": 17,
@@ -478,7 +478,7 @@
       "data": {
         "slug": "05-unstyled-mode",
         "narrative": "Unstyled mode strips all document CSS while preserving all prose and structure.",
-        "imageRelPath": "screenshots/05-05-unstyled-mode.png",
+        "imageRelPath": "screenshots/05-05-unstyled-mode.webp",
         "index": 5
       },
       "id": 19,

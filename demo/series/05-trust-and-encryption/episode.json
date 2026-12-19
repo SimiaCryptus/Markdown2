@@ -29,25 +29,25 @@
         {
           "kind": "screenshot",
           "text": "Document opened with encrypted section locked, remote resource gated, and corrupted resource failed closed.",
-          "imageRelPath": "screenshots/01-01-sealed-document.png",
+          "imageRelPath": "screenshots/01-01-sealed-document.webp",
           "alt": "Document opened with encrypted section locked, remote resource gated, and corrupted resource failed closed."
         },
         {
           "kind": "screenshot",
           "text": "Nested Markdown2 document decrypted in memory, revealing its confidential milestone table.",
-          "imageRelPath": "screenshots/02-02-decrypted-section.png",
+          "imageRelPath": "screenshots/02-02-decrypted-section.webp",
           "alt": "Nested Markdown2 document decrypted in memory, revealing its confidential milestone table."
         },
         {
           "kind": "screenshot",
           "text": "Linked SVG icon loaded after explicit per-resource consent.",
-          "imageRelPath": "screenshots/03-03-remote-approved.png",
+          "imageRelPath": "screenshots/03-03-remote-approved.webp",
           "alt": "Linked SVG icon loaded after explicit per-resource consent."
         },
         {
           "kind": "screenshot",
           "text": "After clicking Forget keys, the confidential section immediately seals back into a locked card.",
-          "imageRelPath": "screenshots/04-04-keys-forgotten.png",
+          "imageRelPath": "screenshots/04-04-keys-forgotten.webp",
           "alt": "After clicking Forget keys, the confidential section immediately seals back into a locked card."
         }
       ],

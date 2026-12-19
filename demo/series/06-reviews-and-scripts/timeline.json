@@ -147,7 +147,7 @@
       "data": {
         "slug": "01-peer-review-imported",
         "narrative": "Peer review imported from alice.m2review.json and displayed in the Review inspector tab.",
-        "imageRelPath": "screenshots/01-01-peer-review-imported.png",
+        "imageRelPath": "screenshots/01-01-peer-review-imported.webp",
         "index": 1
       },
       "id": 5,
@@ -276,7 +276,7 @@
       "data": {
         "slug": "02-scripts-manager",
         "narrative": "Display Scripts Manager modal with Monaco JavaScript editor and starter recipes.",
-        "imageRelPath": "screenshots/02-02-scripts-manager.png",
+        "imageRelPath": "screenshots/02-02-scripts-manager.webp",
         "index": 2
       },
       "id": 10,
@@ -338,7 +338,7 @@
       "data": {
         "slug": "03-script-applied",
         "narrative": "Sandboxed Reading Time Badge script applied to the rendered document.",
-        "imageRelPath": "screenshots/03-03-script-applied.png",
+        "imageRelPath": "screenshots/03-03-script-applied.webp",
         "index": 3
       },
       "id": 13,

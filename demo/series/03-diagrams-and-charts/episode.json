@@ -29,37 +29,37 @@
         {
           "kind": "screenshot",
           "text": "Developer features overview with handler table and syntax-highlighted code.",
-          "imageRelPath": "screenshots/01-01-developer-overview.png",
+          "imageRelPath": "screenshots/01-01-developer-overview.webp",
           "alt": "Developer features overview with handler table and syntax-highlighted code."
         },
         {
           "kind": "screenshot",
           "text": "Mermaid sequence diagram rendered in an isolated sandboxed frame.",
-          "imageRelPath": "screenshots/02-02-mermaid-diagram.png",
+          "imageRelPath": "screenshots/02-02-mermaid-diagram.webp",
           "alt": "Mermaid sequence diagram rendered in an isolated sandboxed frame."
         },
         {
           "kind": "screenshot",
           "text": "Graphviz diagram compiled locally in WebAssembly.",
-          "imageRelPath": "screenshots/03-03-graphviz-wasm.png",
+          "imageRelPath": "screenshots/03-03-graphviz-wasm.webp",
           "alt": "Graphviz diagram compiled locally in WebAssembly."
         },
         {
           "kind": "screenshot",
           "text": "TeX and MathML equations typeset with MathJax.",
-          "imageRelPath": "screenshots/04-04-mathjax-equations.png",
+          "imageRelPath": "screenshots/04-04-mathjax-equations.webp",
           "alt": "TeX and MathML equations typeset with MathJax."
         },
         {
           "kind": "screenshot",
           "text": "Interactive Plotly bar chart rendered from inline JSON resource.",
-          "imageRelPath": "screenshots/05-05-plotly-bar-chart.png",
+          "imageRelPath": "screenshots/05-05-plotly-bar-chart.webp",
           "alt": "Interactive Plotly bar chart rendered from inline JSON resource."
         },
         {
           "kind": "screenshot",
           "text": "Vega-Lite chart built from an embedded JSON specification.",
-          "imageRelPath": "screenshots/06-06-vegalite-chart.png",
+          "imageRelPath": "screenshots/06-06-vegalite-chart.webp",
           "alt": "Vega-Lite chart built from an embedded JSON specification."
         }
       ],

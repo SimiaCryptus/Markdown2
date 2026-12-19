@@ -164,7 +164,7 @@
       "data": {
         "slug": "01-developer-overview",
         "narrative": "Developer features overview with handler table and syntax-highlighted code.",
-        "imageRelPath": "screenshots/01-01-developer-overview.png",
+        "imageRelPath": "screenshots/01-01-developer-overview.webp",
         "index": 1
       },
       "id": 5,
@@ -192,7 +192,7 @@
       "data": {
         "slug": "02-mermaid-diagram",
         "narrative": "Mermaid sequence diagram rendered in an isolated sandboxed frame.",
-        "imageRelPath": "screenshots/02-02-mermaid-diagram.png",
+        "imageRelPath": "screenshots/02-02-mermaid-diagram.webp",
         "index": 2
       },
       "id": 7,
@@ -220,7 +220,7 @@
       "data": {
         "slug": "03-graphviz-wasm",
         "narrative": "Graphviz diagram compiled locally in WebAssembly.",
-        "imageRelPath": "screenshots/03-03-graphviz-wasm.png",
+        "imageRelPath": "screenshots/03-03-graphviz-wasm.webp",
         "index": 3
       },
       "id": 9,
@@ -248,7 +248,7 @@
       "data": {
         "slug": "04-mathjax-equations",
         "narrative": "TeX and MathML equations typeset with MathJax.",
-        "imageRelPath": "screenshots/04-04-mathjax-equations.png",
+        "imageRelPath": "screenshots/04-04-mathjax-equations.webp",
         "index": 4
       },
       "id": 11,
@@ -290,7 +290,7 @@
       "data": {
         "slug": "05-plotly-bar-chart",
         "narrative": "Interactive Plotly bar chart rendered from inline JSON resource.",
-        "imageRelPath": "screenshots/05-05-plotly-bar-chart.png",
+        "imageRelPath": "screenshots/05-05-plotly-bar-chart.webp",
         "index": 5
       },
       "id": 14,
@@ -318,7 +318,7 @@
       "data": {
         "slug": "06-vegalite-chart",
         "narrative": "Vega-Lite chart built from an embedded JSON specification.",
-        "imageRelPath": "screenshots/06-06-vegalite-chart.png",
+        "imageRelPath": "screenshots/06-06-vegalite-chart.webp",
         "index": 6
       },
       "id": 16,
