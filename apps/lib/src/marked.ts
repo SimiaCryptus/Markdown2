@@ -17,6 +17,7 @@ import {
   readPagePermissions,
   renderHtml,
   renderMarkdownInline,
+  resolveAllowedImageUrl,
   resolveDocument,
   typeEssence,
   type Decoder,
@@ -492,6 +493,7 @@ export class Marked {
       limits: c.limits,
       remoteAllowed: (node, origin) => c.policy.allowsEmbed(origin, node),
       policy: c.policy,
+      resolveImage: (dest) => resolveAllowedImageUrl(dest, c.policy, c.baseUrl),
       onHandlerError: (info) => {
         logHandlerError(c.policy, info);
       },
@@ -535,6 +537,7 @@ export class Marked {
     const html = await renderHtml(resolved, {
       handlers,
       sourceLines: c.sourceLines,
+      resolveImage: (dest) => resolveAllowedImageUrl(dest, c.policy, c.baseUrl),
       onHandlerError: (info) => {
         logHandlerError(c.policy, info);
       },
@@ -575,7 +578,9 @@ export class Marked {
     for (const h of c.preprocess) md = expectSync(h(md), 'a preprocess hook');
     let html: string;
     if (inline) {
-      html = renderMarkdownInline(md);
+      html = renderMarkdownInline(md, {
+        resolveImage: (dest) => resolveAllowedImageUrl(dest, c.policy, c.baseUrl),
+      });
     } else {
       let tokens = this.lex(md, c);
       for (const h of c.processAllTokens) tokens = asList(expectSync(h(tokens), 'processAllTokens'), tokens);
@@ -591,7 +596,9 @@ export class Marked {
     for (const h of c.preprocess) md = await h(md);
     let html: string;
     if (inline) {
-      html = renderMarkdownInline(md);
+      html = renderMarkdownInline(md, {
+        resolveImage: (dest) => resolveAllowedImageUrl(dest, c.policy, c.baseUrl),
+      });
     } else {
       let tokens = this.lex(md, c);
       for (const h of c.processAllTokens) tokens = asList(await h(tokens), tokens);

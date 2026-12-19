@@ -1,6 +1,6 @@
 import { defaultHandlers, fenceAliasType, type HandlerRegistry } from './handlers.js';
 import { escapeHtml, sandboxFrame } from './html.js';
-import { defaultMathHtml, renderMarkdownBlocks, type RenderedBlock } from './markdown.js';
+import { defaultMathHtml, renderMarkdownBlocks, type ImageResolver, type RenderedBlock } from './markdown.js';
 import { analyseRels, effectiveRel, relToken, type KnownRel } from './rel.js';
 import { fallbackFor, typeEssence, type Fallback, type ResolvedNode, type ResolvedResource } from './runtime.js';
 import { safeSaveName } from './save.js';
@@ -44,6 +44,8 @@ export interface RenderOptions {
    * it to keep source and page in step. Off by default.
    */
   sourceLines?: boolean;
+  /** Optional resolver for prose images (`![alt](dest)`). Omitted = fail-closed links. */
+  resolveImage?: ImageResolver;
   /** Called whenever a handler throws during rendering (instead of swallowing the error silently). */
   onHandlerError?: (info: HandlerErrorInfo) => void;
 }
@@ -51,6 +53,7 @@ interface Ctx {
   handlers: HandlerRegistry;
   codeFence?: CodeFenceRenderer;
   sourceLines: boolean;
+  resolveImage?: ImageResolver;
   onHandlerError?: (info: HandlerErrorInfo) => void;
 }
 
@@ -321,7 +324,11 @@ async function renderItems(
   for (const n of nodes) {
     if (n.kind === 'prose') {
       if (!/\S/.test(n.text)) continue;
-      for (const b of await renderMarkdownBlocks(n.text, { fence, math })) {
+      for (const b of await renderMarkdownBlocks(n.text, {
+        fence,
+        math,
+        ...(ctx.resolveImage ? { resolveImage: ctx.resolveImage } : {}),
+      })) {
         if (ctx.sourceLines && b.line !== undefined) {
           if (originUri !== undefined) {
             const lineAttr = ` data-m2-source-uri="${escapeHtml(originUri)}" data-m2-source-line="${n.startLine + b.line}"`;
@@ -385,6 +392,7 @@ export function renderHtml(nodes: readonly ResolvedNode[], opts: RenderOptions =
     handlers: opts.handlers ?? defaultHandlers(),
     sourceLines: opts.sourceLines === true,
     ...(opts.codeFence ? { codeFence: opts.codeFence } : {}),
+    ...(opts.resolveImage ? { resolveImage: opts.resolveImage } : {}),
     ...(opts.onHandlerError ? { onHandlerError: opts.onHandlerError } : {}),
   };
   return renderDocument(nodes, ctx, ' data-m2-root', 0);

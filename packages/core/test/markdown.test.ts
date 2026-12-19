@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderMarkdown, safeHref } from '../src/index.js';
+import { createPermissionPolicy, renderMarkdown, resolveAllowedImageUrl, safeHref } from '../src/index.js';
 
 const md = (s: string) => renderMarkdown(s);
 
@@ -34,6 +34,25 @@ describe('prose renderer (CommonMark subset)', () => {
     expect(safeHref('JaVaScRiPt:x')).toBeNull();
     expect(safeHref('java\tscript:x')).toBeNull();
     expect(safeHref('#top')).toBe('#top');
+  });
+
+  it('prose images render as <img> when resolveImage permits the origin', async () => {
+    const base = new URL('https://essays.cognotik.com/articles/kittens/essay.md');
+    const policy = createPermissionPolicy({ allowOrigins: ['self'] }, { selfOrigin: base.origin });
+    const resolveImage = (dest: string) => resolveAllowedImageUrl(dest, policy, base);
+
+    const allowed = await renderMarkdown('![Cover Image](images/00_cover_image.png "Cover")', { resolveImage });
+    expect(allowed).toBe(
+      '<p><img class="m2-image" src="https://essays.cognotik.com/articles/kittens/images/00_cover_image.png" alt="Cover Image" title="Cover" loading="lazy"></p>',
+    );
+
+    const blocked = await renderMarkdown('![Tracker](https://evil.example/pixel.png)', { resolveImage });
+    expect(blocked).toContain('class="m2-prose-image"');
+    expect(blocked).not.toContain('<img');
+
+    const unsafe = await renderMarkdown('![Bad](javascript:alert(1))', { resolveImage: () => 'javascript:alert(1)' });
+    expect(unsafe).toContain('class="m2-prose-image"');
+    expect(unsafe).not.toContain('<img');
   });
 
   it('raw HTML is escaped', async () => {

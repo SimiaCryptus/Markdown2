@@ -201,6 +201,24 @@ export interface PermissionPolicy {
   debug(message: string): void;
 }
 
+/**
+ * Resolve a prose image destination against `baseUrl` (or `location.href`) and
+ * return its absolute URL iff `policy.allowsFetch` permits that origin.
+ * Returns `null` when disallowed, unparseable, or non-http(s) so callers stay fail-closed.
+ */
+export function resolveAllowedImageUrl(dest: string, policy: PermissionPolicy, baseUrl?: URL | null): string | null {
+  let url: URL;
+  try {
+    const base = baseUrl ?? (typeof location !== 'undefined' && location.href ? new URL(location.href) : null);
+    url = base !== null ? new URL(dest, base) : new URL(dest);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+  if (!policy.allowsFetch(url)) return null;
+  return url.href;
+}
+
 export function createPermissionPolicy(config: PermissionsConfig = {}, env: PermissionEnv = {}): PermissionPolicy {
   const logLevel: LogLevel = config.logLevel ?? 'warn';
   const allowHttp = config.allowHttp === true;

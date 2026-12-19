@@ -29,6 +29,7 @@ import {
   type Fallback,
   type GrantSet,
   type HandlerErrorInfo,
+  type ImageResolver,
   type KnownRel,
   type Limits,
   type PermissionPolicy,
@@ -69,6 +70,7 @@ export interface SyncOptions {
   limits: Limits;
   remoteAllowed: (node: ResourceNode | undefined, origin: string) => boolean;
   policy?: PermissionPolicy;
+  resolveImage?: ImageResolver;
   onHandlerError?: (info: HandlerErrorInfo) => void;
   sourceLines: boolean;
   diagnostics: Diagnostic[];
@@ -395,7 +397,11 @@ function renderItems(nodes: readonly SyncNode[], o: SyncOptions, base: number): 
   for (const n of nodes) {
     if (n.kind === 'prose') {
       if (!/\S/.test(n.text)) continue;
-      for (const b of renderMarkdownBlocksSync(n.text, { fence, math })) {
+      for (const b of renderMarkdownBlocksSync(n.text, {
+        fence,
+        math,
+        ...(o.resolveImage ? { resolveImage: o.resolveImage } : {}),
+      })) {
         items.push(o.sourceLines && b.line !== undefined ? { ...b, html: withLine(b.html, base + n.startLine + b.line) } : b);
       }
       continue;

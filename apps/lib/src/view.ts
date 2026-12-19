@@ -21,6 +21,7 @@ import {
   parsePermissionsMeta,
   readPagePermissions,
   renderHtml,
+  resolveAllowedImageUrl,
   resolveDocument,
   safeSaveName,
   selectionFor,
@@ -653,6 +654,7 @@ class View implements Markdown2View {
       });
       const html = await renderHtml(resolved, {
         handlers,
+        resolveImage: (dest) => resolveAllowedImageUrl(dest, this.policy, this.baseUrl),
         onHandlerError: (info) => {
           logHandlerError(this.policy, info);
         },

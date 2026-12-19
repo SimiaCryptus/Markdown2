@@ -23,11 +23,20 @@ import { escapeHtml } from './html.js';
  * fenced-code presentation hook, before rendering, in document order.
  */
 
+/**
+ * Optional resolver for prose images `![alt](dest)`.
+ * Returning a safe URL renders `<img class="m2-image" ...>`; returning `null`
+ * keeps the fail-closed link fallback (`<a class="m2-prose-image">`).
+ */
+export type ImageResolver = (dest: string) => string | null;
+
 export interface MarkdownOptions {
   /** Render a fenced code block. Defaults to escaped `<pre><code>`. */
   fence?: (info: string, body: string) => Promise<string>;
   /** Render a TeX math expression (`$...$` inline or `$$...$$` display). Defaults to escaped `<code>`. */
   math?: (tex: string, display: boolean) => Promise<string>;
+  /** Optional resolver for prose images. Omitted = fail-closed links (never fetched). */
+  resolveImage?: ImageResolver;
 }
 
 export interface MarkdownSyncOptions {
@@ -35,6 +44,8 @@ export interface MarkdownSyncOptions {
   fence?: (info: string, body: string) => string;
   /** Render a TeX math expression synchronously. Defaults to escaped `<code>`. */
   math?: (tex: string, display: boolean) => string;
+  /** Optional resolver for prose images. Omitted = fail-closed links (never fetched). */
+  resolveImage?: ImageResolver;
 }
 
 const MAX_NESTING = 32;
@@ -669,19 +680,40 @@ function parseInlineMath(src: string, i: number): MathSpan | null {
   return null;
 }
 
-function linkHtml(inner: string, tail: LinkTail, depth: number, math: MathLookup): string {
-  const text = renderInline(inner, depth + 1, false, math);
+function linkHtml(
+  inner: string,
+  tail: LinkTail,
+  depth: number,
+  math: MathLookup,
+  resolveImage?: ImageResolver,
+): string {
+  const text = renderInline(inner, depth + 1, false, math, resolveImage);
   const href = safeHref(tail.dest);
   if (href === null) return text;
   return `<a href="${escapeHtml(href)}"${titleAttr(tail.title)} rel="${REL}">${text}</a>`;
 }
 
-/** Prose images are never fetched: they render as a link to the target. */
-function imageHtml(inner: string, tail: LinkTail, depth: number, math: MathLookup): string {
+/**
+ * Prose images are fail-closed by default (rendered as links, never fetched).
+ * When `resolveImage` is supplied and returns a safe URL, renders an `<img>`.
+ */
+function imageHtml(
+  inner: string,
+  tail: LinkTail,
+  depth: number,
+  math: MathLookup,
+  resolveImage?: ImageResolver,
+): string {
   const alt = renderInline(inner, depth + 1, false, math).replace(/<[^>]*>/g, '');
   const label = alt === '' ? escapeHtml(tail.dest) : alt;
   const href = safeHref(tail.dest);
   if (href === null) return `<span class="m2-prose-image">${label}</span>`;
+  if (resolveImage !== undefined) {
+    const resolved = resolveImage(href);
+    if (resolved !== null && safeHref(resolved) !== null) {
+      return `<img class="m2-image" src="${escapeHtml(resolved)}" alt="${alt}"${titleAttr(tail.title)} loading="lazy">`;
+    }
+  }
   return `<a class="m2-prose-image" href="${escapeHtml(href)}"${titleAttr(tail.title)} rel="${REL}">${label}</a>`;
 }
 
@@ -734,7 +766,13 @@ function processEmphasis(toks: Tok[]): void {
   }
 }
 
-function renderInline(src: string, depth: number, allowLinks: boolean, math: MathLookup): string {
+function renderInline(
+  src: string,
+  depth: number,
+  allowLinks: boolean,
+  math: MathLookup,
+  resolveImage?: ImageResolver,
+): string {
   const toks: Tok[] = [];
   let buf = '';
   const flush = (): void => {
@@ -849,7 +887,11 @@ function renderInline(src: string, depth: number, allowLinks: boolean, math: Mat
         const tail = parseLinkTail(src, close + 1);
         if (tail) {
           const inner = src.slice(open + 1, close);
-          emit(image ? imageHtml(inner, tail, depth, math) : linkHtml(inner, tail, depth, math));
+          emit(
+            image
+              ? imageHtml(inner, tail, depth, math, resolveImage)
+              : linkHtml(inner, tail, depth, math, resolveImage),
+          );
           i = tail.end;
           continue;
         }
@@ -927,14 +969,20 @@ export function defaultMathHtml(tex: string, display: boolean): string {
 
 const defaultFence = (info: string, body: string): Promise<string> => Promise.resolve(defaultFenceHtml(info, body));
 
-function renderBlock(b: Block, fence: FenceLookup, math: MathLookup, tight: boolean): string {
+function renderBlock(
+  b: Block,
+  fence: FenceLookup,
+  math: MathLookup,
+  tight: boolean,
+  resolveImage?: ImageResolver,
+): string {
   switch (b.t) {
     case 'p': {
-      const html = renderInline(b.text, 0, true, math);
+      const html = renderInline(b.text, 0, true, math, resolveImage);
       return tight ? html : `<p>${html}</p>`;
     }
     case 'h':
-      return `<h${b.level}>${renderInline(b.text, 0, true, math)}</h${b.level}>`;
+      return `<h${b.level}>${renderInline(b.text, 0, true, math, resolveImage)}</h${b.level}>`;
     case 'hr':
       return '<hr>';
     case 'code':
@@ -942,16 +990,16 @@ function renderBlock(b: Block, fence: FenceLookup, math: MathLookup, tight: bool
     case 'math':
       return math(b.body, true);
     case 'quote':
-      return `<blockquote>\n${renderBlocks(b.children, fence, math, false)}\n</blockquote>`;
+      return `<blockquote>\n${renderBlocks(b.children, fence, math, false, resolveImage)}\n</blockquote>`;
     case 'list': {
       const tag = b.ordered ? 'ol' : 'ul';
       const startAttr = b.ordered && b.start !== 1 ? ` start="${b.start}"` : '';
-      const items = b.items.map((it) => `<li>${renderBlocks(it, fence, math, b.tight)}</li>`);
+      const items = b.items.map((it) => `<li>${renderBlocks(it, fence, math, b.tight, resolveImage)}</li>`);
       return `<${tag}${startAttr}>\n${items.join('\n')}\n</${tag}>`;
     }
     case 'table': {
       const cell = (tag: 'th' | 'td', text: string, a: Align | undefined): string =>
-        `<${tag}${a ? ` align="${a}"` : ''}>${renderInline(text, 0, true, math)}</${tag}>`;
+        `<${tag}${a ? ` align="${a}"` : ''}>${renderInline(text, 0, true, math, resolveImage)}</${tag}>`;
       const row = (cells: readonly string[], tag: 'th' | 'td'): string =>
         `<tr>\n${cells.map((c, k) => cell(tag, c, b.align[k])).join('\n')}\n</tr>`;
       const head = `<thead>\n${row(b.head, 'th')}\n</thead>`;
@@ -961,8 +1009,14 @@ function renderBlock(b: Block, fence: FenceLookup, math: MathLookup, tight: bool
   }
 }
 
-function renderBlocks(blocks: readonly Block[], fence: FenceLookup, math: MathLookup, tight: boolean): string {
-  return blocks.map((b) => renderBlock(b, fence, math, tight)).join('\n');
+function renderBlocks(
+  blocks: readonly Block[],
+  fence: FenceLookup,
+  math: MathLookup,
+  tight: boolean,
+  resolveImage?: ImageResolver,
+): string {
+  return blocks.map((b) => renderBlock(b, fence, math, tight, resolveImage)).join('\n');
 }
 
 /** Every fenced code block, in document (render) order. */
@@ -991,9 +1045,14 @@ export interface RenderedBlock {
   line?: number;
 }
 
-function toRendered(blocks: readonly Block[], fence: FenceLookup, math: MathLookup): RenderedBlock[] {
+function toRendered(
+  blocks: readonly Block[],
+  fence: FenceLookup,
+  math: MathLookup,
+  resolveImage?: ImageResolver,
+): RenderedBlock[] {
   return blocks.map((b) => {
-    const html = renderBlock(b, fence, math, false);
+    const html = renderBlock(b, fence, math, false, resolveImage);
     const at = b.line === undefined ? {} : { line: b.line };
     return b.t === 'h' ? { html, heading: b.level, ...at } : { html, ...at };
   });
@@ -1013,29 +1072,39 @@ export async function renderMarkdownBlocks(text: string, opts: MarkdownOptions =
 
   if (opts.math !== undefined && text.includes('$')) {
     const needed = new Map<string, { tex: string; display: boolean }>();
-    const first = toRendered(blocks, fenceLookup, (tex, display) => {
-      const k = mathKey(tex, display);
-      if (!needed.has(k)) needed.set(k, { tex, display });
-      return defaultMathHtml(tex, display);
-    });
+    const first = toRendered(
+      blocks,
+      fenceLookup,
+      (tex, display) => {
+        const k = mathKey(tex, display);
+        if (!needed.has(k)) needed.set(k, { tex, display });
+        return defaultMathHtml(tex, display);
+      },
+      opts.resolveImage,
+    );
     if (needed.size === 0) return first;
     const doneMath = new Map<string, string>();
     for (const [k, { tex, display }] of needed) {
       doneMath.set(k, await opts.math(tex, display));
     }
-    return toRendered(blocks, fenceLookup, (tex, display) => {
-      return doneMath.get(mathKey(tex, display)) ?? defaultMathHtml(tex, display);
-    });
+    return toRendered(
+      blocks,
+      fenceLookup,
+      (tex, display) => {
+        return doneMath.get(mathKey(tex, display)) ?? defaultMathHtml(tex, display);
+      },
+      opts.resolveImage,
+    );
   }
 
-  return toRendered(blocks, fenceLookup, defaultMathHtml);
+  return toRendered(blocks, fenceLookup, defaultMathHtml, opts.resolveImage);
 }
 
 /** Synchronous {@link renderMarkdownBlocks}, for callers that cannot await. */
 export function renderMarkdownBlocksSync(text: string, opts: MarkdownSyncOptions = {}): RenderedBlock[] {
   const fence = opts.fence ?? defaultFenceHtml;
   const math = opts.math ?? defaultMathHtml;
-  return toRendered(parseBlocks(proseLines(text), 0), (b) => fence(b.info, b.body), math);
+  return toRendered(parseBlocks(proseLines(text), 0), (b) => fence(b.info, b.body), math, opts.resolveImage);
 }
 
 /** Render Markdown prose to an HTML fragment. Everything is escaped. */
@@ -1052,5 +1121,5 @@ export function renderMarkdownSync(text: string, opts: MarkdownSyncOptions = {})
 
 /** Render inline Markdown only (no blocks, no paragraph wrapper). Everything is escaped. */
 export function renderMarkdownInline(src: string, opts: MarkdownSyncOptions = {}): string {
-  return renderInline(src, 0, true, opts.math ?? defaultMathHtml);
+  return renderInline(src, 0, true, opts.math ?? defaultMathHtml, opts.resolveImage);
 }
