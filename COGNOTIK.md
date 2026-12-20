@@ -14,11 +14,11 @@ Markdown succeeded because it is plain text: you can write it in any editor, ema
 
 Instead of adding a dozen bespoke syntaxes, Markdown2 adds **one primitive** and lets every capability fall out of three orthogonal concepts:
 
-| Question | Attribute | Examples |
-| :--- | :--- | :--- |
-| **What is this?** | `type` | An SVG diagram, a CSV table, a Plotly chart, a nested Markdown document |
-| **How do I obtain the bytes?** | `encoding` | Plain UTF-8, `base64`, `gzip` compression, `age` encryption, or a `uri` link |
-| **What is it to the document?** | `rel` | Shown `inline`, document `metadata`, downloadable `attachment`, `alternate`, `describedby` alt-text, or `stylesheet` |
+| Question                        | Attribute  | Examples                                                                                                             |
+| :------------------------------ | :--------- | :------------------------------------------------------------------------------------------------------------------- |
+| **What is this?**               | `type`     | An SVG diagram, a CSV table, a Plotly chart, a nested Markdown document                                              |
+| **How do I obtain the bytes?**  | `encoding` | Plain UTF-8, `base64`, `gzip` compression, `age` encryption, or a `uri` link                                         |
+| **What is it to the document?** | `rel`      | Shown `inline`, document `metadata`, downloadable `attachment`, `alternate`, `describedby` alt-text, or `stylesheet` |
 
 Because a resource can itself be a `text/markdown` document, nesting works automatically with no special rules. A confidential appendix can be an encrypted Markdown document containing its own charts, tables, and further locked sections.
 

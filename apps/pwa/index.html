@@ -15,216 +15,235 @@
     <link rel="stylesheet" href="/src/tokens.css" />
     <link rel="stylesheet" href="/src/styles.css" />
     <title>Markdown2 — Interactive Browser Markdown Studio</title>
-    <meta name="description" content="Local-first interactive Markdown studio with live math, diagrams, charts, calculators, and embedded widgets running entirely in your browser." />
+    <meta
+      name="description"
+      content="Local-first interactive Markdown studio with live math, diagrams, charts, calculators, and embedded widgets running entirely in your browser."
+    />
     <link rel="canonical" href="https://md2.cognotik.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Markdown2" />
     <meta property="og:title" content="Markdown2 — Interactive Browser Markdown Studio" />
-    <meta property="og:description" content="Local-first interactive Markdown studio with live math, diagrams, charts, calculators, and embedded widgets running entirely in your browser." />
+    <meta
+      property="og:description"
+      content="Local-first interactive Markdown studio with live math, diagrams, charts, calculators, and embedded widgets running entirely in your browser."
+    />
     <meta property="og:url" content="https://md2.cognotik.com/" />
-    <meta property="og:image" content="https://tools.cognotik.com/companion/markdown2/og-image.png" />
+    <meta
+      property="og:image"
+      content="https://tools.cognotik.com/companion/markdown2/og-image.png"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Markdown2 — Interactive Browser Markdown Studio" />
-    <meta name="twitter:description" content="Local-first interactive Markdown studio with live math, diagrams, charts, calculators, and embedded widgets running entirely in your browser." />
-    <meta name="twitter:image" content="https://tools.cognotik.com/companion/markdown2/og-image.png" />
+    <meta
+      name="twitter:description"
+      content="Local-first interactive Markdown studio with live math, diagrams, charts, calculators, and embedded widgets running entirely in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://tools.cognotik.com/companion/markdown2/og-image.png"
+    />
   </head>
   <body data-view="split" data-inspector="open">
     <div class="top-chrome">
-    <header class="bar">
-      <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <rect class="bm-bg" width="64" height="64" rx="14" />
-          <rect class="bm-rim" x="3.5" y="3.5" width="57" height="57" rx="11" />
-          <text class="bm-m" x="29" y="44" text-anchor="middle">M</text>
-          <text class="bm-2" x="48" y="30" text-anchor="middle">2</text>
-        </svg>
-        <div class="brand-text">
-          <span class="brand-name">Markdown<em>2</em></span>
-          <span id="doc-name" class="doc-name">untitled.md</span>
-        </div>
-        <a
-          class="portal-link"
-          href="https://tools.cognotik.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="All Cognotik Tools"
-          title="Browse all Cognotik Tools"
-          >Cognotik Tools ↗</a
-        >
-      </div>
-
-      <nav class="tools" aria-label="Commands">
-        <div class="group" role="group" aria-label="Document">
-          <button
-            id="open"
-            class="tool"
-            type="button"
-            data-tip="Open a document"
-            data-shortcut="Mod+O"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-            </svg>
-            <span class="label">Open</span>
-          </button>
-          <button
-            id="save-doc"
-            class="tool"
-            type="button"
-            data-tip="Save the document"
-            data-shortcut="Mod+S"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
-              <path d="M7 3v5h8V3M7 21v-7h10v7" />
-            </svg>
-            <span class="label">Save</span>
-          </button>
-          <div id="drive-menu-wrap" class="menu-wrap" hidden>
-            <button
-              id="drive-btn"
-              class="tool"
-              type="button"
-              aria-haspopup="menu"
-              aria-expanded="false"
-              aria-controls="drive-menu"
-              data-tip="Google Drive: open, save, or create documents"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8.5 3.5h7l5.5 9.5-3.5 6h-11L3 13l5.5-9.5z" />
-                <path d="M8.5 3.5 14 13m-11 0h18M15.5 3.5 10 13" />
-              </svg>
-              <span class="label">Drive</span>
-            </button>
-            <div id="drive-menu" class="menu" role="menu" aria-label="Google Drive" hidden></div>
+      <header class="bar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect class="bm-bg" width="64" height="64" rx="14" />
+            <rect class="bm-rim" x="3.5" y="3.5" width="57" height="57" rx="11" />
+            <text class="bm-m" x="29" y="44" text-anchor="middle">M</text>
+            <text class="bm-2" x="48" y="30" text-anchor="middle">2</text>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">Markdown<em>2</em></span>
+            <span id="doc-name" class="doc-name">untitled.md</span>
           </div>
+          <a
+            class="portal-link"
+            href="https://tools.cognotik.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="All Cognotik Tools"
+            title="Browse all Cognotik Tools"
+            >Cognotik Tools ↗</a
+          >
         </div>
 
-        <div class="group segmented" role="group" aria-label="Layout">
-          <button
-            class="tool"
-            type="button"
-            data-set-view="write"
-            aria-pressed="false"
-            data-tip="Write: source only"
-            data-shortcut="Mod+1"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 20h4L19 9l-4-4L4 16z" />
-              <path d="M13.5 6.5l4 4" />
-            </svg>
-            <span class="label">Write</span>
-          </button>
-          <button
-            class="tool"
-            type="button"
-            data-set-view="split"
-            aria-pressed="true"
-            data-tip="Split: source and page"
-            data-shortcut="Mod+2"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <path d="M12 4v16" />
-            </svg>
-            <span class="label">Split</span>
-          </button>
-          <button
-            class="tool"
-            type="button"
-            data-set-view="read"
-            aria-pressed="false"
-            data-tip="Read: page only"
-            data-shortcut="Mod+3"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"
-              />
-              <path d="M12 6v13.5" />
-            </svg>
-            <span class="label">Read</span>
-          </button>
-          <button
-            class="tool"
-            type="button"
-            data-set-view="visual"
-            aria-pressed="false"
-            data-tip="Visual: interactive WYSIWYG page editor"
-            data-shortcut="Mod+4"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-              <path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z" />
-            </svg>
-            <span class="label">Visual</span>
-          </button>
-        </div>
-
-        <div class="group" role="group" aria-label="Workspace">
-          <button
-            id="inspector-toggle"
-            class="tool"
-            type="button"
-            aria-pressed="true"
-            aria-controls="inspector"
-            data-tip="Show or hide the inspector"
-            data-shortcut="Mod+."
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <path d="M15 4v16M17.5 8h1M17.5 11h1" />
-            </svg>
-            <span class="label">Inspector</span>
-          </button>
-          <div class="menu-wrap">
+        <nav class="tools" aria-label="Commands">
+          <div class="group" role="group" aria-label="Document">
             <button
-              id="settings-btn"
+              id="open"
               class="tool"
               type="button"
-              aria-haspopup="menu"
-              aria-expanded="false"
-              aria-controls="settings-menu"
-              data-tip="Settings: appearance, styles, display scripts, remote origins, and keys"
+              data-tip="Open a document"
+              data-shortcut="Mod+O"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="3" />
                 <path
-                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                  d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
                 />
               </svg>
-              <span class="label">Settings</span>
+              <span class="label">Open</span>
             </button>
-            <div id="settings-menu" class="menu" role="menu" aria-label="Settings" hidden></div>
-          </div>
-          <div class="menu-wrap">
             <button
-              id="about-btn"
+              id="save-doc"
               class="tool"
               type="button"
-              aria-haspopup="menu"
-              aria-expanded="false"
-              aria-controls="about-menu"
-              data-tip="About, help documentation, and GitHub"
+              data-tip="Save the document"
+              data-shortcut="Mod+S"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 16v-4M12 8h.01" />
+                <path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                <path d="M7 3v5h8V3M7 21v-7h10v7" />
               </svg>
-              <span class="label">About</span>
+              <span class="label">Save</span>
             </button>
-            <div id="about-menu" class="menu" role="menu" aria-label="About" hidden></div>
+            <div id="drive-menu-wrap" class="menu-wrap" hidden>
+              <button
+                id="drive-btn"
+                class="tool"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="drive-menu"
+                data-tip="Google Drive: open, save, or create documents"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8.5 3.5h7l5.5 9.5-3.5 6h-11L3 13l5.5-9.5z" />
+                  <path d="M8.5 3.5 14 13m-11 0h18M15.5 3.5 10 13" />
+                </svg>
+                <span class="label">Drive</span>
+              </button>
+              <div id="drive-menu" class="menu" role="menu" aria-label="Google Drive" hidden></div>
+            </div>
           </div>
-        </div>
-      </nav>
 
-      <button id="update" type="button" class="tool update" hidden>Update ready · Reload</button>
-    </header>
-    <div id="drive-banner" class="drive-banner" role="status" hidden>
-      <span id="drive-msg"></span>
-      <button id="drive-connect" class="btn primary" type="button">Connect Google Drive</button>
-      <button id="drive-dismiss" class="drive-dismiss" type="button" aria-label="Dismiss">×</button>
-    </div>
+          <div class="group segmented" role="group" aria-label="Layout">
+            <button
+              class="tool"
+              type="button"
+              data-set-view="write"
+              aria-pressed="false"
+              data-tip="Write: source only"
+              data-shortcut="Mod+1"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20h4L19 9l-4-4L4 16z" />
+                <path d="M13.5 6.5l4 4" />
+              </svg>
+              <span class="label">Write</span>
+            </button>
+            <button
+              class="tool"
+              type="button"
+              data-set-view="split"
+              aria-pressed="true"
+              data-tip="Split: source and page"
+              data-shortcut="Mod+2"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M12 4v16" />
+              </svg>
+              <span class="label">Split</span>
+            </button>
+            <button
+              class="tool"
+              type="button"
+              data-set-view="read"
+              aria-pressed="false"
+              data-tip="Read: page only"
+              data-shortcut="Mod+3"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"
+                />
+                <path d="M12 6v13.5" />
+              </svg>
+              <span class="label">Read</span>
+            </button>
+            <button
+              class="tool"
+              type="button"
+              data-set-view="visual"
+              aria-pressed="false"
+              data-tip="Visual: interactive WYSIWYG page editor"
+              data-shortcut="Mod+4"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                <path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z" />
+              </svg>
+              <span class="label">Visual</span>
+            </button>
+          </div>
+
+          <div class="group" role="group" aria-label="Workspace">
+            <button
+              id="inspector-toggle"
+              class="tool"
+              type="button"
+              aria-pressed="true"
+              aria-controls="inspector"
+              data-tip="Show or hide the inspector"
+              data-shortcut="Mod+."
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M15 4v16M17.5 8h1M17.5 11h1" />
+              </svg>
+              <span class="label">Inspector</span>
+            </button>
+            <div class="menu-wrap">
+              <button
+                id="settings-btn"
+                class="tool"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="settings-menu"
+                data-tip="Settings: appearance, styles, display scripts, remote origins, and keys"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                  />
+                </svg>
+                <span class="label">Settings</span>
+              </button>
+              <div id="settings-menu" class="menu" role="menu" aria-label="Settings" hidden></div>
+            </div>
+            <div class="menu-wrap">
+              <button
+                id="about-btn"
+                class="tool"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="about-menu"
+                data-tip="About, help documentation, and GitHub"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg>
+                <span class="label">About</span>
+              </button>
+              <div id="about-menu" class="menu" role="menu" aria-label="About" hidden></div>
+            </div>
+          </div>
+        </nav>
+
+        <button id="update" type="button" class="tool update" hidden>Update ready · Reload</button>
+      </header>
+      <div id="drive-banner" class="drive-banner" role="status" hidden>
+        <span id="drive-msg"></span>
+        <button id="drive-connect" class="btn primary" type="button">Connect Google Drive</button>
+        <button id="drive-dismiss" class="drive-dismiss" type="button" aria-label="Dismiss">
+          ×
+        </button>
+      </div>
     </div>
 
     <main id="workspace">
@@ -332,7 +351,13 @@
             <span class="panel-hint">Your own CSS, applied to every document.</span>
           </div>
         </section>
-        <section id="panel-review" class="panel" role="tabpanel" aria-labelledby="tab-review" hidden>
+        <section
+          id="panel-review"
+          class="panel"
+          role="tabpanel"
+          aria-labelledby="tab-review"
+          hidden
+        >
           <div class="panel-actions">
             <button id="review-new" class="btn" type="button">+ Note</button>
             <button id="review-import" class="btn" type="button">Import JSON…</button>
@@ -342,12 +367,25 @@
             <button id="review-clear" class="btn" type="button">Clear local</button>
           </div>
           <div id="review-list" class="list"></div>
-          <input id="review-file-input" type="file" accept=".json,.m2review.json,application/json" hidden />
+          <input
+            id="review-file-input"
+            type="file"
+            accept=".json,.m2review.json,application/json"
+            hidden
+          />
         </section>
-        <section id="panel-scripts" class="panel" role="tabpanel" aria-labelledby="tab-scripts" hidden>
+        <section
+          id="panel-scripts"
+          class="panel"
+          role="tabpanel"
+          aria-labelledby="tab-scripts"
+          hidden
+        >
           <div class="panel-actions">
             <button id="scripts-manage" class="btn" type="button">Manage scripts…</button>
-            <button id="scripts-toggle-all" class="btn" type="button" aria-pressed="false">Disable all</button>
+            <button id="scripts-toggle-all" class="btn" type="button" aria-pressed="false">
+              Disable all
+            </button>
             <button id="scripts-new" class="btn" type="button">+ New</button>
           </div>
           <div id="scripts-list" class="list"></div>
@@ -355,7 +393,12 @@
             <span class="panel-hint">Starter templates:</span>
             <div id="scripts-starters" class="panel-actions"></div>
           </div>
-          <input id="script-file-input" type="file" accept=".js,.json,text/javascript,application/json" hidden />
+          <input
+            id="script-file-input"
+            type="file"
+            accept=".js,.json,text/javascript,application/json"
+            hidden
+          />
         </section>
       </aside>
     </main>
@@ -376,19 +419,26 @@
       </div>
     </div>
 
-    <dialog id="scripts-manager-dlg" class="dlg dlg-scripts" aria-labelledby="scripts-manager-title">
+    <dialog
+      id="scripts-manager-dlg"
+      class="dlg dlg-scripts"
+      aria-labelledby="scripts-manager-title"
+    >
       <div class="scripts-mgr">
         <header class="scripts-mgr-head">
           <div>
             <h2 id="scripts-manager-title">Display Scripts Manager</h2>
             <p class="dlg-note">
-              Local Greasemonkey-style display modification scripts stored only in your browser. Documents can never
-              install or enable scripts. Tier-1 scripts run in an isolated sandbox; <code>@grant M2.domLive</code>
+              Local Greasemonkey-style display modification scripts stored only in your browser.
+              Documents can never install or enable scripts. Tier-1 scripts run in an isolated
+              sandbox; <code>@grant M2.domLive</code>
               requires explicit approval.
             </p>
           </div>
           <div class="panel-actions">
-            <button id="mgr-toggle-all" class="btn" type="button" aria-pressed="false">Disable all</button>
+            <button id="mgr-toggle-all" class="btn" type="button" aria-pressed="false">
+              Disable all
+            </button>
             <button id="mgr-new" class="btn" type="button">+ New script</button>
             <button id="mgr-import" class="btn" type="button">Import…</button>
             <button id="mgr-export" class="btn" type="button">Export bundle</button>
@@ -404,13 +454,21 @@
           </div>
           <div class="scripts-mgr-col scripts-mgr-editor" id="mgr-editor-pane">
             <div class="scripts-mgr-editor-head">
-              <h3 class="scripts-mgr-sub" id="mgr-editor-title">Select a script to edit or create a new one</h3>
+              <h3 class="scripts-mgr-sub" id="mgr-editor-title">
+                Select a script to edit or create a new one
+              </h3>
               <div id="mgr-meta-preview" class="scripts-mgr-badges"></div>
             </div>
-            <div id="mgr-editor-host" class="monaco-dlg-host" aria-label="Display script source editor"></div>
+            <div
+              id="mgr-editor-host"
+              class="monaco-dlg-host"
+              aria-label="Display script source editor"
+            ></div>
             <div class="dlg-actions">
               <button id="mgr-editor-cancel" class="btn" type="button">Cancel</button>
-              <button id="mgr-editor-save" class="btn primary" type="button">Save &amp; apply</button>
+              <button id="mgr-editor-save" class="btn primary" type="button">
+                Save &amp; apply
+              </button>
             </div>
           </div>
         </div>
@@ -467,12 +525,20 @@
         <h2 id="user-css-title">Appearance &amp; Styles</h2>
         <div class="appearance-section">
           <h3 class="scripts-mgr-sub">Color theme</h3>
-          <div id="appearance-themes" class="appearance-themes" role="radiogroup" aria-label="Color theme"></div>
+          <div
+            id="appearance-themes"
+            class="appearance-themes"
+            role="radiogroup"
+            aria-label="Color theme"
+          ></div>
         </div>
         <div class="appearance-section">
           <label class="appearance-toggle">
             <input id="appearance-doc-styles" type="checkbox" checked />
-            <span>Enable document-provided styles (<code>Mod+Shift+U</code> to toggle unstyled view)</span>
+            <span
+              >Enable document-provided styles (<code>Mod+Shift+U</code> to toggle unstyled
+              view)</span
+            >
           </label>
         </div>
         <div class="appearance-section appearance-css-section">
@@ -480,7 +546,11 @@
           <p class="dlg-sub">
             Applied to every document, in the user origin. <code>:root</code> means the document.
           </p>
-          <div id="user-css-editor" class="monaco-dlg-host" aria-label="User stylesheet CSS editor"></div>
+          <div
+            id="user-css-editor"
+            class="monaco-dlg-host"
+            aria-label="User stylesheet CSS editor"
+          ></div>
         </div>
         <menu>
           <button class="btn" value="cancel">Cancel</button>
@@ -666,12 +736,7 @@
         <div class="field-row">
           <label class="field"
             >Media type
-            <input
-              id="wysiwyg-res-type"
-              type="text"
-              name="type"
-              list="m2-media-types"
-              required
+            <input id="wysiwyg-res-type" type="text" name="type" list="m2-media-types" required
           /></label>
           <label class="field"
             >Token
@@ -686,11 +751,14 @@
         <div class="field-row">
           <label class="field"
             >Title <small>(optional)</small>
-            <input id="wysiwyg-res-title-input" type="text" name="title" placeholder="Human-readable label"
+            <input
+              id="wysiwyg-res-title-input"
+              type="text"
+              name="title"
+              placeholder="Human-readable label"
           /></label>
           <label class="field"
-            >Relation (rel)
-            <input id="wysiwyg-res-rel" type="text" name="rel" placeholder="inline"
+            >Relation (rel) <input id="wysiwyg-res-rel" type="text" name="rel" placeholder="inline"
           /></label>
         </div>
         <label class="field"
@@ -725,7 +793,9 @@
           <dd>Open a document</dd>
           <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">S</kbd></dt>
           <dd>Save</dd>
-          <dt><kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">S</kbd></dt>
+          <dt>
+            <kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">S</kbd>
+          </dt>
           <dd>Save As…</dd>
           <dt>
             <kbd class="kbd kbd-mod">Ctrl</kbd><kbd class="kbd">1</kbd> <kbd class="kbd">2</kbd>
@@ -864,8 +934,8 @@
         <section class="about-section">
           <h3>Key Runtime Components</h3>
           <p class="about-deps">
-            @markdown2/core · Monaco Editor · Mermaid · Graphviz WASM · MathJax · Plotly ·
-            Vega-Lite · MapLibre GL · X_ITE · age-encryption · WebR · DataCalculator · Tartlet
+            @markdown2/core · Monaco Editor · Mermaid · Graphviz WASM · MathJax · Plotly · Vega-Lite
+            · MapLibre GL · X_ITE · age-encryption · WebR · DataCalculator · Tartlet
           </p>
         </section>
 

@@ -152,24 +152,22 @@ function demoExtend() {
     .map(([k, v]) => `${v} × ${k}`)
     .join(', ')}.`;
 
-  const tokens = md2
-    .lexer(EXTEND_SRC)
-    .map((t) =>
-      t.type === 'markdown'
-        ? {
-            type: t.type,
-            line: t.line,
-            text: t.text.length > 48 ? `${t.text.slice(0, 48)}…` : t.text,
-          }
-        : {
-            type: t.type,
-            token: t.token,
-            mediaType: t.mediaType,
-            rel: t.rel,
-            line: t.line,
-            ...(t.error ? { error: t.error } : {}),
-          }
-    );
+  const tokens = md2.lexer(EXTEND_SRC).map((t) =>
+    t.type === 'markdown'
+      ? {
+          type: t.type,
+          line: t.line,
+          text: t.text.length > 48 ? `${t.text.slice(0, 48)}…` : t.text,
+        }
+      : {
+          type: t.type,
+          token: t.token,
+          mediaType: t.mediaType,
+          rel: t.rel,
+          line: t.line,
+          ...(t.error ? { error: t.error } : {}),
+        }
+  );
   $('tokens').textContent = JSON.stringify(tokens, null, 2);
 }
 

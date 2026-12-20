@@ -24,14 +24,14 @@ Your stylesheet is placed in the `@layer m2-user` cascade layer, which takes pri
 
 Inside `My styles`, `:root` matches the top-level `md2-document`. You can target ordinary HTML elements (`h1`–`h6`, `p`, `blockquote`, `pre`, `table`) as well as Markdown2's styling tree:
 
-| Selector | What it matches |
-| --- | --- |
-| `:root`, `md2-document` | The rendered document root (and nested Markdown documents) |
-| `md2-section[level="2"]` | The section under a heading of level 1–6 |
-| `md2-resource` | Any embedded resource (attributes: `type`, `essence`, `rel`, `state`, `title`, `class`) |
-| `md2-view` | The rendered output of a resource handler |
-| `md2-fallback` | The placeholder shown for locked, unsupported, or failed resources |
-| `md2-tabs`, `md2-tablist`, `md2-tabpanel` | Tabbed resource groups |
+| Selector                                  | What it matches                                                                         |
+| ----------------------------------------- | --------------------------------------------------------------------------------------- |
+| `:root`, `md2-document`                   | The rendered document root (and nested Markdown documents)                              |
+| `md2-section[level="2"]`                  | The section under a heading of level 1–6                                                |
+| `md2-resource`                            | Any embedded resource (attributes: `type`, `essence`, `rel`, `state`, `title`, `class`) |
+| `md2-view`                                | The rendered output of a resource handler                                               |
+| `md2-fallback`                            | The placeholder shown for locked, unsupported, or failed resources                      |
+| `md2-tabs`, `md2-tablist`, `md2-tabpanel` | Tabbed resource groups                                                                  |
 
 ### Example `My styles` recipes
 
@@ -74,24 +74,24 @@ Open **Settings → Display Scripts…** (or click **Manage scripts…** in the 
 - **Execution order**: Use **↑** and **↓** to control the order in which scripts run.
 - **Global kill switch**: Click **Disable all**—or press `Ctrl+Shift+Y` (`⌘+Shift+Y` on macOS)—to turn off all display scripts immediately without deleting them.
 - **Import & Export**: Import `.m2script.js`, `.user.js`, or JSON collection bundles (also supported via drag-and-drop onto the app). **Imported scripts always start disabled** so you can inspect their `@match` scope and `@grant` permissions before enabling them. Export your collection anytime with **Export bundle**.
-- **Starter recipes**: Install built-in templates (*Auto Table of Contents*, *Reading Time Badge*, *GitHub-Style Callouts*) with one click, then customize them to taste.
+- **Starter recipes**: Install built-in templates (_Auto Table of Contents_, _Reading Time Badge_, _GitHub-Style Callouts_) with one click, then customize them to taste.
 
 ### Metadata header (`==Markdown2Script==`)
 
 Every script begins with a Greasemonkey-style metadata block (`==Markdown2Script==` or `==UserScript==`). The Display Scripts Manager parses and displays live badges for your directives as you type.
 
-| Directive | Description | Examples |
-| --- | --- | --- |
-| `@name` | Display name in the manager and Inspector | `@name Auto Table of Contents` |
-| `@namespace` | Namespace for grouping and `M2.storage` keys | `@namespace local.markdown2` |
-| `@version` | Version label | `@version 1.0.0` |
-| `@description` | Short summary shown in the script list | `@description Adds a reading-time badge` |
-| `@author` | Optional author name | `@author Jane` |
-| `@match` / `@include` | Glob pattern(s) deciding which documents run the script (defaults to `*`) | `*`, `https://docs.example.com/*`, `local:*.md`, `meta:category=runbook` |
-| `@exclude` | Glob pattern(s) that opt documents out | `local:help/*`, `https://docs.example.com/private/*` |
-| `@require-type` | Only run when the document has a decoded resource of this MIME type | `text/csv`, `text/vnd.mermaid` |
-| `@run-at` | Pipeline stage (`post-render` default, `pre-style`, `on-resource`) | `@run-at post-render` |
-| `@grant` | Requested capabilities (defaults to `none`; unknown grants block execution) | `none`, `M2.addStyle`, `M2.storage`, `M2.domLive` |
+| Directive             | Description                                                                 | Examples                                                                 |
+| --------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `@name`               | Display name in the manager and Inspector                                   | `@name Auto Table of Contents`                                           |
+| `@namespace`          | Namespace for grouping and `M2.storage` keys                                | `@namespace local.markdown2`                                             |
+| `@version`            | Version label                                                               | `@version 1.0.0`                                                         |
+| `@description`        | Short summary shown in the script list                                      | `@description Adds a reading-time badge`                                 |
+| `@author`             | Optional author name                                                        | `@author Jane`                                                           |
+| `@match` / `@include` | Glob pattern(s) deciding which documents run the script (defaults to `*`)   | `*`, `https://docs.example.com/*`, `local:*.md`, `meta:category=runbook` |
+| `@exclude`            | Glob pattern(s) that opt documents out                                      | `local:help/*`, `https://docs.example.com/private/*`                     |
+| `@require-type`       | Only run when the document has a decoded resource of this MIME type         | `text/csv`, `text/vnd.mermaid`                                           |
+| `@run-at`             | Pipeline stage (`post-render` default, `pre-style`, `on-resource`)          | `@run-at post-render`                                                    |
+| `@grant`              | Requested capabilities (defaults to `none`; unknown grants block execution) | `none`, `M2.addStyle`, `M2.storage`, `M2.domLive`                        |
 
 ### Two-tier security model
 

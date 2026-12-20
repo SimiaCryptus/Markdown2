@@ -65,12 +65,7 @@
         "badge": "Episode 6",
         "title": "Reviews & Display Scripts",
         "subtitle": "Portable peer JSON reviews, in-document review blocks, and sandboxed local display scripts.",
-        "commands": [
-          "rel=\"review\"",
-          ".m2review.json",
-          "Display Scripts…",
-          "==Markdown2Script=="
-        ],
+        "commands": ["rel=\"review\"", ".m2review.json", "Display Scripts…", "==Markdown2Script=="],
         "theme": "system"
       },
       "id": 1,

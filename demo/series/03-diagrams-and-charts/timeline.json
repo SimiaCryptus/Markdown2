@@ -65,13 +65,7 @@
         "badge": "Episode 3",
         "title": "Diagrams, Math & Charts",
         "subtitle": "Mermaid, Graphviz, WaveDrom, MathJax, Plotly, and Vega-Lite — all offline in isolated sandboxes.",
-        "commands": [
-          "Mermaid",
-          "Graphviz",
-          "MathJax",
-          "Plotly",
-          "Vega-Lite"
-        ],
+        "commands": ["Mermaid", "Graphviz", "MathJax", "Plotly", "Vega-Lite"],
         "theme": "system"
       },
       "id": 1,

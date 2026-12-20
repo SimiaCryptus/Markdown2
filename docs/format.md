@@ -6,14 +6,14 @@ This document summarizes and indexes the **Markdown2 Working Draft 0.2** file fo
 
 ## 1. Format Identity
 
-| Property | Value |
-| :--- | :--- |
-| **Format Name** | Markdown2 |
-| **Specification Version** | Working Draft `0.2` |
-| **File Extensions** | `.md`, `.md2`, `.markdown` |
-| **Media Type** | `text/markdown` (optional parameter: `text/markdown; variant=Markdown2`) |
-| **Character Encoding** | UTF-8 (CRLF and LF line endings parse equivalently) |
-| **Base Dialect** | CommonMark 0.31.2 + GFM tables and strikethrough (`~~strike~~`) |
+| Property                  | Value                                                                    |
+| :------------------------ | :----------------------------------------------------------------------- |
+| **Format Name**           | Markdown2                                                                |
+| **Specification Version** | Working Draft `0.2`                                                      |
+| **File Extensions**       | `.md`, `.md2`, `.markdown`                                               |
+| **Media Type**            | `text/markdown` (optional parameter: `text/markdown; variant=Markdown2`) |
+| **Character Encoding**    | UTF-8 (CRLF and LF line endings parse equivalently)                      |
+| **Base Dialect**          | CommonMark 0.31.2 + GFM tables and strikethrough (`~~strike~~`)          |
 
 Every valid CommonMark document is a valid Markdown2 document.
 
@@ -80,13 +80,13 @@ META
 
 Attribute names are case-insensitive; duplicate attribute names on the same opener are an error.
 
-| Attribute | Required | Default | Semantics |
-| :--- | :--- | :--- | :--- |
-| `type` | **Yes** | *(none)* | Authoritative media type of the fully decoded bytes. Missing `type` produces a `failed` node (`missing-type`). |
-| `encoding` | No | `utf-8` | Space-separated decoder stack in **decoding order** (left to right). Example: `encoding="base64 age gzip"` (produced by gzip → age → base64). `uri` must appear first if present. |
-| `rel` | No | `inline` | Relationship to parent: `inline`, `metadata`, `attachment`, `alternate`, `describedby`, `stylesheet`. Unknown values are preserved and treated as `inline`. |
-| `title` | No | *(none)* | Untrusted human-readable label displayed in locked, failed, and fallback stubs. Never affects decoding or handler dispatch. |
-| `filename` | No | *(none)* | Untrusted suggested filename for saving. Active extensions are sanitized. |
+| Attribute  | Required | Default  | Semantics                                                                                                                                                                         |
+| :--------- | :------- | :------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`     | **Yes**  | _(none)_ | Authoritative media type of the fully decoded bytes. Missing `type` produces a `failed` node (`missing-type`).                                                                    |
+| `encoding` | No       | `utf-8`  | Space-separated decoder stack in **decoding order** (left to right). Example: `encoding="base64 age gzip"` (produced by gzip → age → base64). `uri` must appear first if present. |
+| `rel`      | No       | `inline` | Relationship to parent: `inline`, `metadata`, `attachment`, `alternate`, `describedby`, `stylesheet`. Unknown values are preserved and treated as `inline`.                       |
+| `title`    | No       | _(none)_ | Untrusted human-readable label displayed in locked, failed, and fallback stubs. Never affects decoding or handler dispatch.                                                       |
+| `filename` | No       | _(none)_ | Untrusted suggested filename for saving. Active extensions are sanitized.                                                                                                         |
 
 ### 3.2 Extension Attributes
 
@@ -99,13 +99,13 @@ Unknown attributes are preserved in the AST and ignored by consumers that do not
 
 ### 3.3 Standard Diagnostic Codes
 
-| Code | Meaning |
-| :--- | :--- |
-| `unterminated-resource` | EOF or enclosing container ended before matching `TOKEN` |
-| `unterminated-frontmatter` | Opening `---` at offset 0 was never closed by `---` or `...` |
-| `missing-type` | Resource opener omitted the required `type` attribute |
-| `limit-exceeded` | Resource exceeded byte quota, nesting depth, or resource count cap |
-| `handler-error` | Handler received decoded bytes but rejected them as invalid (e.g., bad UTF-8, forbidden Vega-Lite `url`) |
+| Code                       | Meaning                                                                                                  |
+| :------------------------- | :------------------------------------------------------------------------------------------------------- |
+| `unterminated-resource`    | EOF or enclosing container ended before matching `TOKEN`                                                 |
+| `unterminated-frontmatter` | Opening `---` at offset 0 was never closed by `---` or `...`                                             |
+| `missing-type`             | Resource opener omitted the required `type` attribute                                                    |
+| `limit-exceeded`           | Resource exceeded byte quota, nesting depth, or resource count cap                                       |
+| `handler-error`            | Handler received decoded bytes but rejected them as invalid (e.g., bad UTF-8, forbidden Vega-Lite `url`) |
 
 Near-miss media types (`image/jpg`, `text/json`, `image/svg`) emit an informational "did you mean?" hint and are never silently coerced.
 
@@ -161,7 +161,7 @@ STYLE
 
 <<<FLOW type="text/vnd.mermaid" title="Request pipeline"
 flowchart LR
-  Client --> Gateway --> Worker
+Client --> Gateway --> Worker
 FLOW
 <<<FLOW_ALT type="text/plain" rel="describedby"
 Flowchart showing Client sending requests through Gateway to Worker.

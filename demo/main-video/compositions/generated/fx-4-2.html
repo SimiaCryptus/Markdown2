@@ -1,6 +1,11 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, sans-serif;
+    }
     .fx-ring {
       position: absolute;
       left: 1604px;
@@ -19,9 +24,16 @@
   </div>
   <script>
     const sceneRoot = document.querySelector('[data-composition-id="fx-4-2"]');
-    const ring = sceneRoot ? sceneRoot.querySelector(".fx-ring") : document.querySelector(".fx-ring");
+    const ring = sceneRoot
+      ? sceneRoot.querySelector('.fx-ring')
+      : document.querySelector('.fx-ring');
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(ring, { opacity: 0.95, scale: 0.45 }, { opacity: 0, scale: 2.1, duration: 0.65, ease: "power2.out" }, 0.02);
-    window.__timelines["fx-4-2"] = tl;
+    tl.fromTo(
+      ring,
+      { opacity: 0.95, scale: 0.45 },
+      { opacity: 0, scale: 2.1, duration: 0.65, ease: 'power2.out' },
+      0.02
+    );
+    window.__timelines['fx-4-2'] = tl;
   </script>
 </template>

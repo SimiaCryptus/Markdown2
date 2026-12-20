@@ -12,12 +12,12 @@
 
 ## Architecture
 
-| Package / App | Path | Responsibility |
-| :--- | :--- | :--- |
-| **`@markdown2/core`** | [`packages/core/`](packages/core/) | Zero-dependency, DOM-free TypeScript parser, AST, decoder pipeline, byte quotas, permission policy, styling cascade, conformance fixtures, and `m2` CLI (`m2 validate`, `m2 inspect`, `m2 render`). |
-| **`@markdown2/pwa`** | [`apps/pwa/`](apps/pwa/) | Offline-capable Vite PWA reader & Monaco-based editor with sandboxed iframe renderers (Mermaid, Graphviz, MathJax, Plotly, Vega-Lite, MapLibre, X_ITE, WaveDrom, DataCalculator, Tartlet, WebR), `age` encryption, inspector, review annotations, and display scripts. |
-| **`@markdown2/marked`** | [`apps/lib/`](apps/lib/) | Embeddable browser library (`markdown2.js` ESM + `markdown2.umd.js` UMD) offering a `marked`-compatible API (`marked.parse`), live permission-aware `mount()`, and `<markdown2-view>` Web Component, plus 11 interactive showcase/embed pages. |
-| **E2E Demo Suite** | [`e2e/`](e2e/) | Playwright narrated demo series (`@cognotik/e2e-demo-kit`) and HyperFrames trailer pipeline in `demo/main-video/`. |
+| Package / App           | Path                               | Responsibility                                                                                                                                                                                                                                                         |
+| :---------------------- | :--------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`@markdown2/core`**   | [`packages/core/`](packages/core/) | Zero-dependency, DOM-free TypeScript parser, AST, decoder pipeline, byte quotas, permission policy, styling cascade, conformance fixtures, and `m2` CLI (`m2 validate`, `m2 inspect`, `m2 render`).                                                                    |
+| **`@markdown2/pwa`**    | [`apps/pwa/`](apps/pwa/)           | Offline-capable Vite PWA reader & Monaco-based editor with sandboxed iframe renderers (Mermaid, Graphviz, MathJax, Plotly, Vega-Lite, MapLibre, X_ITE, WaveDrom, DataCalculator, Tartlet, WebR), `age` encryption, inspector, review annotations, and display scripts. |
+| **`@markdown2/marked`** | [`apps/lib/`](apps/lib/)           | Embeddable browser library (`markdown2.js` ESM + `markdown2.umd.js` UMD) offering a `marked`-compatible API (`marked.parse`), live permission-aware `mount()`, and `<markdown2-view>` Web Component, plus 11 interactive showcase/embed pages.                         |
+| **E2E Demo Suite**      | [`e2e/`](e2e/)                     | Playwright narrated demo series (`@cognotik/e2e-demo-kit`) and HyperFrames trailer pipeline in `demo/main-video/`.                                                                                                                                                     |
 
 ---
 
@@ -80,17 +80,17 @@ const view = mount(container, source, {
 
 ## Documentation
 
-| Document | Audience & Scope |
-| :--- | :--- |
-| [`docs/model.md`](docs/model.md) | Formal document model, decode pipeline, state machine, capability/permission invariants, and quotas |
-| [`docs/format.md`](docs/format.md) | Markdown2 file format specification (grammar, frontmatter, encodings, validation, annotated examples) |
+| Document                                 | Audience & Scope                                                                                                   |
+| :--------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| [`docs/model.md`](docs/model.md)         | Formal document model, decode pipeline, state machine, capability/permission invariants, and quotas                |
+| [`docs/format.md`](docs/format.md)       | Markdown2 file format specification (grammar, frontmatter, encodings, validation, annotated examples)              |
 | [`docs/embedding.md`](docs/embedding.md) | Embedding guide (`@markdown2/core`, `apps/lib` ESM/UMD, `<markdown2-view>`, `marked` API, permissions, live demos) |
-| [`docs/drive.md`](docs/drive.md) | Google Drive integration architecture and Google Cloud app setup guide |
-| [`MARKDOWN2.md`](MARKDOWN2.md) | Compact authoring & syntax reference for humans and AI agents |
-| [`idea.md`](idea.md) | Full Markdown2 Working Draft 0.2 specification |
-| [`style.md`](style.md) | Companion specification for scoped document CSS styling |
-| [`COGNOTIK.md`](COGNOTIK.md) | End-user portal guide (non-developer overview) |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution guidelines, spec process, and local checks |
+| [`docs/drive.md`](docs/drive.md)         | Google Drive integration architecture and Google Cloud app setup guide                                             |
+| [`MARKDOWN2.md`](MARKDOWN2.md)           | Compact authoring & syntax reference for humans and AI agents                                                      |
+| [`idea.md`](idea.md)                     | Full Markdown2 Working Draft 0.2 specification                                                                     |
+| [`style.md`](style.md)                   | Companion specification for scoped document CSS styling                                                            |
+| [`COGNOTIK.md`](COGNOTIK.md)             | End-user portal guide (non-developer overview)                                                                     |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)     | Contribution guidelines, spec process, and local checks                                                            |
 
 ---
 

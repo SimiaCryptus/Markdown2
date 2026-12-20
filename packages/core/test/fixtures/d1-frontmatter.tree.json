@@ -4,9 +4,7 @@
     "id": "0",
     "rel": "metadata",
     "type": "application/yaml",
-    "encoding": [
-      "utf-8"
-    ],
+    "encoding": ["utf-8"],
     "attributes": {
       "rel": "metadata",
       "type": "application/yaml"

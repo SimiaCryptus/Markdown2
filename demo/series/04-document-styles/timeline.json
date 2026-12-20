@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "Document Styles & Reader Control",
         "subtitle": "Scoped CSS choices, summary switches, accessible tabs, and one-click Unstyled mode.",
-        "commands": [
-          "rel=\"stylesheet\"",
-          "md2-group",
-          "md2-tabs",
-          "Unstyled"
-        ],
+        "commands": ["rel=\"stylesheet\"", "md2-group", "md2-tabs", "Unstyled"],
         "theme": "system"
       },
       "id": 1,

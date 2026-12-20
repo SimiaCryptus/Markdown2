@@ -32,9 +32,9 @@ Resource := {
 
 Every resource separates three independent concerns:
 
-1. **Content Type (`type`)** — *What the fully decoded bytes are.* Authoritative; no content sniffing or extension-based overrides are permitted.
-2. **Encoding Stack (`encoding`)** — *How to obtain the typed bytes from the raw payload.* A left-to-right sequence of pure or capability-gated byte transforms (e.g., `base64` → `age` → `gzip`).
-3. **Relationship (`rel`)** — *What the resource is to its enclosing parent.* Controls structural role (`inline`, `metadata`, `attachment`, `alternate`, `describedby`, `stylesheet`) without altering decoding or media-type dispatch.
+1. **Content Type (`type`)** — _What the fully decoded bytes are._ Authoritative; no content sniffing or extension-based overrides are permitted.
+2. **Encoding Stack (`encoding`)** — _How to obtain the typed bytes from the raw payload._ A left-to-right sequence of pure or capability-gated byte transforms (e.g., `base64` → `age` → `gzip`).
+3. **Relationship (`rel`)** — _What the resource is to its enclosing parent._ Controls structural role (`inline`, `metadata`, `attachment`, `alternate`, `describedby`, `stylesheet`) without altering decoding or media-type dispatch.
 
 Because a root document is itself a `text/markdown` resource, any nested resource with `type="text/markdown"` is evaluated by the exact same model. Composition and nesting require zero additional syntactic or semantic rules.
 
@@ -129,12 +129,12 @@ Markdown2 enforces **zero implicit authority**:
 
 To prevent decompression bombs, deeply nested recursion, and memory exhaustion, every implementation must enforce quotas **incrementally** during decoding and traversal:
 
-| Limit | Scope | Violation Behavior |
-| :--- | :--- | :--- |
-| **Max decoded bytes** (`ByteQuota`) | Cumulative across all decoder stages in a document | Stops the offending decoder immediately; emits `failed` (`limit-exceeded`); sibling resources continue |
-| **Max nesting depth** | Recursive `text/markdown` expansion | Halts recursion at depth bound; emits `failed` (`limit-exceeded`) |
-| **Max resource count** | Total resource nodes per document | Marks excess resources `failed` (`limit-exceeded`) |
-| **Handler-specific bounds** | e.g., CSV rows/columns (10,000 × 256), Plotly traces/frames (200 / 500) | Emits `handler-error` without crashing the host |
+| Limit                               | Scope                                                                   | Violation Behavior                                                                                     |
+| :---------------------------------- | :---------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
+| **Max decoded bytes** (`ByteQuota`) | Cumulative across all decoder stages in a document                      | Stops the offending decoder immediately; emits `failed` (`limit-exceeded`); sibling resources continue |
+| **Max nesting depth**               | Recursive `text/markdown` expansion                                     | Halts recursion at depth bound; emits `failed` (`limit-exceeded`)                                      |
+| **Max resource count**              | Total resource nodes per document                                       | Marks excess resources `failed` (`limit-exceeded`)                                                     |
+| **Handler-specific bounds**         | e.g., CSV rows/columns (10,000 × 256), Plotly traces/frames (200 / 500) | Emits `handler-error` without crashing the host                                                        |
 
 ---
 

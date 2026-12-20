@@ -84,6 +84,7 @@ el.innerHTML = await marked.parse(source, {
 ```
 
 **Differences from `marked`:**
+
 - Tokens are Markdown2 tokens (`ProseToken` and `ResourceToken`).
 - `renderer`, `tokenizer`, and `extensions` are accepted for compatibility and ignored; extend rendering via `handlers` keyed by declared media type.
 - Synchronous `marked.parse()` marks async-only decoders (`gzip`, `age`, `uri`) as `requires-async` placeholders.
@@ -113,18 +114,18 @@ const doc = parseDocument(source);
 
 Permissions and runtime options can be supplied at three levels (explicit JS options take precedence over element attributes, which layer over page-level `<meta>` defaults):
 
-| JS Option (`MountOptions` / `MarkedOptions`) | `<markdown2-view>` Attribute | `<meta name="markdown2-permissions">` Directive | Default | Effect |
-| :--- | :--- | :--- | :--- | :--- |
-| `baseUrl` | `base-url` | *(n/a)* | `undefined` | Base URL for resolving relative `encoding="uri"` resources |
-| `permissions.allowOrigins` | `allow-origins` | `allow-origins <rules>` | `[]` | Space-separated allowed origins (supports `self`, `https://*.example.com`, `http://localhost:PORT`) |
-| `permissions.allowFetch` | `allow-fetch` | `allow-fetch <rules>` | `[]` | Origins permitted for `encoding="uri"` fetches |
-| `permissions.allowEmbed` | `allow-embed` | `allow-embed <rules>` | `[]` | Origins permitted for embedded frames / network handlers |
-| `permissions.keys` | *(JS only)* | *(n/a)* | `[]` | Pre-supplied decryption keys (`{ kind: 'passphrase' \| 'identity', value }`) |
-| `permissions.logLevel` | `log-level` | `log-level <level>` | `'warn'` | Diagnostic verbosity: `'warn'`, `'debug'`, or `'silent'` |
-| `handlers` | *(JS only)* | *(n/a)* | built-in handlers | Custom media-type handlers (`Record<string, Md2Handler>`) |
-| `consent` | *(JS only)* | *(n/a)* | `defaultConsent` | Custom async handler for interactive Unlock / Load / Remote prompts |
-| `onChange` | *(JS only)* | *(n/a)* | `undefined` | Callback receiving `ViewState` after render/unlock/load transitions |
-| `onDiagnostics` | *(JS only)* | *(n/a)* | `undefined` | Callback receiving parse/decode diagnostics |
+| JS Option (`MountOptions` / `MarkedOptions`) | `<markdown2-view>` Attribute | `<meta name="markdown2-permissions">` Directive | Default           | Effect                                                                                              |
+| :------------------------------------------- | :--------------------------- | :---------------------------------------------- | :---------------- | :-------------------------------------------------------------------------------------------------- |
+| `baseUrl`                                    | `base-url`                   | _(n/a)_                                         | `undefined`       | Base URL for resolving relative `encoding="uri"` resources                                          |
+| `permissions.allowOrigins`                   | `allow-origins`              | `allow-origins <rules>`                         | `[]`              | Space-separated allowed origins (supports `self`, `https://*.example.com`, `http://localhost:PORT`) |
+| `permissions.allowFetch`                     | `allow-fetch`                | `allow-fetch <rules>`                           | `[]`              | Origins permitted for `encoding="uri"` fetches                                                      |
+| `permissions.allowEmbed`                     | `allow-embed`                | `allow-embed <rules>`                           | `[]`              | Origins permitted for embedded frames / network handlers                                            |
+| `permissions.keys`                           | _(JS only)_                  | _(n/a)_                                         | `[]`              | Pre-supplied decryption keys (`{ kind: 'passphrase' \| 'identity', value }`)                        |
+| `permissions.logLevel`                       | `log-level`                  | `log-level <level>`                             | `'warn'`          | Diagnostic verbosity: `'warn'`, `'debug'`, or `'silent'`                                            |
+| `handlers`                                   | _(JS only)_                  | _(n/a)_                                         | built-in handlers | Custom media-type handlers (`Record<string, Md2Handler>`)                                           |
+| `consent`                                    | _(JS only)_                  | _(n/a)_                                         | `defaultConsent`  | Custom async handler for interactive Unlock / Load / Remote prompts                                 |
+| `onChange`                                   | _(JS only)_                  | _(n/a)_                                         | `undefined`       | Callback receiving `ViewState` after render/unlock/load transitions                                 |
+| `onDiagnostics`                              | _(JS only)_                  | _(n/a)_                                         | `undefined`       | Callback receiving parse/decode diagnostics                                                         |
 
 Example page-level `<meta>` tag:
 
@@ -158,11 +159,11 @@ Example page-level `<meta>` tag:
 
 Building `apps/lib` (`npm run build`) emits `apps/lib/dist/` (deployed to `https://md2.cognotik.com/lib/`):
 
-| Artifact | Format | Notes |
-| :--- | :--- | :--- |
-| `markdown2.js` | ES Module | Code-split; `age-encryption` and sandbox frames load lazily only when used |
-| `markdown2.umd.js` | UMD (`window.markdown2`) | Single-file drop-in for classic `<script>` tags |
-| `chunks/*.js` | Lazy ESM chunks | Loaded relative to `markdown2.js` on demand |
-| `embed.html`, `index.html`, … | Static demo pages | 11 interactive examples covering embedding, diagrams, math, charts, maps, 3D, calculators, music, and security |
+| Artifact                      | Format                   | Notes                                                                                                          |
+| :---------------------------- | :----------------------- | :------------------------------------------------------------------------------------------------------------- |
+| `markdown2.js`                | ES Module                | Code-split; `age-encryption` and sandbox frames load lazily only when used                                     |
+| `markdown2.umd.js`            | UMD (`window.markdown2`) | Single-file drop-in for classic `<script>` tags                                                                |
+| `chunks/*.js`                 | Lazy ESM chunks          | Loaded relative to `markdown2.js` on demand                                                                    |
+| `embed.html`, `index.html`, … | Static demo pages        | 11 interactive examples covering embedding, diagrams, math, charts, maps, 3D, calculators, music, and security |
 
 Cross-origin ES module imports from `https://md2.cognotik.com/lib/*` are served with `Access-Control-Allow-Origin` headers via CloudFront.

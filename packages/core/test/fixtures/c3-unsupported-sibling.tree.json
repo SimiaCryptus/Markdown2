@@ -4,9 +4,7 @@
     "id": "0",
     "rel": "inline",
     "type": "text/plain",
-    "encoding": [
-      "frob"
-    ],
+    "encoding": ["frob"],
     "attributes": {
       "encoding": "frob",
       "type": "text/plain"
@@ -21,9 +19,7 @@
     "id": "1",
     "rel": "inline",
     "type": "text/plain",
-    "encoding": [
-      "utf-8"
-    ],
+    "encoding": ["utf-8"],
     "attributes": {
       "type": "text/plain"
     },

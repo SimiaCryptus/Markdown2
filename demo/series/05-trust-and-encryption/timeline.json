@@ -65,12 +65,7 @@
         "badge": "Episode 5",
         "title": "Trust Boundaries & Encryption",
         "subtitle": "In-file age encryption, per-resource remote consent, fail-closed errors, and one-click key clearing.",
-        "commands": [
-          "encoding=\"base64 age\"",
-          "Unlock…",
-          "Forget keys",
-          "Fail Closed"
-        ],
+        "commands": ["encoding=\"base64 age\"", "Unlock…", "Forget keys", "Fail Closed"],
         "theme": "system"
       },
       "id": 1,

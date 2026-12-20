@@ -65,12 +65,7 @@
         "badge": "Episode 1",
         "title": "Workspace & Opaque Resources",
         "subtitle": "Ordinary Markdown plus one primitive: typed, nestable, fail-closed resources.",
-        "commands": [
-          "Split View",
-          "Diagnostics",
-          "Resources",
-          "Live Docs"
-        ],
+        "commands": ["Split View", "Diagnostics", "Resources", "Live Docs"],
         "theme": "system"
       },
       "id": 1,

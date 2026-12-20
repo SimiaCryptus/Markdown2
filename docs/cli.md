@@ -31,32 +31,32 @@ Pass `-` as the input path to read the document from `stdin`.
 
 ### Commands
 
-| Command | Description |
-| :--- | :--- |
-| `tree` | Parse the document without decoding resources and print the normalised parse tree JSON to `stdout`. |
-| `resolve` | Parse and decode resources (applying default view handlers) and print the resolved tree JSON to `stdout`. |
+| Command    | Description                                                                                                                                                               |
+| :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tree`     | Parse the document without decoding resources and print the normalised parse tree JSON to `stdout`.                                                                       |
+| `resolve`  | Parse and decode resources (applying default view handlers) and print the resolved tree JSON to `stdout`.                                                                 |
 | `validate` | Parse and resolve the document, print any diagnostics to `stdout` in `<file>:<line>: <code>[ [<nodeId>]]: <message>` format, and exit `1` if any diagnostics are present. |
-| `render` | Parse, resolve, and render HTML (`<md2-document>` fragment by default, or full standalone HTML5 document with `--standalone`) to `stdout` or `-o <file>`. |
+| `render`   | Parse, resolve, and render HTML (`<md2-document>` fragment by default, or full standalone HTML5 document with `--standalone`) to `stdout` or `-o <file>`.                 |
 
 ### Options
 
-| Flag | Description |
-| :--- | :--- |
-| `-o, --output <file>` | Write `render` output to `<file>` instead of `stdout` (creates parent directories as needed; `-` writes to `stdout`). |
-| `--standalone` | Wrap `render` output in a full standalone HTML5 document (uses the input filename stem as fallback `<title>` when not reading from `-`). |
-| `--allow-remote` | Allow resolving `https:` URI resources using the SSRF-guarded server URI policy. |
-| `--max-depth <n>` | Maximum resource nesting depth (positive integer). |
-| `--max-resources <n>` | Maximum total resource count (positive integer). |
-| `--max-bytes <n>` | Maximum total decoded byte limit (positive integer). |
-| `-h, --help` | Print usage help to `stdout` and exit `0`. |
+| Flag                  | Description                                                                                                                              |
+| :-------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| `-o, --output <file>` | Write `render` output to `<file>` instead of `stdout` (creates parent directories as needed; `-` writes to `stdout`).                    |
+| `--standalone`        | Wrap `render` output in a full standalone HTML5 document (uses the input filename stem as fallback `<title>` when not reading from `-`). |
+| `--allow-remote`      | Allow resolving `https:` URI resources using the SSRF-guarded server URI policy.                                                         |
+| `--max-depth <n>`     | Maximum resource nesting depth (positive integer).                                                                                       |
+| `--max-resources <n>` | Maximum total resource count (positive integer).                                                                                         |
+| `--max-bytes <n>`     | Maximum total decoded byte limit (positive integer).                                                                                     |
+| `-h, --help`          | Print usage help to `stdout` and exit `0`.                                                                                               |
 
 ### Exit Codes (`m2`)
 
-| Code | Meaning |
-| :---: | :--- |
-| `0` | Success (or `validate` found zero diagnostics) |
-| `1` | `validate` reported one or more diagnostics |
-| `2` | Usage error, invalid flag/argument, or file read/write error (written to `stderr`) |
+| Code | Meaning                                                                            |
+| :--: | :--------------------------------------------------------------------------------- |
+| `0`  | Success (or `validate` found zero diagnostics)                                     |
+| `1`  | `validate` reported one or more diagnostics                                        |
+| `2`  | Usage error, invalid flag/argument, or file read/write error (written to `stderr`) |
 
 ### Examples (`m2`)
 
@@ -90,24 +90,24 @@ Specify the output path either positionally or via `-o, --output`, not both.
 
 ### Options
 
-| Flag | Description |
-| :--- | :--- |
-| `-o, --output <file \| ->` | Output HTML file path (creates parent directories as needed), or `-` for `stdout`. |
-| `--fragment` | Emit only the `<md2-document>` HTML fragment instead of a full standalone HTML5 document. |
-| `--title <text>` | Override the HTML `<title>` element (otherwise uses the input filename stem as fallback). |
-| `--lang <code>` | HTML `lang` attribute (default: `en`). |
-| `--theme <mode>` | Color theme mode: `auto` \| `light` \| `dark` (default: `auto`). |
-| `--typography <preset>` | Typography preset: `editorial` \| `technical` \| `compact` \| `academic` \| `none` (also accepts `false` for `none`). |
-| `--css <file>` | Append a custom user CSS file to the document (may be repeated). |
-| `--no-doc-styles` | Ignore embedded `rel="stylesheet"` document stylesheets. |
-| `--no-scripts` | Omit the inline interactive `<md2-tabs>` script. |
-| `--allow-remote` | Allow resolving `https:` URI resources using the SSRF-guarded server URI policy. |
-| `--strict` | Exit with status `1` if any diagnostics are reported. |
-| `-q, --quiet` | Suppress diagnostic warnings on `stderr`. |
-| `--max-depth <n>` | Maximum resource nesting depth (positive integer). |
-| `--max-resources <n>` | Maximum total resource count (positive integer). |
-| `--max-bytes <n>` | Maximum total decoded byte limit (positive integer). |
-| `-h, --help` | Print usage help to `stdout` and exit `0`. |
+| Flag                       | Description                                                                                                           |
+| :------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+| `-o, --output <file \| ->` | Output HTML file path (creates parent directories as needed), or `-` for `stdout`.                                    |
+| `--fragment`               | Emit only the `<md2-document>` HTML fragment instead of a full standalone HTML5 document.                             |
+| `--title <text>`           | Override the HTML `<title>` element (otherwise uses the input filename stem as fallback).                             |
+| `--lang <code>`            | HTML `lang` attribute (default: `en`).                                                                                |
+| `--theme <mode>`           | Color theme mode: `auto` \| `light` \| `dark` (default: `auto`).                                                      |
+| `--typography <preset>`    | Typography preset: `editorial` \| `technical` \| `compact` \| `academic` \| `none` (also accepts `false` for `none`). |
+| `--css <file>`             | Append a custom user CSS file to the document (may be repeated).                                                      |
+| `--no-doc-styles`          | Ignore embedded `rel="stylesheet"` document stylesheets.                                                              |
+| `--no-scripts`             | Omit the inline interactive `<md2-tabs>` script.                                                                      |
+| `--allow-remote`           | Allow resolving `https:` URI resources using the SSRF-guarded server URI policy.                                      |
+| `--strict`                 | Exit with status `1` if any diagnostics are reported.                                                                 |
+| `-q, --quiet`              | Suppress diagnostic warnings on `stderr`.                                                                             |
+| `--max-depth <n>`          | Maximum resource nesting depth (positive integer).                                                                    |
+| `--max-resources <n>`      | Maximum total resource count (positive integer).                                                                      |
+| `--max-bytes <n>`          | Maximum total decoded byte limit (positive integer).                                                                  |
+| `-h, --help`               | Print usage help to `stdout` and exit `0`.                                                                            |
 
 ### Stream Separation (`md2html`)
 
@@ -116,11 +116,11 @@ Specify the output path either positionally or via `-o, --output`, not both.
 
 ### Exit Codes (`md2html`)
 
-| Code | Meaning |
-| :---: | :--- |
-| `0` | Success (including when diagnostics exist without `--strict`) |
-| `1` | Diagnostics reported while `--strict` is enabled |
-| `2` | Usage error, invalid flag/argument, or input/CSS/output I/O error |
+| Code | Meaning                                                           |
+| :--: | :---------------------------------------------------------------- |
+| `0`  | Success (including when diagnostics exist without `--strict`)     |
+| `1`  | Diagnostics reported while `--strict` is enabled                  |
+| `2`  | Usage error, invalid flag/argument, or input/CSS/output I/O error |
 
 ### Examples (`md2html`)
 

@@ -65,12 +65,7 @@
         "badge": "Episode 2",
         "title": "Interactive Data Tables",
         "subtitle": "Sort, filter, resize, and link CSV or TSV datasets directly inside Markdown.",
-        "commands": [
-          "text/csv",
-          "Sort & Filter",
-          "Columns",
-          "Linked URI"
-        ],
+        "commands": ["text/csv", "Sort & Filter", "Columns", "Linked URI"],
         "theme": "system"
       },
       "id": 1,
