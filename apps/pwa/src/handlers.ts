@@ -223,7 +223,7 @@ export const tartletHandler: Handler = {
     // lazy: only when a sketch appears
     const { check } = await import('@tartlet/check');
     const r = check(src, { documentId: 'markdown2', blobIndex: '0' });
-    if (!r.program.outputs.some((o) => o.status === 'ok')) {
+    if (!r.program.outputs.some((o: { status: string }) => o.status === 'ok')) {
       throw new Error(r.diagnostics[0]?.message ?? 'nothing in this sketch can play');
     }
     const attrs = ctx.node?.resource.attributes;

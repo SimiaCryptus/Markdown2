@@ -134,6 +134,21 @@ declare module '@datacalc/core' {
   export function formatValue(v: Value, format: string, opts?: { currency?: string }): string;
 }
 
+declare module '@tartlet/check' {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  export function check(
+    src: string,
+    options?: Record<string, unknown>,
+  ): {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    program: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    diagnostics: any;
+  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  export const locator: any;
+}
+
 declare module '@tartlet/element' {
   export interface TartletPlayerElement extends HTMLElement {
     source?: string;
