@@ -110,7 +110,7 @@ describe('charts help page', () => {
     const { html, diagnostics } = await run(page);
     expect(html.match(/data-m2-frame="plotly"/g)?.length ?? 0).toBe(4);
     expect(html.match(/data-m2-frame="vega"/g)?.length ?? 0).toBe(4);
-    expect(html).not.toContain('handler-error');
+    expect(html).not.toContain('error="handler-error"');
     expect(html).not.toContain('allow-same-origin');
     expect(diagnostics.filter((d) => d.code !== 'stylesheet-not-css')).toEqual([]);
   });

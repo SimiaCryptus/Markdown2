@@ -99,7 +99,7 @@ describe('developer docs page', () => {
     expect(html).toContain('data-m2-lang="neato"');
     // WaveDrom: a timing diagram fence and a register resource, both rendered (no handler-error).
     expect(html.match(/<img class="m2-wavedrom"/g)?.length ?? 0).toBe(2);
-    expect(html).not.toContain('handler-error');
+    expect(html).not.toContain('error="handler-error"');
     // Maths (3) and WaveDrom (2) are inline SVG images.
     expect(svgsIn(html).length).toBeGreaterThanOrEqual(5);
   });

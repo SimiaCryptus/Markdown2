@@ -1,6 +1,6 @@
 # Live R components (RTS / Observatory)
 
-Markdown2 documents can embed live **R** statistical components powered by [RTS / Observatory](../../RTS/README.md) and WebR. Readers can inspect plots, interactive Observatory time-series charts, data frames, and console output — and edit & re-run the R code right inside the document.
+Markdown2 documents can embed live **R** statistical components powered by **RTS / Observatory** and WebR. Readers can inspect plots, interactive Observatory time-series charts, data frames, and console output — and edit & re-run the R code right inside the document.
 
 ## A statistical plot (`text/vnd.rts`)
 

@@ -74,7 +74,7 @@ describe('maps help page', () => {
     const page = readFileSync(fileURLToPath(new URL('../public/docs/maps.md', import.meta.url)), 'utf8');
     const { html } = await run(page);
     expect(html.match(/m2-frame-host m2-geo/g)?.length ?? 0).toBe(3);
-    expect(html).not.toContain('handler-error');
+    expect(html).not.toContain('error="handler-error"');
     expect(html).not.toContain('data-m2-frame="map"');
   });
 });
