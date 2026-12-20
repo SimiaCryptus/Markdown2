@@ -1,7 +1,25 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")"
+export AWS_PAGER=""
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT_DIR"
+
+DRY_RUN=0
+for arg in "$@"; do
+  case "$arg" in
+    --no-recurse) ;; # leaf repo; accepted for uniform invocation
+    --dry-run) DRY_RUN=1 ;;
+    -h|--help)
+      echo "Usage: ./deploy.sh [--no-recurse] [--dry-run]"
+      exit 0
+      ;;
+    *)
+      echo "Unknown argument: $arg" >&2
+      exit 2
+      ;;
+  esac
+done
 
 for env_file in .env.defaults .env; do
   if [[ -f "$env_file" ]]; then
@@ -69,6 +87,11 @@ deploy() {
 }
 
 install
+./fixup.sh --no-recurse
 build
 #infra
+if [[ "$DRY_RUN" -eq 1 ]]; then
+  echo "[dry-run] Would upload apps/pwa/dist/ and apps/lib/dist/ to $BUCKET and invalidate CloudFront $DISTRIBUTION"
+  exit 0
+fi
 deploy
