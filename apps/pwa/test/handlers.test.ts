@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { GrantSet } from '@markdown2/core';
 import { describe, expect, it } from 'vitest';
@@ -209,7 +209,9 @@ describe('R components (RTS / Observatory)', () => {
   });
 });
 
-describe('Cognotik Interview blocks', () => {
+const hasInterview = existsSync(fileURLToPath(new URL('../../../../interview/src/core/index.js', import.meta.url)));
+
+describe.skipIf(!hasInterview)('Cognotik Interview blocks', () => {
   it('renders Markdown shorthand interview blocks into an opaque-origin sandbox frame with escaped fallback', async () => {
     const md = [
       '```interview',
