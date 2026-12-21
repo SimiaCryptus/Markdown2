@@ -71,8 +71,10 @@ infra() {
 }
 
 deploy() {
-  # The reader app, at the root of the bucket.
-  aws s3 cp --recursive ./apps/pwa/dist/ "$BUCKET/" || die "Failed to upload apps/pwa"
+  # The reader app, at the root of the bucket (protect /lib/* managed below).
+  aws s3 sync --delete \
+    --exclude "lib/*" \
+    ./apps/pwa/dist/ "$BUCKET/" || die "Failed to upload apps/pwa"
 
   # The library and its example page, under /lib/. File names are not hashed,
   # so keep the cache short, and drop chunks left over from earlier builds.
