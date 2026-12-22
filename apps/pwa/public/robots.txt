@@ -1,0 +1,3 @@
+# robots.txt for Markdown2 (https://md2.cognotik.com)
+User-agent: *
+Allow: /

@@ -4,7 +4,10 @@
     "id": "0",
     "rel": "inline",
     "type": "a/b",
-    "encoding": ["frobnicate", "uri"],
+    "encoding": [
+      "frobnicate",
+      "uri"
+    ],
     "attributes": {
       "encoding": "frobnicate uri",
       "type": "a/b"
@@ -20,7 +23,10 @@
     "id": "1",
     "rel": "inline",
     "type": "a/b",
-    "encoding": ["base64", "frobnicate"],
+    "encoding": [
+      "base64",
+      "frobnicate"
+    ],
     "attributes": {
       "encoding": "base64 frobnicate",
       "type": "a/b"

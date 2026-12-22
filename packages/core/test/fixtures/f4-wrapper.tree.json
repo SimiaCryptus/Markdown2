@@ -8,7 +8,9 @@
     "id": "1",
     "rel": "inline",
     "type": "text/plain",
-    "encoding": ["utf-8"],
+    "encoding": [
+      "utf-8"
+    ],
     "attributes": {
       "type": "text/plain"
     },

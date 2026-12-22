@@ -28,8 +28,23 @@ async function encrypt(text: string, passphrase: string): Promise<Uint8Array> {
 }
 
 describe('sample document', () => {
-  it('renders with a locked remote image and a type hint', async () => {
+  it('renders the default sample cleanly without warnings', async () => {
     const r = await runPipeline(SAMPLE, { registry: createRegistry(), grants: new GrantSet(), handlers });
+    expect(r.html).toContain('Markdown2 is Markdown with typed, opaque resources');
+    expect([...r.resources.values()].every((e) => e.result.state === 'decoded')).toBe(true);
+  });
+
+  it('renders a locked remote image and a type hint for near-miss MIME types', async () => {
+    const fixture = [
+      '<<<REMOTE type="image/png" encoding="uri" title="Remote image"',
+      'https://example.org/logo.png',
+      'REMOTE',
+      '',
+      '<<<PHOTO type="image/jpg"',
+      'not really a photo',
+      'PHOTO',
+    ].join('\n');
+    const r = await runPipeline(fixture, { registry: createRegistry(), grants: new GrantSet(), handlers });
     expect(r.html).toContain('Did you mean');
     expect([...r.resources.values()].some((e) => e.result.state === 'locked')).toBe(true);
   });

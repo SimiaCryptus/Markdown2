@@ -11,15 +11,10 @@ NOTE
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="28" fill="teal"/></svg>
 LOGO
 
-A remote resource stays locked until you allow it:
-
-<<<REMOTE type="image/png" encoding="uri" title="Remote image"
-https://example.org/logo.png
-REMOTE
-
-A near miss of a known type gets a hint, never a silent correction:
-
-<<<PHOTO type="image/jpg"
-not really a photo
-PHOTO
+<<<DATA type="application/json" title="Structured data"
+{
+  "format": "Markdown2",
+  "resources": ["text/plain", "image/svg+xml", "application/json", "image/jpeg"]
+}
+DATA
 `;

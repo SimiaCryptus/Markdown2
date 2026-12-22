@@ -4,7 +4,9 @@
     "id": "0",
     "rel": "inline",
     "type": "text/markdown",
-    "encoding": ["utf-8"],
+    "encoding": [
+      "utf-8"
+    ],
     "attributes": {
       "type": "text/markdown"
     },
