@@ -398,7 +398,7 @@ a.tool {
 /* ------------------------------------------------------------- workspace */
 #workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto;
+  grid-template-columns: minmax(0, 1fr) 6px minmax(0, 1.15fr) 6px clamp(22rem, 26vw, 27rem);
   min-width: 0;
   min-height: 0;
   overflow-x: hidden;
@@ -406,16 +406,70 @@ a.tool {
 }
 body[data-view='write'] .pane-preview,
 body[data-view='read'] .pane-editor,
-body[data-view='visual'] .pane-editor {
+body[data-view='visual'] .pane-editor,
+body[data-view='write'] #splitter-split,
+body[data-view='read'] #splitter-split,
+body[data-view='visual'] #splitter-split {
   display: none;
 }
 body[data-view='write'] #workspace,
 body[data-view='read'] #workspace,
 body[data-view='visual'] #workspace {
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 6px clamp(22rem, 26vw, 27rem);
 }
-body[data-inspector='closed'] .inspector {
+body[data-inspector='closed'] .inspector,
+body[data-inspector='closed'] #splitter-inspector {
   display: none;
+}
+body[data-inspector='closed'] #workspace {
+  grid-template-columns: minmax(0, 1fr) 6px minmax(0, 1.15fr);
+}
+body[data-inspector='closed']:is([data-view='write'], [data-view='read'], [data-view='visual'])
+  #workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* splitters */
+.splitter {
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+  background: var(--surface);
+  z-index: 3;
+}
+.splitter::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  transform: translateX(-0.5px);
+  background: var(--rule);
+  transition: opacity 0.15s var(--ease);
+}
+.splitter::after {
+  content: '';
+  position: absolute;
+  inset: 16px 2px;
+  border-radius: 999px;
+  background: var(--gold);
+  opacity: 0;
+  box-shadow: 0 0 8px color-mix(in oklab, var(--gold) 55%, transparent);
+  transition: opacity 0.15s var(--ease);
+}
+.splitter:hover::after,
+.splitter:focus-visible::after,
+.splitter.is-active::after {
+  opacity: 1;
+}
+.splitter:focus-visible {
+  outline: none;
+}
+body.is-resizing {
+  user-select: none;
+  cursor: col-resize;
+}
+body.is-resizing iframe {
+  pointer-events: none;
 }
 
 .pane {
@@ -451,7 +505,6 @@ body[data-inspector='closed'] .inspector {
 }
 .pane-editor {
   background: var(--surface);
-  border-right: 1px solid var(--rule);
 }
 .pane-head {
   display: flex;
@@ -508,6 +561,7 @@ body[data-inspector='closed'] .inspector {
 /* the desk */
 #preview {
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 0 1.5rem;
   background:
     radial-gradient(1200px 520px at 50% -10%, var(--desk-glow), transparent 65%), var(--desk);
@@ -515,15 +569,15 @@ body[data-inspector='closed'] .inspector {
 
 /* ------------------------------------------------------------- inspector */
 .inspector {
-  width: clamp(22rem, 26vw, 27rem);
+  width: 100%;
   max-width: 100%;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
   overflow: hidden;
+  overscroll-behavior: contain;
   background: var(--surface);
-  border-left: 1px solid var(--rule);
 }
 .tabs {
   display: flex;
@@ -582,6 +636,7 @@ body[data-inspector='closed'] .inspector {
 .panel {
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0.85rem;
   min-width: 0;
   min-height: 0;
@@ -1257,10 +1312,14 @@ body[data-dragging] iframe {
 
 /* ------------------------------------------------------------- responsive */
 @media (max-width: 900px) {
+  .splitter {
+    display: none !important;
+  }
   #workspace,
   body[data-view='write'] #workspace,
   body[data-view='read'] #workspace,
-  body[data-view='visual'] #workspace {
+  body[data-view='visual'] #workspace,
+  body[data-inspector='closed'] #workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -1277,6 +1336,7 @@ body[data-dragging] iframe {
     position: absolute;
     inset: 0 0 0 auto;
     width: min(22rem, 92vw);
+    border-left: 1px solid var(--rule);
     z-index: 20;
     box-shadow: var(--shadow-pop);
     animation: slide 0.22s var(--ease);
@@ -1352,6 +1412,7 @@ body[data-dragging] iframe {
   .bar,
   .statusbar,
   .pane-editor,
+  .splitter,
   .inspector,
   .pane-head,
   .drop {

@@ -110,6 +110,7 @@ import {
 } from './wysiwyg.js';
 import { createDriveController, driveAvailable } from './drive/index.js';
 import { hasToken } from './drive/auth.js';
+import { initWorkspaceLayout, isViewMode, type ViewMode } from './layout.js';
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
@@ -161,8 +162,6 @@ const ORIGINS_KEY = 'm2.uri-origins';
 const STYLE_PREFS_KEY = 'm2.style-prefs';
 const USER_CSS_KEY = 'm2.user-css';
 const DOC_STYLES_KEY = 'm2.doc-styles';
-const VIEW_KEY = 'm2.view';
-const INSPECTOR_KEY = 'm2.inspector';
 const THEME_KEY = 'm2.theme';
 const USER_SCRIPTS_KEY = 'm2.user-scripts';
 const REVIEWER_KEY = 'm2.reviewer';
@@ -376,8 +375,18 @@ colorSchemeQuery.addEventListener('change', () => {
 });
 installFrameHost(isDark);
 
-type View = 'write' | 'split' | 'read' | 'visual';
-const isView = (v: unknown): v is View => v === 'write' || v === 'split' || v === 'read' || v === 'visual';
+type View = ViewMode;
+const isView = isViewMode;
+
+const workspaceLayout = initWorkspaceLayout({
+  workspace: $('workspace'),
+  splitSplitter: $('splitter-split'),
+  inspectorSplitter: $('splitter-inspector'),
+  narrowQuery: narrow,
+  onLayout: () => {
+    sourceEditor?.layout();
+  },
+});
 
 function syncWysiwygMode(shouldRefresh = false): void {
   const v = document.body.dataset.view;
@@ -391,10 +400,10 @@ function syncWysiwygMode(shouldRefresh = false): void {
   }
 }
 
-function setView(v: View): void {
+function setView(v: View, persist = true): void {
   wysiwyg?.flush();
   document.body.dataset.view = v;
-  localStorage.setItem(VIEW_KEY, v);
+  workspaceLayout.setView(v, persist);
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-set-view]')) {
     b.setAttribute('aria-pressed', String(b.dataset.setView === v));
   }
@@ -408,7 +417,21 @@ function setView(v: View): void {
 function setInspector(open: boolean, remember = true): void {
   document.body.dataset.inspector = open ? 'open' : 'closed';
   $('inspector-toggle').setAttribute('aria-pressed', String(open));
-  if (remember) localStorage.setItem(INSPECTOR_KEY, open ? 'open' : 'closed');
+  workspaceLayout.setInspector(open, remember);
+}
+
+function resetLayout(): void {
+  const defaultInspectorOpen = !narrow.matches;
+  workspaceLayout.reset(defaultInspectorOpen);
+  document.body.dataset.view = workspaceLayout.state.view;
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-set-view]')) {
+    b.setAttribute('aria-pressed', String(b.dataset.setView === workspaceLayout.state.view));
+  }
+  document.body.dataset.inspector = defaultInspectorOpen ? 'open' : 'closed';
+  $('inspector-toggle').setAttribute('aria-pressed', String(defaultInspectorOpen));
+  syncWysiwygMode(true);
+  sourceEditor?.layout();
+  setStatus('Layout reset to default');
 }
 
 type Tab = 'diag' | 'res' | 'style' | 'review' | 'scripts';
@@ -1861,8 +1884,18 @@ function buildSettingsMenu(): void {
   );
   const sep = el('div', 'menu-sep');
   sep.setAttribute('role', 'separator');
+  const sepWorkspace = el('div', 'menu-sep');
+  sepWorkspace.setAttribute('role', 'separator');
   settingsMenu.append(
     sep,
+    el('div', 'menu-head', 'Workspace'),
+    menuItem(
+      'Reset layout',
+      'Restore default split ratio, inspector width, and view mode',
+      resetLayout,
+      closeSettingsMenu,
+    ),
+    sepWorkspace,
     el('div', 'menu-head', 'Trust & Privacy'),
     menuItem('Remote origins…', 'Origins allowed to serve remote resources', editPolicy, closeSettingsMenu),
     menuItem('Forget keys', 'Clear every in-memory key and grant', forgetKeys, closeSettingsMenu),
@@ -2969,10 +3002,8 @@ for (const b of document.querySelectorAll<HTMLElement>('[data-tip]')) {
 for (const k of document.querySelectorAll('.kbd-mod')) k.textContent = MOD;
 
 applyTheme();
-const storedView = localStorage.getItem(VIEW_KEY);
-setView(isView(storedView) ? storedView : 'split');
-const storedInspector = localStorage.getItem(INSPECTOR_KEY);
-setInspector(storedInspector === null ? !narrow.matches : storedInspector === 'open', false);
+setView(workspaceLayout.state.view, false);
+setInspector(workspaceLayout.state.inspectorOpen, false);
 selectTab('diag');
 
 // Share target (GET), `?url=` and initial content.

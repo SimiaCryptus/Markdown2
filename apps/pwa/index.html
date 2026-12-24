@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://accounts.google.com/gsi/client https://apis.google.com https://www.gstatic.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com https://*.gstatic.com; font-src 'self' data:; connect-src 'self' https: ws:; frame-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'"
@@ -246,7 +246,7 @@
       </div>
     </div>
 
-    <main id="workspace">
+    <main id="workspace" aria-label="Workspace">
       <div class="pane pane-editor">
         <div class="pane-head">
           <span class="pane-title">Manuscript</span>
@@ -256,6 +256,16 @@
           <div id="editor-host" class="editor-host" aria-label="Markdown2 source"></div>
         </div>
       </div>
+
+      <div
+        id="splitter-split"
+        class="splitter"
+        data-split="editor"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize editor and preview"
+        tabindex="0"
+      ></div>
 
       <div class="pane pane-preview">
         <div class="pane-head">
@@ -277,6 +287,16 @@
         <section id="preview" aria-label="Preview"></section>
       </div>
 
+      <div
+        id="splitter-inspector"
+        class="splitter"
+        data-split="inspector"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize inspector"
+        tabindex="0"
+      ></div>
+
       <aside id="inspector" class="inspector" aria-label="Inspector">
         <div class="tabs" role="tablist" aria-label="Inspector sections">
           <button
@@ -286,6 +306,7 @@
             role="tab"
             aria-controls="panel-diag"
             aria-selected="true"
+            tabindex="0"
           >
             Diagnostics <span id="diag-count" class="count">0</span>
           </button>
