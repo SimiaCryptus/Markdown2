@@ -1,0 +1,33 @@
+# Markdown2 — Agent Guide
+
+> Markdown evolved: CommonMark plus one primitive — opaque, typed, nestable resources (`<<<TOKEN type="..."`) with declarative encoding stacks, fail-closed sandboxing, a TypeScript core, an embeddable library, and an offline PWA reader.
+
+## Agent Onboarding
+
+- [Markdown2 Interactive Tour & Overview (Markdown)](https://md2.cognotik.com/docs/index.md): Core syntax, opaque typed resource blocks, and handler model.
+- [Authoring Guide (Markdown)](https://md2.cognotik.com/docs/guide.md): Writing structured Markdown2 documents with nested resources and styling.
+- [Developer Features (Markdown)](https://md2.cognotik.com/docs/developer.md): Code blocks, Mermaid diagrams, Graphviz graphs, WaveDrom, math, and 3D scenes.
+- [Typed Resources Reference (Markdown)](https://md2.cognotik.com/docs/resources.md): Built-in MIME types, encoding stacks, and fail-closed resource handling.
+
+## Agent Entry Points
+
+- [Markdown2 PWA Reader & Editor](https://md2.cognotik.com/): Offline-capable interactive studio with live typed resource rendering.
+- [Embeddable Library](https://md2.cognotik.com/lib/): Standalone browser library bundle for embedding Markdown2 rendering.
+
+## Documentation
+
+- [Charts & Plots](https://md2.cognotik.com/docs/charts.md): Plotly, Vega-Lite, and Google Charts resource blocks.
+- [Live Calculators](https://md2.cognotik.com/docs/calculators.md): Embedded DataCalculator workbook resources.
+- [Tables & Data](https://md2.cognotik.com/docs/tables.md): Live CSV/TSV table resources.
+- [Maps](https://md2.cognotik.com/docs/maps.md): GeoJSON map resources.
+- [Music (Tartlet)](https://md2.cognotik.com/docs/music.md): Embedded Tartlet audio compositions.
+- [Interviews](https://md2.cognotik.com/docs/interviews.md): Embedded Cognotik Interview blocks.
+- [Styles & Themes](https://md2.cognotik.com/docs/styles.md): Scoped CSS stylesheet resources and theme groups.
+- [Trust & Sandboxing](https://md2.cognotik.com/docs/trust.md): Fail-closed sandbox and capability-lock model.
+- [Embeds](https://md2.cognotik.com/docs/embeds.md): Embedding Markdown2 documents in host pages.
+
+## Related
+
+- [llms.txt](https://md2.cognotik.com/llms.txt): Site discovery index for LLMs.
+- [Tool Overview](https://tools.cognotik.com/markdown2/): Standalone overview, demos, and showcase video on Cognotik Tools.
+- [Source Repository](https://github.com/SimiaCryptus/Markdown2): Open-source repository for Markdown2.

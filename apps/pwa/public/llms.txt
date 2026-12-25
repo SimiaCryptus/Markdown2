@@ -1,0 +1,17 @@
+# Markdown2
+
+> Markdown evolved: CommonMark plus one primitive — opaque, typed, nestable resources with declarative encoding stacks, fail-closed sandboxing, a TypeScript core, an embeddable library, and an offline PWA reader.
+
+## Main Pages
+
+- [Markdown2 PWA Reader & Editor](https://md2.cognotik.com/): Offline-capable interactive Markdown2 studio with live typed resource rendering.
+- [Tool Overview](https://tools.cognotik.com/markdown2/): Standalone overview, specification summary, and showcase video on Cognotik Tools.
+- [Demo Series](https://tools.cognotik.com/markdown2/demos/): Narrated Playwright walkthrough episodes.
+- [Showcase Video](https://tools.cognotik.com/markdown2/video/): Full narrated showcase video.
+- [Privacy Policy](https://md2.cognotik.com/privacy.html): Local-first privacy statement.
+- [Terms of Use](https://md2.cognotik.com/terms.html): Usage terms.
+
+## Related
+
+- [Cognotik Tools Hub](https://tools.cognotik.com/): Directory of all Cognotik open-source browser tools.
+- [Source Repository](https://github.com/SimiaCryptus/Markdown2): Open-source repository for Markdown2.
