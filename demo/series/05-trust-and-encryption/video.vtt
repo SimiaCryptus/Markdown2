@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:03.407 --> 00:00:13.807
+00:00:03.510 --> 00:00:13.910
 Opening a Markdown2 document grants nothing automatically. Encrypted sections, remote links, and corrupted payloads all stay sealed and visible as labelled cards.
 
 2
-00:00:14.423 --> 00:00:24.663
+00:00:14.893 --> 00:00:25.133
 In the Resources tab, you can see the age-encrypted launch plan marked locked, the remote icon waiting for permission, and the corrupted attachment safely failed closed.
 
 3
-00:00:25.145 --> 00:00:33.305
+00:00:25.622 --> 00:00:33.782
 Click Unlock on the encrypted card and enter the passphrase. Keys stay strictly in memory for this browser tab and never touch disk.
 
 4
-00:00:33.769 --> 00:00:41.289
+00:00:34.247 --> 00:00:41.767
 The nested Markdown document decrypts live right inside the page, complete with its own headings and interactive milestone table.
 
 5
-00:00:41.907 --> 00:00:49.907
+00:00:42.776 --> 00:00:50.776
 Meanwhile, the linked icon still requires its own separate approval — unlocking one resource never grants permission to another.
 
 6
-00:00:50.574 --> 00:01:00.094
+00:00:51.841 --> 00:01:01.361
 Open Settings and click Forget keys to purge every key and grant from memory immediately. The confidential section seals right back into a locked card.
 

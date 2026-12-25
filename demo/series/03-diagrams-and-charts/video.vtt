@@ -1,30 +1,30 @@
 WEBVTT
 
 1
-00:00:03.707 --> 00:00:14.027
+00:00:03.591 --> 00:00:13.911
 Technical documents need more than prose. Markdown2 renders syntax-highlighted code, diagrams, mathematics, and interactive charts completely offline.
 
 2
-00:00:14.675 --> 00:00:22.755
+00:00:14.930 --> 00:00:23.010
 Mermaid sequence diagrams and flowcharts render inside isolated sandboxed frames from either fenced blocks or typed resources.
 
 3
-00:00:23.383 --> 00:00:30.583
+00:00:23.987 --> 00:00:31.187
 Graphviz graphs compile locally in WebAssembly, and WaveDrom draws hardware timing diagrams right beside your text.
 
 4
-00:00:31.211 --> 00:00:38.571
+00:00:32.171 --> 00:00:39.531
 TeX and MathML expressions typeset cleanly with MathJax, keeping source readable even in plain text editors.
 
 5
-00:00:39.235 --> 00:00:46.755
+00:00:40.520 --> 00:00:48.040
 For data visualization, Plotly and Vega-Lite are built directly into the reader and driven by inline JSON resources.
 
 6
-00:00:47.219 --> 00:00:54.339
+00:00:48.509 --> 00:00:55.629
 Plotly draws bar charts, multi-series line plots, and interactive 3D surfaces with zero network requests.
 
 7
-00:00:55.010 --> 00:01:02.610
+00:00:56.662 --> 00:01:04.262
 Vega-Lite builds charts from a declarative grammar of graphics, keeping the data and specification together in one portable file.
 

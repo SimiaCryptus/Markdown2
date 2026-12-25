@@ -88,6 +88,12 @@ test("Episode 1: Workspace overview, diagnostics, and opaque resources", async (
   await narrator.say(page, NARRATION.workspace);
 
   await narrator.speakDuring(page, NARRATION.diagnostics, async () => {
+    const editorLines = page.locator("#editor-host .monaco-editor .view-lines");
+    await demoClick(page, editorLines, paced, 200);
+    await page.keyboard.press("Control+End");
+    await page.keyboard.insertText(
+      '\n<<<PHOTO type="image/jpg" title="Near miss"\nplaceholder\nPHOTO\n',
+    );
     await demoClick(page, page.locator("#tab-diag"), paced, 400);
     await expect(page.locator("#preview")).toContainText(
       "Did you mean image/jpeg?",

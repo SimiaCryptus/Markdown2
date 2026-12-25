@@ -3,7 +3,7 @@
   "slug": "03-diagrams-and-charts",
   "title": "Episode 3 — Diagrams, Math & Interactive Charts",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-18T17:40:19.076Z",
+  "generatedAt": "2026-12-25T14:20:27.765Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 67.6,
+    "durationSec": 69.6,
     "cueCount": 7
   },
   "timelineRelPath": "timeline.json",
@@ -63,7 +63,7 @@
           "alt": "Vega-Lite chart built from an embedded JSON specification."
         }
       ],
-      "durationMs": 67197
+      "durationMs": 69193
     }
   ]
 }

@@ -1,30 +1,30 @@
 WEBVTT
 
 1
-00:00:03.369 --> 00:00:12.329
+00:00:03.228 --> 00:00:12.188
 Welcome to Markdown2: ordinary Markdown plus one primitive — opaque, typed resources that declare their encoding and nest cleanly.
 
 2
-00:00:12.973 --> 00:00:19.773
+00:00:13.161 --> 00:00:19.961
 In Split view, the Monaco source editor sits beside the live rendered page, with the inspector panel open on the right.
 
 3
-00:00:20.244 --> 00:00:30.084
+00:00:20.429 --> 00:00:30.269
 Markdown2 never guesses content types. A near miss like image slash jpg triggers a clear diagnostic hint instead of a silent correction.
 
 4
-00:00:30.729 --> 00:00:38.649
+00:00:31.235 --> 00:00:39.155
 Switch to the Resources tab to inspect every resource in the document along with its declared type, encoding, and current trust state.
 
 5
-00:00:39.290 --> 00:00:46.970
+00:00:40.143 --> 00:00:47.823
 Switch layouts in one click between Write, Split, and Read views, or press Control plus 1, 2, or 3.
 
 6
-00:00:47.440 --> 00:00:54.800
+00:00:48.292 --> 00:00:55.652
 Built-in interactive help pages open directly inside the reader as live Markdown2 documents you can explore and edit.
 
 7
-00:00:55.481 --> 00:01:01.481
+00:00:56.707 --> 00:01:02.707
 You can also switch the reader's color theme at any time from the toolbar without altering the document itself.
 

@@ -3,8 +3,8 @@
   "slug": "01-overview",
   "title": "Episode 1 — Workspace & Opaque Resources",
   "projectName": "Markdown2",
-  "generatedAt": "2026-12-18T17:38:04.160Z",
-  "clockOriginEpochMs": 1797615412419,
+  "generatedAt": "2026-12-25T14:18:08.663Z",
+  "clockOriginEpochMs": 1798208214892,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,8 +13,8 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 66480,
-    "rawVideoDurationMs": 65960
+    "durationMs": 68080,
+    "rawVideoDurationMs": 67560
   },
   "segments": {
     "introSplash": {
@@ -25,14 +25,14 @@
     },
     "gameplay": {
       "startMs": 2528,
-      "endMs": 62200,
-      "durationMs": 59672,
+      "endMs": 63796,
+      "durationMs": 61268,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 62200,
-      "endMs": 66069,
-      "durationMs": 3869,
+      "startMs": 63796,
+      "endMs": 67668,
+      "durationMs": 3872,
       "label": "Explore Markdown2 · Reference Reader"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Workspace overview, diagnostics, and opaque resources",
         "status": "passed",
         "startMs": 0,
-        "endMs": 66071,
-        "durationMs": 66179
+        "endMs": 67672,
+        "durationMs": 67766
       }
     ]
   },
@@ -65,7 +65,12 @@
         "badge": "Episode 1",
         "title": "Workspace & Opaque Resources",
         "subtitle": "Ordinary Markdown plus one primitive: typed, nestable, fail-closed resources.",
-        "commands": ["Split View", "Diagnostics", "Resources", "Live Docs"],
+        "commands": [
+          "Split View",
+          "Diagnostics",
+          "Resources",
+          "Live Docs"
+        ],
         "theme": "system"
       },
       "id": 1,
@@ -74,8 +79,8 @@
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3369,
-      "endMs": 12329,
+      "startMs": 3228,
+      "endMs": 12188,
       "durationMs": 8960,
       "data": {
         "cueIndex": 1,
@@ -88,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "01-split-workspace",
-      "startMs": 12818,
-      "endMs": 12973,
+      "startMs": 12674,
+      "endMs": 13161,
       "data": {
         "slug": "01-split-workspace",
         "narrative": "Initial Markdown2 workspace in Split view with sample opaque resources.",
@@ -97,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 155
+      "durationMs": 487
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12973,
-      "endMs": 19773,
+      "startMs": 13161,
+      "endMs": 19961,
       "durationMs": 6800,
       "data": {
         "cueIndex": 2,
@@ -116,8 +121,8 @@
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 20244,
-      "endMs": 30084,
+      "startMs": 20429,
+      "endMs": 30269,
       "durationMs": 9840,
       "data": {
         "cueIndex": 3,
@@ -129,21 +134,55 @@
     },
     {
       "kind": "click",
-      "label": "tab-diag",
-      "startMs": 20936,
-      "endMs": 21415,
+      "label": "--- title: Welcome to Markdown2 --- Markdown2 is Markdown with typed, opaque res",
+      "startMs": 21113,
+      "endMs": 21404,
       "point": {
-        "x": 1128.5,
+        "x": 278.5,
+        "y": 532.7,
+        "normX": 0.1934,
+        "normY": 0.5327
+      },
+      "box": {
+        "x": 67,
+        "y": 93.2,
+        "width": 423,
+        "height": 879,
+        "normX": 0.0465,
+        "normY": 0.0932,
+        "normWidth": 0.2938,
+        "normHeight": 0.879
+      },
+      "target": {
+        "tag": "div",
+        "className": "view-lines monaco-mouse-cursor-text",
+        "role": "presentation",
+        "text": "--- title: Welcome to Markdown2 --- Markdown2 is Markdown with typed, opaque res"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 20429
+      },
+      "id": 6,
+      "durationMs": 291
+    },
+    {
+      "kind": "click",
+      "label": "tab-diag",
+      "startMs": 22192,
+      "endMs": 22670,
+      "point": {
+        "x": 1128.9,
         "y": 78.2,
-        "normX": 0.7837,
+        "normX": 0.784,
         "normY": 0.0782
       },
       "box": {
-        "x": 1072,
+        "x": 1072.4,
         "y": 60,
         "width": 113,
         "height": 36.5,
-        "normX": 0.7444,
+        "normX": 0.7447,
         "normY": 0.06,
         "normWidth": 0.0785,
         "normHeight": 0.0365
@@ -157,30 +196,30 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 20244
+        "glideStartMs": 21473
       },
-      "id": 6,
-      "durationMs": 479
+      "id": 7,
+      "durationMs": 478
     },
     {
       "kind": "screenshot",
       "label": "02-diagnostics-hint",
-      "startMs": 30565,
-      "endMs": 30729,
+      "startMs": 30744,
+      "endMs": 31235,
       "data": {
         "slug": "02-diagnostics-hint",
         "narrative": "Diagnostics tab showing the near-miss hint for image/jpg -> image/jpeg.",
         "imageRelPath": "screenshots/02-02-diagnostics-hint.webp",
         "index": 2
       },
-      "id": 7,
-      "durationMs": 164
+      "id": 8,
+      "durationMs": 491
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 30729,
-      "endMs": 38649,
+      "startMs": 31235,
+      "endMs": 39155,
       "durationMs": 7920,
       "data": {
         "cueIndex": 4,
@@ -188,25 +227,25 @@
         "mode": "speakDuring",
         "provider": "elevenlabs"
       },
-      "id": 8
+      "id": 9
     },
     {
       "kind": "click",
       "label": "tab-res",
-      "startMs": 31409,
-      "endMs": 31887,
+      "startMs": 31910,
+      "endMs": 32394,
       "point": {
-        "x": 1239.1,
+        "x": 1239.6,
         "y": 78.2,
-        "normX": 0.8605,
+        "normX": 0.8608,
         "normY": 0.0782
       },
       "box": {
-        "x": 1187,
+        "x": 1187.4,
         "y": 60,
         "width": 104.2,
         "height": 36.5,
-        "normX": 0.8243,
+        "normX": 0.8246,
         "normY": 0.06,
         "normWidth": 0.0724,
         "normHeight": 0.0365
@@ -220,30 +259,30 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30729
+        "glideStartMs": 31235
       },
-      "id": 9,
-      "durationMs": 478
+      "id": 10,
+      "durationMs": 484
     },
     {
       "kind": "screenshot",
       "label": "03-resources-inspector",
-      "startMs": 39130,
-      "endMs": 39289,
+      "startMs": 39637,
+      "endMs": 40143,
       "data": {
         "slug": "03-resources-inspector",
         "narrative": "Resources tab listing each embedded resource and its state.",
         "imageRelPath": "screenshots/03-03-resources-inspector.webp",
         "index": 3
       },
-      "id": 10,
-      "durationMs": 159
+      "id": 11,
+      "durationMs": 506
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 39290,
-      "endMs": 46970,
+      "startMs": 40143,
+      "endMs": 47823,
       "durationMs": 7680,
       "data": {
         "cueIndex": 5,
@@ -251,13 +290,13 @@
         "mode": "speakDuring",
         "provider": "elevenlabs"
       },
-      "id": 11
+      "id": 12
     },
     {
       "kind": "click",
       "label": "Read",
-      "startMs": 39981,
-      "endMs": 40565,
+      "startMs": 40821,
+      "endMs": 41415,
       "point": {
         "x": 1009.3,
         "y": 27.2,
@@ -281,16 +320,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 39290
+        "glideStartMs": 40143
       },
-      "id": 12,
-      "durationMs": 584
+      "id": 13,
+      "durationMs": 594
     },
     {
       "kind": "click",
       "label": "Split",
-      "startMs": 41869,
-      "endMs": 42473,
+      "startMs": 42700,
+      "endMs": 43287,
       "point": {
         "x": 935.7,
         "y": 27.2,
@@ -314,16 +353,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41189
+        "glideStartMs": 42041
       },
-      "id": 13,
-      "durationMs": 604
+      "id": 14,
+      "durationMs": 587
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 47440,
-      "endMs": 54800,
+      "startMs": 48292,
+      "endMs": 55652,
       "durationMs": 7360,
       "data": {
         "cueIndex": 6,
@@ -331,13 +370,13 @@
         "mode": "speakDuring",
         "provider": "elevenlabs"
       },
-      "id": 14
+      "id": 15
     },
     {
       "kind": "click",
       "label": "about-btn",
-      "startMs": 48141,
-      "endMs": 48633,
+      "startMs": 48981,
+      "endMs": 49458,
       "point": {
         "x": 1380.1,
         "y": 27.2,
@@ -362,16 +401,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47440
+        "glideStartMs": 48292
       },
-      "id": 15,
-      "durationMs": 492
+      "id": 16,
+      "durationMs": 477
     },
     {
       "kind": "click",
       "label": "Welcome What Markdown2 is, on one page",
-      "startMs": 49347,
-      "endMs": 49932,
+      "startMs": 50180,
+      "endMs": 50763,
       "point": {
         "x": 1252.6,
         "y": 173.5,
@@ -396,16 +435,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48648
+        "glideStartMs": 49472
       },
-      "id": 16,
-      "durationMs": 585
+      "id": 17,
+      "durationMs": 583
     },
     {
       "kind": "click",
       "label": "Read",
-      "startMs": 50706,
-      "endMs": 51292,
+      "startMs": 51530,
+      "endMs": 52112,
       "point": {
         "x": 1009.3,
         "y": 27.2,
@@ -429,30 +468,30 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 49964
+        "glideStartMs": 50792
       },
-      "id": 17,
-      "durationMs": 586
+      "id": 18,
+      "durationMs": 582
     },
     {
       "kind": "screenshot",
       "label": "04-welcome-tour",
-      "startMs": 55284,
-      "endMs": 55481,
+      "startMs": 56137,
+      "endMs": 56707,
       "data": {
         "slug": "04-welcome-tour",
         "narrative": "Interactive Welcome tour document opened from the built-in About menu.",
         "imageRelPath": "screenshots/04-04-welcome-tour.webp",
         "index": 4
       },
-      "id": 18,
-      "durationMs": 197
+      "id": 19,
+      "durationMs": 570
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 55481,
-      "endMs": 61481,
+      "startMs": 56707,
+      "endMs": 62707,
       "durationMs": 6000,
       "data": {
         "cueIndex": 7,
@@ -460,13 +499,13 @@
         "mode": "speakDuring",
         "provider": "elevenlabs"
       },
-      "id": 19
+      "id": 20
     },
     {
       "kind": "click",
       "label": "settings-btn",
-      "startMs": 56171,
-      "endMs": 56674,
+      "startMs": 57396,
+      "endMs": 57899,
       "point": {
         "x": 1292.1,
         "y": 27.2,
@@ -491,16 +530,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 55481
+        "glideStartMs": 56707
       },
-      "id": 20,
+      "id": 21,
       "durationMs": 503
     },
     {
       "kind": "click",
       "label": "Appearance & Styles… Theme: Auto (Light) · Doc styles On · My styles",
-      "startMs": 57410,
-      "endMs": 58047,
+      "startMs": 58631,
+      "endMs": 59266,
       "point": {
         "x": 1170.8,
         "y": 107.4,
@@ -525,16 +564,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 56691
+        "glideStartMs": 57917
       },
-      "id": 21,
-      "durationMs": 637
+      "id": 22,
+      "durationMs": 635
     },
     {
       "kind": "click",
       "label": "Warm",
-      "startMs": 59104,
-      "endMs": 59772,
+      "startMs": 60743,
+      "endMs": 61507,
       "point": {
         "x": 514.8,
         "y": 270.8,
@@ -559,16 +598,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 58070
+        "glideStartMs": 59285
       },
-      "id": 22,
-      "durationMs": 668
+      "id": 23,
+      "durationMs": 764
     },
     {
       "kind": "click",
       "label": "Cancel",
-      "startMs": 60789,
-      "endMs": 61378,
+      "startMs": 62480,
+      "endMs": 63074,
       "point": {
         "x": 1047.6,
         "y": 797.9,
@@ -592,39 +631,39 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 59772
+        "glideStartMs": 61507
       },
-      "id": 23,
-      "durationMs": 589
+      "id": 24,
+      "durationMs": 594
     },
     {
       "kind": "screenshot",
       "label": "05-theme-switched",
-      "startMs": 61962,
-      "endMs": 62174,
+      "startMs": 63192,
+      "endMs": 63777,
       "data": {
         "slug": "05-theme-switched",
         "narrative": "Reader color theme switched from Settings → Appearance & Styles.",
         "imageRelPath": "screenshots/05-05-theme-switched.webp",
         "index": 5
       },
-      "id": 24,
-      "durationMs": 212
+      "id": 25,
+      "durationMs": 585
     },
     {
       "kind": "splash_outro",
       "label": "Explore Markdown2 · Reference Reader",
-      "startMs": 62200,
-      "endMs": 66069,
+      "startMs": 63796,
+      "endMs": 67668,
       "box": {
         "x": 167.2,
         "y": 242.8,
         "width": 1105.6,
-        "height": 545.4,
+        "height": 545.3,
         "normX": 0.1161,
         "normY": 0.2428,
         "normWidth": 0.7678,
-        "normHeight": 0.5454
+        "normHeight": 0.5453
       },
       "data": {
         "heading": "Explore Markdown2 · Reference Reader",
@@ -636,14 +675,14 @@
           "y": 373.2,
           "width": 253.2,
           "height": 279.9,
-          "normX": 0.6594,
+          "normX": 0.6593,
           "normY": 0.3732,
           "normWidth": 0.1758,
           "normHeight": 0.2799
         }
       },
-      "id": 25,
-      "durationMs": 3869
+      "id": 26,
+      "durationMs": 3872
     }
   ]
 }

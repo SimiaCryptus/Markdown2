@@ -171,6 +171,10 @@ function writeInstancedScene(templateFile, instanceId, templateId, replacements 
     .replaceAll(
       `window.__timelines["${templateId}"]`,
       `window.__timelines["${instanceId}"]`,
+    )
+    .replaceAll(
+      `window.__timelines['${templateId}']`,
+      `window.__timelines["${instanceId}"]`,
     );
   for (const [token, value] of Object.entries(replacements)) {
     instanced = instanced.replaceAll(token, value);
